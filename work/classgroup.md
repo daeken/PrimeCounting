@@ -34,10 +34,16 @@ So this route does not reduce ω to anything easier, nor prove it factoring-hard
 it re-expresses ω as a class-group 2-rank and inherits the open
 **counting-oracle vs factoring** separation (`triage.md §3.4`). Its lasting value
 is (a) the exact equivalence above, (b) a clean statement of *why* the "go outside
-`ℤ/N`" move doesn't by itself help, and (c) a sharp structural contrast between the
-**Rédei** rank invariant (dead — indexed by primes) and the **Frobenius** rank
-invariant (`work/frobenius.md`, the one unrefuted path — indexed by `r`, buildable
-from `N`).
+`ℤ/N`" move doesn't by itself help, and (c) the observation that the **rank
+program is now closed on both sides by complementary barriers**: over `ℤ/N` by the
+uniform-or-split dichotomy (`work/frobenius.md`, Prop. 4 — any nullity invariant is
+ω-blind or a factoring event), and *outside* `ℤ/N` by the Rédei rank being
+**indexed by the primes** (you cannot construct it without factoring). The
+class-group route supplies the second half of that pincer, and `frobenius.md`
+anticipated it: an ω-tracking nullity "would have to live over a ring that does not
+decompose along the primes of `N` ... and then how `N` enters its entries is the
+lift question again" — the Rédei matrix is exactly such an object, and its entries
+are exactly that per-prime lift data.
 
 Reproduce everything here with `python3 work/classgroup.py`.
 
@@ -169,18 +175,28 @@ all show 4-rank `1`; the lone off-case `N=5005` is the 2-adic row of `−4N` tha
 odd-only model omits). **But `R` is indexed by the `ω` prime divisors.** You cannot
 build a single row of it without naming a prime of `N`.
 
-> **The decisive contrast with Frobenius.** Both `R` (Rédei) and `Frob−I` on
-> `(ℤ/N)[X]/(Xʳ−1)` (`work/frobenius.md`) are `𝔽₂`/ring **rank** invariants whose
-> corank encodes factor-count data. The difference is the *index set*:
-> - `R` is `ω × ω`, indexed by the **primes** `p₁,…,p_ω` → you must factor to write
->   it. **Dead for our purpose.**
-> - `Frob−I` is `r × r`, indexed by the **exponents `mod r`**, and every entry is
->   built from `N` by modular arithmetic with **no** prime ever named → it is the
->   one construction not yet refuted.
+> **The contrast with Frobenius — and why both are now closed.** Both `R` (Rédei)
+> and `Frob−I` on `(ℤ/N)[X]/(Xʳ−1)` (`work/frobenius.md`) are `𝔽₂`/ring **rank**
+> invariants whose corank encodes factor-count data. They die for *complementary*
+> reasons:
+> - `Frob−I` is `r × r`, indexed by the **exponents `mod r`**, and buildable from
+>   `N` with no prime named — so it *passes* the constructibility test. But it
+>   lives **over `ℤ/N`**, and `frobenius.md`'s **uniform-or-split dichotomy**
+>   (Prop. 4) then kills it: any nullity invariant over `ℤ/N` is either identical
+>   modulo every prime of `N` (ω-blind) or its very computation hits a zero-divisor
+>   and outputs a factor. The "division-free rank over `ℤ/N`" escape that
+>   `rank-descent.md §3` left open is thereby **resolved negatively**.
+> - `R` is `ω × ω`, lives over `𝔽₂` (a ring that does *not* decompose along the
+>   primes of `N`, so Prop. 4 does not apply to it) — but it is indexed by the
+>   **primes** `p₁,…,p_ω`, so you cannot write a single row without factoring.
 >
-> The class-group analysis thus independently re-derives *why* the Frobenius route
-> is special: it is the only rank invariant in sight whose matrix is
-> `poly(log N)`-constructible from `N` without localizing at a prime.
+> This is the exact fork `frobenius.md` predicted: *"an operator whose nullity is a
+> function of ω would have to live over a ring that does not decompose along the
+> primes of `N` ... and then how `N` enters its entries is the lift question
+> again."* The Rédei matrix is precisely that operator, and "how `N` enters its
+> entries" is the Legendre symbols `(pᵢ|pⱼ)` — the per-prime lift data. So the two
+> barriers close the rank program as a pincer: **over `ℤ/N`, uniform-or-split;
+> outside `ℤ/N`, prime-indexing.** No rank door is left open.
 
 ## 4. The unifying picture
 
@@ -213,17 +229,22 @@ A `poly(log N)` ω-algorithm via this route would require **computing `r₂ = di
 1. a `poly(log N)` evaluation of `h(−4N)` **and** its full 2-adic structure
    (`r₂`, not just `v₂`) — which subsumes beating the subexponential class-number
    barrier; or
-2. a rank/corank invariant like Rédei's that is `poly(log N)`-**constructible from
-   `N` without indexing by the primes** — the exact open condition `frobenius.md`
-   must meet, now seen to be the *only* door; or
+2. a rank/corank invariant that is `poly(log N)`-**constructible from `N`** *and*
+   escapes the uniform-or-split dichotomy — but §3.3 shows the only two shapes on
+   offer each fail one of these: the Rédei matrix is constructible-blocked
+   (indexed by primes), and any `ℤ/N` rank (Frobenius) is dichotomy-blocked
+   (`frobenius.md` Prop. 4). The rank door is **closed**, not open; or
 3. a direct resolution of the counting-oracle separation showing a bare
    `r₂`-count is extractable below factoring.
 
-None is known; (1) and (3) are open project-wide, and (2) is the Frobenius
-worker's live question. The class-group route's honest contribution is to **close
-its own door cleanly** (the 2-rank = ω identity plus the three collapses) and to
-**funnel the surviving hope back to the Frobenius `Fix`-rank**, which it now
-motivates from a second direction.
+None is known; (1) and (3) are open project-wide. (2), which `rank-descent.md`
+had left as the live Frobenius question, is now **settled negatively** by
+`work/frobenius.md`. The class-group route's honest contribution is to **close its
+own door cleanly** (the 2-rank = ω identity plus the three collapses) and to supply
+the *outside-`ℤ/N`* half of the rank-program pincer, confirming that no rank
+invariant — on either side of `ℤ/N` — reads ω without factoring. The only
+project-wide doors still ajar are the analytic/subexponential one (1) and the
+counting-oracle separation (3), neither specific to this route.
 
 ## 6. Prior art
 
@@ -251,13 +272,17 @@ motivates from a second direction.
 count-vs-find wall rather than escaping it: its 2-torsion elements are
 factorizations (§3.1), its class number is exponential to compute and 2-adically
 the wrong invariant anyway (§3.2), and its direct rank readouts (genus characters,
-Rédei) are indexed by the primes (§3.3). The one thing it adds to the project is a
-**sharp structural dichotomy** — Rédei-type rank invariants (indexed by primes,
-dead) vs Frobenius-type rank invariants (indexed by `r`, constructible from `N`,
-alive) — which re-identifies `work/frobenius.md` as the single surviving door, now
-motivated independently. For the novelty map: route = **the 2^ω count-oracle wall
-(`triage.md §3.4`)**, not an opening; file alongside `rank-descent.md` as the
-class-group-side companion to the `(ℤ/N)^×`-side collapse.
+Rédei) are indexed by the primes (§3.3). The one thing it adds to the project is to
+**close the rank program as a pincer**: over `ℤ/N`, Frobenius-type nullities die by
+`work/frobenius.md`'s uniform-or-split dichotomy (Prop. 4); *outside* `ℤ/N`, the
+Rédei-type rank dies by being indexed by the primes. These are complementary — the
+only way to dodge Prop. 4 is to leave `ℤ/N`, and leaving `ℤ/N` lands you on an
+operator whose entries are the per-prime lift data — so together they leave **no
+rank door open**. For the novelty map: route = **the 2^ω count-oracle wall
+(`triage.md §3.4`)**, not an opening; file alongside `rank-descent.md` and
+`frobenius.md` as the class-group-side closure of the rank program. The doors still
+ajar project-wide (poly-log class number / subexponential barrier; the
+counting-oracle separation) are not specific to this route.
 
 ---
 
