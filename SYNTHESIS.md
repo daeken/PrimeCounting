@@ -2,8 +2,9 @@
 
 *Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47), the
 permutation-sign work (PR #49), the geometry and dynamics rerun (`ideas/rerun-geometry.md`, PR #50),
-the survey of representations of multiplication (PR #51) and the growing-shape identity work (PR #52).
-This version replaces the synthesis at `e75ea97`.*
+the survey of representations of multiplication (PR #51), the growing-shape identity work (PR #52)
+and the complexity-lens rerun (`ideas/rerun-complexity.md`, PR #53). This version replaces the
+synthesis at `e75ea97`.*
 
 > **Status.** An external review and an independent audit
 > ([`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md)) found that the previous
@@ -69,6 +70,18 @@ This version replaces the synthesis at `e75ea97`.*
 > odd N in [1001, 100001] and on 4,400 random 48- and 62-bit inputs, gave no candidate. A Korselt
 > census to 10¹² finds Ω = 3 coverage falling like X^{−0.75}, and the torus families fire on Ω = 2
 > only at twin-prime products (§3.1–§3.3, §6.1).
+>
+> **Complexity-lens rerun (PR #53, [`ideas/rerun-complexity.md`](ideas/rerun-complexity.md)).** Twelve
+> ideas from derandomization, SZK, proof complexity, algebraic circuits and dequantization, written
+> before reading the repo; seven were already here. New: SEMIPRIME ∈ SZK by one Entropy Difference
+> instance, and a reduction of ω to a quadratic-residuosity oracle that is provably blind to square
+> factors when sampled, which leaves SQUAREFREE ≤ QR as the open arrow (§1); the observation that a
+> fixed formal identity in (ℤ/N)[X] is testable in coRP (Agrawal–Biswas), so AKS's growing r is
+> derandomization, with a sketch that such identities have p-automatic local verdicts, a model that
+> Thm A of PR #52 does not reach (§6.1); the torus liar groups C_h × C_h, found independently of
+> PR #52's Prop K, which give the pass rate of the Lucas torus test at every pq (§3.1); and a lemma that
+> an unconditional blindness theorem for any polynomial-time invertible encoding of N implies
+> P ≠ NP, proposed as checklist line A.11 (§7).
 
 ## Executive summary
 
@@ -163,13 +176,27 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
 - **Complexity placement.** The factorization certifies either answer, so SEMIPRIME and each
   T_k are in NP ∩ coNP, and in BQP by Shor. **[known]** For x uniform on the units mod N,
   H(x) − H(x² mod N) = ω(N), which puts {N : ω(N) ≤ k} in SZK for every k through Entropy
-  Difference **[sketch]** (`rerun-wildcard.md` W4). Like NP ∩ coNP, SZK membership says nothing
-  about P.
+  Difference **[sketch]** (`rerun-wildcard.md` W4). The kernels of x ↦ x^N on (ℤ/N)^× and
+  (ℤ/N²)^× differ in size by the factor N/rad N, which adds log₂(N/rad N) to the gap: one Entropy
+  Difference instance then has gap ω(N) + log₂(N/rad N), exactly 2 on squarefree pq and at least 3
+  on every other composite that is not a prime power, so SEMIPRIME itself is in SZK **[sketch]**
+  (`rerun-complexity.md` K3; prior art to check: Boyar–Friedl–Lund 1989 on squarefreeness). Like
+  NP ∩ coNP, SZK membership says nothing about P.
+- **Below quadratic residuosity.** Let QR be an oracle that decides whether a is a square mod N.
+  For odd non-square N and a uniform unit a, P(QR | Jacobi = +1) = 2^{1−ω}, so ω ∈ BPP^QR, and
+  ω ∈ P^QR given GRH for Dirichlet L-functions modulo N (Bach's bound for the single modulus N, in
+  range). QR queried at random units is blind to square factors: (Jacobi, QR) has the same law on
+  pq and p²q. So SEMIPRIME ≤ QR + SQUAREFREE, and whether SQUAREFREE reduces to QR is open.
+  SQUAREFREE does reduce to N-th-power residuosity on inputs with gcd(N, φ(N)) = 1, given the same
+  GRH. With a λ oracle, SEMIPRIME takes Õ(N^{1/8}): remove the factors up to N^{1/4}, then one
+  query. **[proved, elementary; deterministic forms given GRH]** (`rerun-complexity.md` K1) These are
+  upper bounds, not separations.
 - **Approximation is no easier in the worst case.** Ω(N) = Ω(N^k)/k, so approximating Ω within
   additive (log M)^{1−ε} for every M is as hard as computing it exactly. Likewise
   d(N^k) = ∏(k·aᵢ + 1), so a constant-factor approximation of d at powers of N gives ω exactly,
-  and a factor below √2 decides SEMIPRIME. **[proved, elementary; novelty unchecked]**
-  (`rerun-analytic.md` A12) An algorithm can detect perfect powers, so this is an equivalence of
+  and a factor below √2 decides SEMIPRIME; exact values at k ≤ n + 1 give Ω as well, by
+  interpolation. **[proved, elementary; novelty unchecked]** (`rerun-analytic.md` A12,
+  `rerun-complexity.md` K1e) An algorithm can detect perfect powers, so this is an equivalence of
   worst-case difficulty, not a shortcut.
 
 ---
@@ -252,6 +279,12 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
     accept every twin-prime product with p ≥ 5. The Fermat test with pass rate ≥ 1/3 accepts pq
     exactly when q = 2p − 1 or q = 3p − 2. Carmichael and Lucas–Carmichael never accept pq.
     **[proved, elementary]** (`work/growing-identity.md` Prop K)
+  - *Torus liar groups.* At every pq, with ε_p = (d/p) and ε_q = (d/q), the elements of the
+    norm-one torus killed by N − (d/N) form C_h × C_h with h = gcd(p − ε_p, q − ε_q), because
+    pq − ε_pε_q = q(p − ε_p) + ε_p(q − ε_q). So L(d) passes at pq with probability
+    h²/((p − ε_p)(q − ε_q)), the torus analogue of the Fermat-liar group (ℤ/g)² (which is the case of
+    d a square), and it is full only in the twin case of Prop K, where N + 1 = (p + 1)².
+    **[proved, elementary]** (`rerun-complexity.md` K2, found independently of Prop K)
   - *Census.* Nine such families, run on every odd squarefree pqr ≤ 10¹², certify 9,939 of
     1.34·10¹¹ (coverage 7.4·10⁻⁸, falling like X^{−0.75}). The enumeration matches brute force to
     10⁶, and the three-prime Carmichael column (1,000 up to 10¹²) matches Pinch's counts as quoted
@@ -565,13 +598,25 @@ What a candidate has to handle, from §1, §3 and the checklist:
   introspection conjunctions]**). Lemma L (§3.1) is the growing-shape form of "the cofactor survives
   only as an exponent". Ten growing families gave no candidate on every odd N ≤ 100,001 and on
   random 48- and 62-bit inputs (§3.3).
+  The formal ring is a separate case (`rerun-complexity.md` K4). AKS's growing r is
+  derandomization: the formal identity (X + 1)^N = X^N + 1 in (ℤ/N)[X] has fixed shape and holds
+  exactly for primes, and Agrawal–Biswas test any such identity in coRP with random moduli, so a
+  fixed formal identity for SEMIPRIME would put it in coRP (and in P under Impagliazzo–Wigderson).
+  A formal identity is decided at one prime shape above its degree, which is exponential in n, so in
+  the ladder of `work/growing-identity.md` it is a per-input test (open there); written as a nested
+  conjunction, its bad primes at that shape divide resultants of about N bits, so Thm A applies only
+  where good primes of size about N^{1/3} are shown to survive, and nobody has shown that. Its
+  local verdicts {m : Π(pm) ≡ 0 in 𝔽_p[X]} are p-automatic in m by Lucas's theorem **[sketch]**, and
+  a prime number theorem for automatic sequences (Müllner) is the candidate tool for extending Thm 1
+  to this model.
 - **Universally quantified congruences carry one-sided count information, on a sparse set.**
   By Korselt, a composite N with N ∣ a^N − a for all a has at least three prime factors (C14).
   The property is testable: the Fermat liars form a subgroup, so random bases give a co-RP test,
   and Bach's bound makes it deterministic under GRH. But it holds only on a sparse set (below
   10⁶ there are 43 Carmichael numbers and no Carmichael pq), and analogues built from other
   tori are not automatically one-sided: the norm-one torus tests accept pq only at twin-prime
-  products p(p + 2), and for d = −3 at all of them with p ≥ 5 (Prop K, §3.1). A census to
+  products p(p + 2), and for d = −3 at all of them with p ≥ 5 (Prop K, §3.1). At other pq the liars
+  of L(d) form C_h × C_h, so its pass rate is h²/((p − (d/p))(q − (d/q))) (§3.1). A census to
   10¹² puts the coverage of Ω = 3 by nine Korselt-type families at 7.4·10⁻⁸, falling like X^{−0.75}.
   And every certificate is a factorization (Thm B, §3.1), so certifying Ω ≥ 3 this way on a dense
   set of pqr would factor semiprimes on average. This route to SEMIPRIME is at least as hard as
@@ -590,7 +635,8 @@ What a candidate has to handle, from §1, §3 and the checklist:
 - Counting-type tests whose pass rate is exponentially small (Fermat-liar densities, square
   roots of 1) are unsamplable; `semiprime-aks.md` measured about 2^{−56} versus 2^{−53} at its
   size. The Fermat-liar group of pq is (ℤ/g)² with g = gcd(p − 1, q − 1), so its size is a
-  perfect square; that is information, not a test.
+  perfect square; that is information, not a test. The norm-1 torus liars are C_h × C_h in the
+  same way (§3.1).
 
 Steps (a)–(c) of R2 (`rerun-merged.md` §3.4) are done (`work/growing-identity.md`). (a) The model
 ladder is fixed shape, nested, per size, per input (AKS's rule) and read-out; Thm 1 extends to nested
@@ -816,7 +862,9 @@ The merged ranking, with the reasons for each position, is in
 4. **Growing-shape AKS identities (R2, §6.1).** The model, the nested and size-fixed cases and the
    Korselt census are done (`work/growing-identity.md`). Next: introspection conjunctions under AKS's
    own shape rule, then whether a single ring of poly(n) degree decides SEMIPRIME by one zero test
-   without read-out. An independent referee for Prop 0 and Thms A–C should come first.
+   without read-out. An independent referee for Prop 0 and Thms A–C should come first. The formal-ring
+   case (§6.1; `rerun-complexity.md` K4) is a separate, smaller question: write the automaticity
+   lemma carefully and try the covering step with Müllner's theorem.
 5. **Exact hyperbola counting with a unit twist (R5, §6.2).** Count hull vertices for
    x² + xy − y² in one fundamental domain of the unit action, for X ≤ 10¹², and look for
    self-similarity under the unit. The prediction is growth like X^{1/3}.
@@ -825,7 +873,12 @@ The merged ranking, with the reasons for each position, is in
 replacement for the withdrawn Lemma 0, and short write-ups of A12, W2 and W4 (§1). **Cheap probes
 with predicted nulls:** S10's squarefreeness statistics (the p²q half of any ω-based SEMIPRIME
 test), S5's lattice distinguisher (§6.5), and four small searches (`rerun-merged.md` §4,
-item 11).
+item 11). **From the complexity rerun** (`ideas/rerun-complexity.md`): a write-up of
+SEMIPRIME ∈ SZK (K3) with W4; the open arrow SQUAREFREE ≤ QR, with adaptive QR queries on ring
+expressions (K1c, predicted null); the literature question of which weak arithmetic proves AKS
+correct in relative form (K5); and a proposed checklist line A.11 for the auditor to accept or
+reject (K6): before claiming that an encoding is blind to ω or Ω, ask whether N can be recovered
+from it in polynomial time, because if it can, the claim implies P ≠ NP.
 
 **Carried over from the previous plan:** the narrow oracle model of §5 (prove the
 guessing-plus-concentration elimination with explicit parameters, or show where it fails, with a
@@ -847,8 +900,8 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 `ideas/rerun-algebraic.md` (PR #44), `work/semiprime-identity.md` (PR #45),
 `ideas/rerun-wildcard.md` (PR #46) and `ideas/rerun-analytic.md` (PR #47), merged in
 [`ideas/rerun-merged.md`](ideas/rerun-merged.md); `work/permutation-sign.md` (PR #49);
-`ideas/rerun-geometry.md` (PR #50); `work/multiplication-representations.md` (PR #51); and
-`work/growing-identity.md` (PR #52).*
+`ideas/rerun-geometry.md` (PR #50); `work/multiplication-representations.md` (PR #51);
+`work/growing-identity.md` (PR #52); and `ideas/rerun-complexity.md` (PR #53).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate
@@ -856,4 +909,6 @@ that claim. None of the project's results depends on it, because the project's e
 GRH were outside the range where GRH error terms control the main terms (C6). The rerun adds one
 use that is in range: Bach's bound, a statement about a single modulus N, makes the Carmichael
 test of §3.1 deterministic. If the announced proof stands, that test is deterministic
-unconditionally. The randomized test needs no hypothesis.*
+unconditionally. The randomized test needs no hypothesis. The complexity rerun adds two more
+in-range uses of the same bound: ω ∈ P^QR, and SQUAREFREE ≤ NR on the slice gcd(N, φ(N)) = 1 (§1;
+`rerun-complexity.md` K1b, K1d).*
