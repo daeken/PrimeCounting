@@ -129,6 +129,23 @@ This version replaces the synthesis at `e75ea97`.*
 > information is the conductor of the free Jacobi character. A reduction,
 > if one exists, must use constants, addition or integer operations on N that are not ring operations
 > mod N.
+>
+> **Cube factors and fixed prime powers (PR #57, [`work/cubefree.md`](work/cubefree.md)).** Sera asked
+> whether a prime to a power above 2 is easier to detect, for any one power. In the worst case it is not:
+> N is squarefree iff N^{k−1} is k-free, so a polynomial-time test for p^k ∣ N with any single fixed k
+> would put SQUAREFREE in P **[proved, elementary]**. For exponential algorithms it is: all p with p^k ∣ N
+> are found in N^{1/(4k)+o(1)} (Harvey–Hittmeir 2022), so squarefreeness takes N^{1/8} (not N^{1/6} as this
+> file said) and cubefreeness N^{1/12}. Balanced p^k q costs N^{1/(k+1)²} by the BDH lattice, which needs
+> the top 1/(k+1) of p's bits as a hint; an fpylll run matches the predicted bound within one bit for
+> k = 1, …, 6, and the hint-free lattice is diagonal, so inside that family the decision costs as much as
+> the search **[checked; restricted to BDH lattices]**. The cubic residue symbol on (ℤ[ζ₃]/N)^× is
+> computable without factoring and has conductor c₃(N) = ∏_{3∤v_p} p; N is cubefree iff N ∣ c₃(N)². Reading
+> c₃(N) is the squarefree decomposition problem again. In the generic group model a cubic certificate
+> ("the cubic symbol is trivial on {h : h³ ∈ G⁹}" and "ζ₃ is not a cube") never fires on cubefree N and
+> fires on 2/9 of random p³q; the ceiling is 1/4 for cubes against 1/3 for squares, and 1/(ℓ + 1) for a
+> prime exponent ℓ **[proved, model GG]**. So residue methods see cubes less often than squares, while
+> lattice methods see them more cheaply. Relative to QR, [Ω = 3] reduces to CUBEFREE, and on ω = 2 inputs
+> CUBEFREE reduces back to [Ω = 3].
 
 ## Executive summary
 
@@ -148,7 +165,8 @@ separation, or a unique remaining route to the conjecture. It has produced:
   odd N in [1001, 100001], also with no survivor (§3.3);
 - a few correct elementary facts: gcd(f(N), N) = gcd(f(0), N); coprime bases; a large-factor
   counting bound; the arithmetic-derivative leak (pq)′ = p + q; the downward reduction
-  between almost-primality tests; and, from the rerun, leak lemmas that expose disguised
+  between almost-primality tests; the powering reduction that makes every fixed k-free test at
+  least as hard as squarefreeness; and, from the rerun, leak lemmas that expose disguised
   factoring (§3.1);
 - restricted-model results that are correct inside their models: generic ring, a generic group
   model with residuosity oracles (where QR is worth only ω(N)), uniform-prime CRT model, fixed
@@ -216,6 +234,9 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   deterministic factoring algorithm takes Õ(N^{1/5}) (Harvey 2021; Harvey–Hittmeir 2022). The
   gap is between best known rigorous deterministic algorithms only; randomized and heuristic
   factoring (ECM, NFS) is subexponential. **[known, elementary]** (`rerun-wildcard.md` W2)
+  Squarefreeness alone is faster: Harvey–Hittmeir (Res. Number Theory 2022) list every p with
+  p^r ∣ N in N^{1/(4r)+o(1)}, so squarefreeness takes N^{1/8+o(1)} and cubefreeness N^{1/12+o(1)}.
+  **[known]** (`work/cubefree.md` §2)
 - **Relation to factoring.** FACTOR ∈ P implies all of ω, Ω, μ, λ, SEMIPRIME, squarefreeness
   in P. In the other direction φ(N) and σ(N) are factoring-equivalent (Miller 1976;
   Bach–Miller–Shallit 1986). For ω, Ω, d(N), SEMIPRIME, squarefreeness and quadratic
@@ -284,10 +305,12 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   perfect-power detection (Bernstein), hence prime-power detection. Polynomial squarefree
   factorization over 𝔽_q is easy via gcd(f, f′); its integer analogue is exactly what is not
   known. **[known]**
-- **Not known in P:** integer squarefreeness (best known deterministic N^{1/6+o(1)} via
-  Pollard–Strassen, as surveyed by Booker–Hiary–Keating 2015, who also give a GRH-based method
-  conjectured to run in subexponential time), ω, Ω, μ, λ, d, SEMIPRIME, quadratic residuosity mod
-  composite N, deciding whether N is a sum of two squares. **[known]**
+- **Not known in P:** integer squarefreeness (best known deterministic N^{1/8+o(1)}, Harvey–Hittmeir
+  2022; before that N^{1/6+o(1)} via Pollard–Strassen, as surveyed by Booker–Hiary–Keating 2015, who also
+  give a GRH-based method conjectured to run in subexponential time; Mulder 2023 computes the squarefree
+  decomposition in heuristic subexponential time with class groups), cubefreeness and every fixed k-free
+  property (each at least as hard, via N ↦ N^{k−1}), ω, Ω, μ, λ, d, SEMIPRIME, quadratic residuosity mod
+  composite N, deciding whether N is a sum of two squares. **[known]** (`work/cubefree.md` §1–§2)
 - **Analytic theory** (Hardy–Ramanujan, Erdős–Kac, Selberg–Delange, Dirichlet series with
   Euler products) describes averages and distributions. Reading a single coefficient at a
   specific N by Perron/Mellin inversion is not known to be cheap. These are known
@@ -429,6 +452,14 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   multiple of the exponent of T_a(ℤ/N) factors N completely (Miller's argument), and the squarefree
   kernel of |T_a(ℤ/N)| factors balanced semiprimes after O(1) quadratic tests. **[proved, elementary;
   checked numerically]** (`work/dickson-signs.md` Thm 1.3, Thm 4.1, Prop 4.2)
+- **k-free properties under powering.** Free_k(N) = Free_l(N^j) for every N iff j(k − 1) < l ≤ jk. So
+  SQUAREFREE(N) = Free_k(N^{k−1}) for every k, and no fixed k is easier than squares in the worst case;
+  "some prime to exactly the k-th power" is at least as hard as SQUAREFULL. CUBEFREE ⟺ N ∣ c₃(N)², with
+  c₃(N) = ∏_{3∤v_p} p. Computing core N, computing c₃(N) and computing the squarefree decomposition are
+  polynomial-time equivalent search problems, so SQUAREFREE ≤ CUBEFREE ≤ that search problem; whether
+  CUBEFREE ≤ SQUAREFREE is open. For Ω ≤ 3: [Ω = 3] ⟺ [ω = 1, N = p³] ∨ [ω = 2, ¬SQF, CF, not a square] ∨
+  [ω = 3, SQF], and on ω = 2, CF(N) ⟺ T₃(2N) ∨ T₃(N) ∨ [N = M², T₃(2M)]. **[proved, elementary; checked
+  numerically]** (`work/cubefree.md` Props 1.1–1.3, 5.1)
 
 ### 3.2 Restricted-model results (keep the model attached)
 
@@ -453,6 +484,8 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
 | introspection conjunctions ∧_{a∈A} [(X + a)^N = X^N + a] in (ℤ/N)[X]/(X^r − 1), A fixed, accept at most a (1 + 2 ln 2 + o(1))·(k·τ(r − 1)²/r)^{1/3} + o(1) fraction of pairs of k-bit primes; k^{−1/3+o(1)} at r ≈ (2k)² (`growing-identity.md` Lemma C, Thm C) | shape r depending only on the bit size; conjunctions of introspection identities only | uses Siegel–Walfisz inside its range; shapes chosen from N (AKS's rule) and shapes r ≈ n are not covered; the model accepts every prime, so it computes neither N mod 3 nor the top bit of N (C15) |
 | a generic algorithm with QR, Jacobi and residuosity oracles for exponents coprime to N is simulated from N and the type of (G/G^K, J) with error q_EQ/r + Pr[E_r]; for QR the type is ω(N), so QR can be removed on ω = 2 inputs; generic residuosity sees a square factor only when the smallest 2-adic level of p − 1 sits at an even-exponent prime (never for pq against p³q) (`squarefree-qr.md` Thm 5, Cors 5.1–5.3) | generic group model: N given, elements behind handles, MUL, INV, POW, EQ, JAC, RES_k | an elimination inside the model, not a separation; passes C15 because N is explicit; E_r is the event that the run writes down a nonzero multiple of a hidden prime r ∣ φ(N) |
 | with N hidden, QR and Jacobi cannot tell pq from p³q (`squarefree-qr.md` Cor 2.1) | query-only access to the functions QR_N and J_N | fails C15 (cannot compute N or its bit length); records only what the oracles know |
+| with the cubic residue symbol on (ℤ[ζ₃]/N)^× and residuosity exponents coprime to 3N, the type is the 3-adic level multiset of rad N and the height min_{3∤v_p} ℓ(p) − 1; the cubic certificate never fires on cubefree N and fires on p³q iff p ≢ ±1, q ≡ ±1 (mod 9), 2/9 of random p³q, with ceiling 1/4; for a prime exponent ℓ the ceiling is 1/(ℓ + 1); with symbol orders dividing L, pq and p^{1+L}q have the same type (`cubefree.md` Thm 4.1, Cors 4.3–4.5, Prop 4.6) | generic group model GG₃ over (ℤ[ζ₃]/N)^×, and its product with GG over (ℤ/N)^× and (ℤ[ζ_ℓ]/N)^× | eliminations inside the model; the certificate is also a real-model randomized one-sided test with cost O(t·9^ω) RES₉ queries |
+| the BDH lattice for N = p^r q without a hint is diagonal and carries no information; with a hint in range a sublattice of smaller covolume appears exactly when the search succeeds (`cubefree.md` Observation 2.2) | univariate BDH-type lattices spanned by N^a(P + x)^s | says nothing about other lattice constructions; checked with fpylll for r = 1, …, 6 |
 
 **Restricted sketches from the rerun (unreviewed).** Each needs a referee before it is cited as a
 theorem, and keeps its model when it is.
@@ -735,6 +768,11 @@ What a candidate has to handle, from §1, §3 and the checklist:
   certificate: [Jacobi trivial on {h : h² ∈ G⁴}] ∧ [−1 not a square] implies a square factor (and
   Ω ≥ 3). It fires on p²q exactly when p ≡ 3 and q ≡ 1 (mod 4) (**[proved]**, `work/squarefree-qr.md`
   Thm 5, Prop 6). On ω = 2 the deciding information is the conductor of the Jacobi character (Prop 4).
+- **Cube factors.** A cubic certificate sees p³ in p³q exactly when p ≢ ±1 and q ≡ ±1 (mod 9), and the
+  generic ceiling for cubes (1/4) is below that for squares (1/3). Relative to QR, a CUBEFREE test gives
+  [Ω = 3] and [Ω ≤ 3], and on ω = 2 inputs it is equivalent to [Ω = 3], so a polynomial-time CUBEFREE test
+  plus QR would decide T₃ and with it SEMIPRIME. Lower bounds on conductors certify squarefreeness but
+  certify cubefreeness only for small square parts (`work/cubefree.md` §4, §5, Prop 7.1).
 - Counting-type tests whose pass rate is exponentially small (Fermat-liar densities, square
   roots of 1) are unsamplable; `semiprime-aks.md` measured about 2^{−56} versus 2^{−53} at its
   size. The Fermat-liar group of pq is (ℤ/g)² with g = gcd(p − 1, q − 1), so its size is a
@@ -1003,6 +1041,11 @@ reject (K6): before claiming that an encoding is blind to ω or Ω, ask whether 
 from it in polynomial time, because if it can, the claim implies P ≠ NP. The referee recommends
 accepting it as a corollary of A.2 (`audit/referee-2026-11-30b.md` §8).
 
+**From the cubefree thread** (`work/cubefree.md` §10): whether non-generic use of the cubic symbol tells
+p³q from pq in the generic blind case ℓ(p) ≥ ℓ(q); whether CUBEFREE ≤ SQUAREFREE; a polynomial-time
+distinguisher for balanced p³q against pq (best known N^{1/16}); any cheap source of Θ(log p) bits about
+p to shorten the BDH hint; and the generic ceiling on p⁴q with the quartic symbol over ℤ[i].
+
 **Carried over from the previous plan:** the narrow oracle model of §5 (prove the
 guessing-plus-concentration elimination with explicit parameters, or show where it fails, with a
 reviewer running C5, C6, C11, C12 and C17); placing r₂(N), the sum-of-two-squares decision and the
@@ -1025,8 +1068,9 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 [`ideas/rerun-merged.md`](ideas/rerun-merged.md); `work/permutation-sign.md` (PR #49);
 `ideas/rerun-geometry.md` (PR #50); `work/multiplication-representations.md` (PR #51);
 `work/growing-identity.md` (PR #52); `ideas/rerun-complexity.md` (PR #53);
-`work/dickson-signs.md` (PR #54); and the referee report on PRs #49 and #51–#54,
-[`audit/referee-2026-11-30b.md`](audit/referee-2026-11-30b.md) (PR #55).*
+`work/dickson-signs.md` (PR #54); the referee report on PRs #49 and #51–#54,
+[`audit/referee-2026-11-30b.md`](audit/referee-2026-11-30b.md) (PR #55); `work/squarefree-qr.md`
+(PR #56); and `work/cubefree.md` (PR #57).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate

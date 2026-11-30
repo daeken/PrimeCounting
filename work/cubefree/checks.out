@@ -1,0 +1,36 @@
+[PASS] R1 SQF(N) = k-free(N^(k-1)): 149990 (N,k) pairs, N < 30000, k = 2..6, 0 failures
+      (0.2 s)
+[PASS] R2 powering reductions k-free -> l-free: 28 predicted (k,l,j) triples hold and 285 others fail on N < 20000, 0 exceptions; CUBEFREE reaches every l except [4]; 4-free reaches every l except [5, 6, 9]; SQF reaches every l >= 2
+      (0.7 s)
+[PASS] R3 Exact_k(N^k) = not squarefull: N < 30000, k = 2..5, 0 failures
+      (0.1 s)
+[PASS] R4 cubefree criteria: N < 60000 (49914 cubefree), 0 failures; per-prime discrepancy delta(v) = v + [v odd] - 2[3 does not divide v]: 0 for v <= 2, min over 3 <= v < 40 = 2
+      (0.3 s)
+[PASS] R5 k-free = N | c_m^(k-1), m >= k: 319968 cases, 0 failures
+      (0.3 s)
+[PASS] R6 core oracle and c_3 oracle each give the exponent pattern: N < 20000: core recursion 0 failures, c_3 recursion 0 failures
+      (2.2 s)
+[PASS] S1 cubic symbol by reciprocity: 11997 small cases and 200 cases with N up to ~100 bits, 0 mismatches
+      (0.5 s)
+[PASS] S2 conductor of the cubic symbol = c_3(N): all 105 N < 160 with 3 not dividing N, 0 failures
+      (10.0 s)
+[PASS] S3 cubic symbol sees v_p mod 3: 20 prime pairs: Jacobi(pq) = Jacobi(p^3 q) on [1,600) in 20/20; cubic symbol separates pq from p^3 q in 20/20; equal on pq and p^4 q in 20/20
+      (0.8 s)
+[PASS] S4 free cubic symbol = Artin symbol of Q(cuberoot N): 1010 (N, l) pairs, 0 failures
+      (3.5 s)
+[PASS] C1 cubic certificate (from factors): N < 60000, 3 not dividing N, omega >= 2: fires on 0 of 28448 cubefree (bad = 0) and on 507 of 5404 non-cubefree; p^3 q rule (p not +-1, q = +-1 mod 9) matches 1105/1105
+      (0.2 s)
+[PASS] C2 cubic certificate with sampled oracles: 737 N < 1500: sampled verdict = level rule in 737/737 (15 predicted fires); false fires on cubefree N: 0. 20-bit primes, 300 each: fires on 0 pq, 0 p^2 q, 72 p^3 q (expected 67 +- 7); sampled = level rule on 900/900
+      (1.6 s)
+[PASS] C3 height formula by brute force: all 59 N < 90 with 3 not dividing N, 0 failures
+      (1.7 s)
+[PASS] C4 certificate densities: 20000 random 28-bit pairs each; ell=2: 0.2501 (exp 0.2500), 0.3287 (exp 0.3333); ell=3: 0.2240 (exp 0.2222), 0.2530 (exp 0.2500); ell=5: 0.1598 (exp 0.1600), 0.1657 (exp 0.1667)
+      (3.4 s)
+[PASS] C5 composite exponents add certificates: 20000 random 28-bit pairs; k=6: 0.4965 (exp 0.5000); k=30: 0.5818 (exp 0.5833)
+      (1.2 s)
+[PASS] O1 Omega=3 versus cubefree: N < 200000: T3 = [omega=1, N=p^3] or [omega=2, not SQF, CF, not square] or [omega=3, SQF]: 0 failures; on the 64190 omega = 2 inputs, CF = T3(2N) or T3(N) or [N = M^2 and T3(2M)]: 0 failures
+      (1.6 s)
+[PASS] P1 sign families see exponents mod 2 only: Dickson sign on p^3 m equals sign on p m in 36/36 (a, k) cases; layered sign agrees on p^3 m and p1 p2 p3 m (p_i = p mod 4) in 2/2
+      (1.8 s)
+
+17/17 checks passed in 30 s
