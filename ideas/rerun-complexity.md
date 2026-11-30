@@ -30,8 +30,12 @@ or the checklist. Parts B–E were written after. Script: `ideas/rerun-complexit
     the elements killed by N − (D/N) form C_h × C_h with h = gcd(p − (D/p), q − (D/q)). So a
     torus Korselt test accepts a semiprime only when p − (D/p) = q − (D/q), which forces
     |p − q| = 2 and makes N + 1 a perfect square. It never accepts p²q. **For composite N,
-    "torus Korselt and N + 1 not a square" certifies Ω ≥ 3.** This explains the twin-prime counterexample of
-    `rerun-algebraic.md` C16 and repairs it. Census below 10⁶ in Part D.
+    "torus Korselt and N + 1 not a square" certifies Ω ≥ 3.** This explains the twin-prime
+    counterexample of `rerun-algebraic.md` C16 and repairs it. Census below 10⁶ in Part D.
+    *Overlap:* `work/growing-identity.md` (PR #52, merged while this note was in review) proves the
+    twin-prime characterization independently as Prop K and censuses it to 10¹², and its Thm B′
+    shows that every such pass hands over the factors. What K2 adds is the liar group, hence the
+    pass rate, at every pq.
   - **K3, SEMIPRIME ∈ SZK directly [sketch].** |ker(x ↦ x^N)| is N·G on (ℤ/N²)^× and (N/rad N)·G on
     (ℤ/N)^×. One Entropy Difference instance with gap ω(N) + log₂(N/rad N) gives 2 on squarefree pq
     and at least 3 on every other composite that is not a prime power. Extends W4 from ω to Ω = 2.
@@ -48,10 +52,11 @@ or the checklist. Parts B–E were written after. Script: `ideas/rerun-complexit
     theorem for an encoding X that is poly-time invertible implies SEMIPRIME ∉ P and so P ≠ NP.
     Negative results can only be restricted, conditional, or about lossy encodings. This is
     checklist A.2 stated as a theorem; I propose adding it to the checklist.
-- **Next steps.** (1) Extend K2 to every Lucas-sequence and torus family and run the census that
-  SYNTHESIS §6.1(b) asks for. (2) Attack the open arrow SQUAREFREE ≤ QR with adaptive QR queries
-  plus ring operations on pq versus p²q. (3) Turn K4's automaticity lemma into a formal-ring
-  version of `semiprime-identity.md` Thm 1, using a prime number theorem for automatic sequences.
+- **Next steps.** (1) Attack the open arrow SQUAREFREE ≤ QR with adaptive QR queries plus ring
+  operations on pq versus p²q. (2) Turn K4's automaticity lemma into a formal-ring version of
+  `semiprime-identity.md` Thm 1, using a prime number theorem for automatic sequences; PR #52's
+  model ladder does not reach this case. (3) The census of Korselt-type families that SYNTHESIS
+  §6.1(b) asked for is done in PR #52; K2's liar-group count could be extended to Φ_k-tori.
 
 ---
 
@@ -182,6 +187,15 @@ QR. They say nothing about whether QR, or SEMIPRIME, is in P.
 
 ### K2. Torus liars: an exact one-sidedness criterion for Korselt-type tests
 
+*Overlap, added at merge time.* `work/growing-identity.md` (PR #52) was merged while this note was in
+review. Its Proposition K proves Corollary 1 below for the Lucas torus L(d) and for T(d) (exponent
+N + 1), item 4 there is the p²q case, and it notes that an accepted pq factors as √(N + 1) − 1. Its
+census reaches 10¹², and its Theorem B′ shows that a torus pass hands over a multiple of the torus
+exponent, from which Miller's method splits N. So Corollary 2's certificate of Ω ≥ 3 is also a
+factorization. What this section adds is the liar group C_h × C_h at every pq, which gives the pass
+rate h²/((p − ε_p)(q − ε_q)): the torus analogue of the Fermat-liar count behind PR #52's item 3 and
+Cor B3.
+
 **Lemma [proved, elementary].** Let N = pq with p ≠ q odd primes, D coprime to N, ε_p = (D/p),
 ε_q = (D/q), and T the norm-1 torus of (ℤ/N)[√D], so T ≅ C_{p−ε_p} × C_{q−ε_q}. With
 E = N − (D/N) = pq − ε_pε_q,
@@ -208,9 +222,8 @@ every prime factor and ω is odd, the condition is p + 1 ∣ N + 1 for each p �
 Lucas–Carmichael condition (1977). Like Carmichael numbers they are sparse, so this is one-sided
 count information on a sparse set, the "coverage problem" of C16. Testing the property is co-RP, as
 for Korselt: for a uniform unit β of (ℤ/N)[√D], β/β̄ is uniform on T (Hilbert 90), and the liars
-form a subgroup. The lemma is the tool for item (b) of SYNTHESIS §6.1's next steps (prove each
-family never fires on Ω = 2) for quadratic tori; Lucas sequences with other exponents and
-higher-rank tori need their own version.
+form a subgroup. Item (b) of SYNTHESIS §6.1's next steps (prove each family never fires on Ω = 2,
+then census) is now done for these families by PR #52; Φ_k-tori and elliptic analogues remain.
 
 *Checks:* brute force over 132 (pq, D) cases with pq ≤ 17·19: |T| and h² exact. All semiprimes
 below 2·10⁵, eight values of D: 62 pass, all twin-type; no p²q passes. Census below 10⁶ with the
@@ -292,6 +305,14 @@ with n (products over a ≤ poly(n), digit-indexed constructions), where F3's gu
 condition applies. The model keeps Thm 1's C15 caveat: it computes primality but not the top bit of
 N.
 
+**Relation to `work/growing-identity.md` (PR #52, added at merge time).** Its model ladder has no
+formal-ring rung. A formal identity is decided at one prime shape above its degree, which is
+exponential in n, so there it is a per-input test (M3, open). Written as a nested conjunction, its
+bad primes at that shape divide resultants of about N bits, so Thm A applies only where good primes
+of size about N^{1/3} are shown to survive, which is the covering question above in another form.
+Its Lemma L is the quotient-ring version of the local verdict used here, and its Prop 0 (growing
+shapes with read-out decide exactly the languages in P) is the identity-program form of K6.
+
 ### K5. Bounded-arithmetic calibration: what a proof of SEMIPRIME ∈ P can look like
 
 **Statement [proved, standard witnessing].** Let Alg be a poly-time SEMIPRIME algorithm and consider
@@ -368,19 +389,19 @@ sizes; they are not evidence about the complexity of ω.
 
 ## Part E. Ranking after overlaps, and next steps
 
-1. **K2, torus liar lemma.** Proved, short, and it answers part of SYNTHESIS §6.1's next step (b)
-   for quadratic tori. Next: the same lemma for Lucas sequences with other exponents (N + 1, N − 1,
-   N − (Δ/N)) and for norm tori of higher degree, then the census to 10⁹ with patches.
-2. **K1, reduction map.** The open arrow SQUAREFREE ≤ QR is precise and small. Next: test whether
+1. **K1, reduction map.** The open arrow SQUAREFREE ≤ QR is precise and small. Next: test whether
    adaptive QR queries on ring expressions (QR of a^N − a, of Fermat-quotient-like elements,
    of Lucas values) can see the ℤ/p² versus ℤ/p difference; predicted null, since QR only reads the
    𝔽₂^ω quotient. Literature: Shallit–Shamir 1985 for K1e; the QR-versus-factoring literature for
    K1a/K1b as folklore.
-3. **K4, formal-ring Thm 1.** Write the automaticity lemma carefully, then try the covering step
+2. **K4, formal-ring Thm 1.** Write the automaticity lemma carefully, then try the covering step
    with Müllner's theorem. A small screen of formal binomial identities on odd squarefree N with
-   Ω ∈ {2, 3} would calibrate.
-4. **K6, checklist rule.** One line for the auditor to accept or reject.
-5. **K3, SEMIPRIME ∈ SZK.** A placement; write it up with W4.
+   Ω ∈ {2, 3} would calibrate. PR #52's ladder does not cover this rung.
+3. **K6, checklist rule.** One line for the auditor to accept or reject.
+4. **K3, SEMIPRIME ∈ SZK.** A placement; write it up with W4.
+5. **K2, torus liar groups.** Proved and short, but the twin-prime criterion and the census are
+   PR #52's (Prop K, §7), and its Thm B′ makes every pass a factorization. The pass-rate formula is
+   the increment. Next, if anyone wants it: the same liar-group count for Φ_k-tori.
 6. **K5, bounded-arithmetic calibration.** A literature question: which theory proves AKS in
    relative form.
 
@@ -390,7 +411,7 @@ The SYNTHESIS items below are applied in the same PR as this note.
 
 - `rerun-algebraic.md` C16 and SYNTHESIS §6.1: the twin-prime counterexample is exactly the case
   h = p − ε_p = q − ε_q of K2, and "N + 1 not a square" removes it. Quadratic norm-1 torus
-  Korselt tests are one-sided on composites after that patch.
+  Korselt tests are one-sided on composites after that patch (also PR #52, Prop K).
 - SYNTHESIS §1 (complexity placement): add ω ≤ QR (exact density; deterministic given Dirichlet-GRH
   via Bach), QR's blindness to multiplicity, and SEMIPRIME ∈ SZK.
 - Auditor: proposed checklist line A.11 (K6).

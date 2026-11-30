@@ -1,0 +1,13 @@
+== Part X: cross-characteristic primality probe, local identities, m in [2, 200000]
+   p=  101 r= 5 d=1 (periodic: p^d <= M): 160 identities, primes=17979, q1q2=21312; max |z| = 1.04 ([5, 1, 1]:legtr: 0.5478 vs 0.5531); pass all primes and all q1q2: 0; all primes but not all q1q2: 0  (11 s)
+      |z| > 3: 0 of 160 (about 0.4 expected under the null)
+   p=  101 r= 3 d=2 (periodic: p^d <= M): 120 identities, primes=17978, q1q2=19909; max |z| = 1.32 ([9, 1]:legtr: 0.4940 vs 0.5008); pass all primes and all q1q2: 1; all primes but not all q1q2: 0  (8 s)
+      |z| > 3: 0 of 120 (about 0.3 expected under the null)
+   p=  101 r= 7 d=6 (aperiodic: p^d > M): 200 identities, primes=17975, q1q2=17412; max |z| = 2.58 ([2, 1, 1]:legtr: 0.4897 vs 0.5034); pass all primes and all q1q2: 0; all primes but not all q1q2: 0  (12 s)
+      |z| > 3: 0 of 200 (about 0.5 expected under the null)
+   p=  103 r=13 d=2 (periodic: p^d <= M): 320 identities, primes=17977, q1q2=18122; max |z| = 2.70 ([9, 1]:tw1: 0.0009 vs 0.0002); pass all primes and all q1q2: 0; all primes but not all q1q2: 0  (20 s)
+      |z| > 3: 0 of 320 (about 0.9 expected under the null)
+   p= 1009 r= 7 d=1 (periodic: p^d <= M): 200 identities, primes=17979, q1q2=21565; max |z| = 2.08 ([6, 1]:trace: 0.0112 vs 0.0091); pass all primes and all q1q2: 0; all primes but not all q1q2: 0  (14 s)
+      |z| > 3: 0 of 200 (about 0.5 expected under the null)
+   p=10007 r= 5 d=4 (aperiodic: p^d > M): 160 identities, primes=17975, q1q2=21236; max |z| = 1.88 ([6, 1]:trace: 0.0002 vs 0.0000); pass all primes and all q1q2: 0; all primes but not all q1q2: 0  (11 s)
+      |z| > 3: 0 of 160 (about 0.4 expected under the null)

@@ -1,0 +1,7 @@
+== Part B: brute-force cross-check, odd N <= 1000000
+   Omega=3 sqfree: brute force 253 hits, enumeration 253, identical: True
+   Omega=2 sqfree: brute force 107 hits, enumeration 107, identical: True
+   squarefree pq accepted by K1 or K2: 0 (claim: 0)
+   non-squarefree Omega=3 N passing a fullness family (exponent test): 0 (claim: 0)
+   first 3-factor Carmichael numbers: [561, 1105, 1729, 2465, 2821, 6601, 8911, 10585, 15841, 29341, 46657, 52633]
+   first 3-factor Lucas-Carmichael numbers: [399, 935, 2015, 2915, 4991, 5719, 7055, 12719]

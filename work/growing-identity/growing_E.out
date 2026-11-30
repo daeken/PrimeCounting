@@ -1,0 +1,101 @@
+== Part E: exhaustive, odd N in [1001, 100001]
+
+-- regime 'mod': shapes r in [11, 59], 28 s
+   all odd N; class sizes: prime=9424, pq=17988, p^2=54, pqr=10576, Om3-nonsq=2776, Om>=4=8683
+   family                 prime               pq              p^2              pqr        Om3-nonsq            Om>=4
+   INTRO1         9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   INTRO123       9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   FROBCYC        9424  100.0%        4    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TWIST2            0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TRACE          9424  100.0%     2369   13.2%        0    0.0%       87    0.8%      184    6.6%        9    0.1% 
+   NORMFERMAT     9424  100.0%       63    0.4%        0    0.0%       62    0.6%        0    0.0%        7    0.1% 
+   FERMATB        9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   LUCASTORUS     9424  100.0%       64    0.4%        0    0.0%       40    0.4%        0    0.0%        4    0.0% 
+   KORSELT           0    0.0%        0    0.0%        0    0.0%       11    0.1%        0    0.0%        4    0.0% 
+   ORACLE            0    0.0%    17988  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   rough N (least prime factor > 13); class sizes: prime=9424, pq=8569, p^2=54, pqr=686, Om3-nonsq=256, Om>=4=2
+   family                 prime               pq              p^2              pqr        Om3-nonsq            Om>=4
+   INTRO1         9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   INTRO123       9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   FROBCYC        9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TWIST2            0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TRACE          9424  100.0%      127    1.5%        0    0.0%        1    0.1%        0    0.0%        0    0.0% 
+   NORMFERMAT     9424  100.0%       54    0.6%        0    0.0%        9    1.3%        0    0.0%        0    0.0% 
+   FERMATB        9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   LUCASTORUS     9424  100.0%       63    0.7%        0    0.0%       11    1.6%        0    0.0%        0    0.0% 
+   KORSELT           0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   ORACLE            0    0.0%     8569  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   N whose every cofactor N/p is >= r; class sizes: prime=0, pq=6902, p^2=54, pqr=9387, Om3-nonsq=1334, Om>=4=8562
+   family                 prime               pq              p^2              pqr        Om3-nonsq            Om>=4
+   INTRO1            0      -         0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   INTRO123          0      -         0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   FROBCYC           0      -         0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TWIST2            0      -         0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TRACE             0      -         1    0.0%        0    0.0%        4    0.0%        1    0.1%        5    0.1% 
+   NORMFERMAT        0      -        46    0.7%        0    0.0%       62    0.7%        0    0.0%        7    0.1% 
+   FERMATB           0      -         0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   LUCASTORUS        0      -        61    0.9%        0    0.0%       40    0.4%        0    0.0%        4    0.0% 
+   KORSELT           0      -         0    0.0%        0    0.0%       11    0.1%        0    0.0%        4    0.0% 
+   ORACLE            0      -      6902  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   first non-prime example per (family, class):
+     FROBCYC     pq         N=8367 = 3*2789  r=17
+     LUCASTORUS  Om>=4      N=29315 = 5*11*13*41  r=17
+     LUCASTORUS  pq         N=1007 = 19*53  r=11
+     LUCASTORUS  pqr        N=1595 = 5*11*29  r=17
+     NORMFERMAT  Om>=4      N=2125 = 5^3*17  r=13
+     NORMFERMAT  pq         N=1267 = 7*181  r=13
+     NORMFERMAT  pqr        N=1105 = 5*13*17  r=19
+     TRACE       Om3-nonsq  N=1233 = 3^2*137  r=13
+     TRACE       Om>=4      N=1125 = 3^2*5^3  r=13
+     TRACE       pq         N=1027 = 13*79  r=17
+     TRACE       pqr        N=1005 = 3*5*67  r=23
+
+-- regime 'aks': shapes r in [101, 563], 73 s
+   all odd N; class sizes: prime=9424, pq=17988, p^2=54, pqr=10576, Om3-nonsq=2776, Om>=4=8683
+   family                 prime               pq              p^2              pqr        Om3-nonsq            Om>=4
+   INTRO1         9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   INTRO123       9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TWIST2            0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TRACE          9424  100.0%     7553   42.0%       54  100.0%     1421   13.4%      636   22.9%      540    6.2% 
+   NORMFERMAT     9424  100.0%       55    0.3%        1    1.9%       50    0.5%        7    0.3%        9    0.1% 
+   FERMATB        9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   LUCASTORUS     9424  100.0%       64    0.4%        0    0.0%       40    0.4%        0    0.0%        4    0.0% 
+   KORSELT           0    0.0%        0    0.0%        0    0.0%       11    0.1%        0    0.0%        4    0.0% 
+   ORACLE            0    0.0%    17988  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   rough N (least prime factor > 13); class sizes: prime=9424, pq=8569, p^2=54, pqr=686, Om3-nonsq=256, Om>=4=2
+   family                 prime               pq              p^2              pqr        Om3-nonsq            Om>=4
+   INTRO1         9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   INTRO123       9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TWIST2            0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   TRACE          9424  100.0%     3411   39.8%       54  100.0%       18    2.6%        8    3.1%        0    0.0% 
+   NORMFERMAT     9424  100.0%       45    0.5%        1    1.9%        5    0.7%        2    0.8%        0    0.0% 
+   FERMATB        9424  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   LUCASTORUS     9424  100.0%       63    0.7%        0    0.0%       11    1.6%        0    0.0%        0    0.0% 
+   KORSELT           0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   ORACLE            0    0.0%     8569  100.0%        0    0.0%        0    0.0%        0    0.0%        0    0.0% 
+   N whose every cofactor N/p is >= r; class sizes: prime=0, pq=22, p^2=0, pqr=2835, Om3-nonsq=364, Om>=4=5426
+   family                 prime               pq              p^2              pqr        Om3-nonsq            Om>=4
+   INTRO1            0      -         0    0.0%        0      -         0    0.0%        0    0.0%        0    0.0% 
+   INTRO123          0      -         0    0.0%        0      -         0    0.0%        0    0.0%        0    0.0% 
+   TWIST2            0      -         0    0.0%        0      -         0    0.0%        0    0.0%        0    0.0% 
+   TRACE             0      -         0    0.0%        0      -       111    3.9%        7    1.9%      131    2.4% 
+   NORMFERMAT        0      -         0    0.0%        0      -        24    0.8%        3    0.8%        9    0.2% 
+   FERMATB           0      -         0    0.0%        0      -         0    0.0%        0    0.0%        0    0.0% 
+   LUCASTORUS        0      -         0    0.0%        0      -        25    0.9%        0    0.0%        3    0.1% 
+   KORSELT           0      -         0    0.0%        0      -         4    0.1%        0    0.0%        4    0.1% 
+   ORACLE            0      -        22  100.0%        0      -         0    0.0%        0    0.0%        0    0.0% 
+   first non-prime example per (family, class):
+     LUCASTORUS  Om>=4      N=29315 = 5*11*13*41  r=223
+     LUCASTORUS  pq         N=1007 = 19*53  r=101
+     LUCASTORUS  pqr        N=1595 = 5*11*29  r=131
+     NORMFERMAT  Om3-nonsq  N=6845 = 5*37^2  r=167
+     NORMFERMAT  Om>=4      N=12025 = 5^2*13*37  r=191
+     NORMFERMAT  p^2        N=7921 = 89^2  r=337
+     NORMFERMAT  pq         N=1517 = 37*41  r=131
+     NORMFERMAT  pqr        N=1105 = 5*13*17  r=131
+     TRACE       Om3-nonsq  N=1025 = 5^2*41  r=109
+     TRACE       Om>=4      N=1071 = 3^2*7*17  r=113
+     TRACE       p^2        N=1369 = 37^2  r=223
+     TRACE       pq         N=1003 = 17*59  r=101
+     TRACE       pqr        N=1001 = 7*11*13  r=103
+   composites passing INTRO123 in 'aks' regime: 0; passing full AKS: 0
