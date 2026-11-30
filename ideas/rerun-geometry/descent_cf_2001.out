@@ -1,0 +1,6 @@
+[D prime] CF digits mod 2, control (x/D): n=138071, groups=7007, H=1.000, H|key=0.649, groups>=30 cover 0.77, H there=0.688
+[D prime] CF digits mod 2, H(x,D) mod 8: n=138071, groups=7007, H=1.999, H|key=1.875, groups>=30 cover 0.77, H there=1.967
+[D prime] CF digits mod 4, control (x/D): n=138071, groups=32117, H=1.000, H|key=0.000, groups>=30 cover 0.33, H there=0.000
+[D prime] CF digits mod 4, H(x,D) mod 8: n=138071, groups=32117, H=1.999, H|key=1.470, groups>=30 cover 0.33, H there=1.936
+[D prime] CF digits mod 8, control (x/D): n=138071, groups=62063, H=1.000, H|key=0.000, groups>=30 cover 0.13, H there=0.000
+[D prime] CF digits mod 8, H(x,D) mod 8: n=138071, groups=62063, H=1.999, H|key=1.023, groups>=30 cover 0.13, H there=1.880
