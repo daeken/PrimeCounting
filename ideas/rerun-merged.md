@@ -194,6 +194,12 @@ Two cautions travel with it:
      40–64 bits with the log₂N control.
 3. Theory. Write the descent model as a rewriting system and attempt the closure lemma in it.
 
+*[2026-11-30: step 1 for the permutation identity and the W1(c) search are done in
+`work/permutation-sign.md`. The prime case is Wang–Wu 2019 (Thm 1.2); the composite μ form was not found in
+the sources read. Every family examined (Rédei, Dickson, étale algebras, ±1 quotients) has a closed-form
+composite sign, and every closed form needs the factors. Theorem 5.1 there is the congruence-level case of
+the closure lemma.]*
+
 **Why first.** Reciprocity is the project's only precedent for computing factor-sensitive data without
 factoring, all five lists converged here, the searches are cheap, and both outcomes are useful. A proof is
 a clean restricted theorem that explains why the Jacobi symbol is easy and μ is not. A counterexample

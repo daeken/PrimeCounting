@@ -1,0 +1,10 @@
+F1 etale algebras: 132 (f, N) cases, 8 polynomials of degree 2 and 3; sign = (D/N)(mu chi_-4)^deg for k = 3 mod 4, +1 for k = 1 mod 4
+F2 Redei functions: 5808 (N, k, a) cases, a in {-1, +-2, 3, 5, -3}; sign = mu(N)(-a/N) for k = 3 mod 4, +1 for k = 1 mod 4
+F3 Dickson local sign: 3160 (p, k) pairs, odd k < 62, p < 1200: s(p) = ((p - chi_-4(p)) / k)
+F3 Dickson global sign: 2436 (N, k) pairs, odd squarefree N < 1500: sign = (Psi(N)/k)
+F4 Dickson on non-squarefree N: 393 (N, k) pairs; sign = prod_p ((p - chi_-4(p))/k) * T(p)^(e-1); T(p) == (p/k) on all 124 (p,k): True
+F4 Hensel factor T(p) = (p/k): 1141 more (p, k) pairs, odd k < 40, p < 700
+F5 power map mod +-1: 3040 (N, k) pairs; sign = prod_(p=3 mod 4) (k/((p-1)/2)) * chi_-4(k)^(w_(1 mod 8) + w1*w3)
+
+0 failures; 82.9 s
+exit 0

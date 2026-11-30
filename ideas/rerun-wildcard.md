@@ -84,6 +84,12 @@ families, compute p ↦ s_p(f) for p < 10^4 and test whether it is a character m
 with a closed-form composite sign would be decisive and very large; otherwise the dichotomy gets evidence.
 *Run after drafting (Part B):* x^3, x^7, x^11 give −χ₋₄(p) (minus a character); Dickson D₅(x,1) gives a character
 mod 40, so its composite sign is χ(N) and computable; D₇(x,1) is periodic mod 168 but not ± a character.
+**[Corrected 2026-11-30, `work/permutation-sign.md` §5.]** Two of these classifications ignored the domain. On its
+domain (p ≡ 2 mod 3), x^3 has the character (3/p) as local sign, so its composite sign is the computable (3/N′).
+D₅(x,1) is not a character: no product of two domain classes (p ≡ ±2 mod 5) lies in the domain, so the
+multiplicativity check compared nothing, and the composite sign (Ψ(N)/5) takes opposite values on 13 and
+3·7·13 ≡ 13 (mod 20). The identity above holds for every valid k (k > N is not needed) and extends to all odd N
+through Liouville's λ(N). Read on the domain, the sign dichotomy holds at the congruence level (Thm 5.1 there).
 
 ---
 
@@ -421,7 +427,7 @@ Scripts in `ideas/rerun-wildcard/`, pure Python plus sympy/numpy, each under a m
 |---|---|---|
 | `sign_check.py` | W1 identity, all odd squarefree N < 3000, k ∈ {3, 5, 7, 11, 13, nextprime(N)} with gcd(k, λ(N)) = 1 | 5,697 / 5,697 pairs match; μ(N) = (−1/N)·sgn for every k ≡ 3 (mod 4) |
 | `sign_check.py` (pair) | Is the global sign a congruence function? k = 103 | N = 13, 41, 69, 377 are all ≡ 13 (mod 28); signs −1, −1, +1, +1 |
-| `dickson.py` | Local sign p ↦ sgn(f on F_p) for primes p < 1500: is it ± a Dirichlet character? | x^3, x^7, x^11: −χ₋₄(p) (minus a character, the μ-type case). Dickson D₅(x,1): a character mod 40 (computable side). D₇(x,1): periodic mod 168 but not ± a character. D₁₁, D₁₃: inconclusive (too few primes per class mod 1680) |
+| `dickson.py` | Local sign p ↦ sgn(f on F_p) for primes p < 1500: is it ± a Dirichlet character? | x^3, x^7, x^11: −χ₋₄(p) (minus a character, the μ-type case). Dickson D₅(x,1): a character mod 40 (computable side). [Corrected 2026-11-30: x^3 and D₅ are misclassified, and the character test passes vacuously when no product of two domain classes is in the domain; see W1(c).] D₇(x,1): periodic mod 168 but not ± a character. D₁₁, D₁₃: inconclusive (too few primes per class mod 1680) |
 | `oscillation.py` | W3 switch count of 1[Ω(N) ≤ 2] on [2^{n−1}, 2^n) | n = 10…22: 348 … 984,064 switches; ratio to 2^n·log n/n rises slowly from 1.48 to 1.67 |
 
 ---

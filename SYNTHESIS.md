@@ -1,7 +1,7 @@
 # Counting the prime factors of N: a synthesis
 
-*Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47). This version
-replaces the synthesis at `e75ea97`.*
+*Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47) and for the
+permutation-sign work (PR #49). This version replaces the synthesis at `e75ea97`.*
 
 > **Status.** An external review and an independent audit
 > ([`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md)) found that the previous
@@ -24,6 +24,17 @@ replaces the synthesis at `e75ea97`.*
 > statements in older notes, one of them in this file (§4.2). The 62 candidates are deduplicated
 > into 13 mechanisms and ranked in [`ideas/rerun-merged.md`](ideas/rerun-merged.md); §7 gives the
 > next round.
+>
+> **Permutation signs (PR #49, [`work/permutation-sign.md`](work/permutation-sign.md)).** The
+> power-map sign identity is proved for every valid exponent and extended to every odd N: a layered
+> power map has sign (−1)^{(N − d(N²))/2} = λ(N)·(−1/N). Dickson, Rédei and étale-algebra families
+> have closed-form signs, and every closed form needs the factors. An exact criterion says which sign
+> families reduce to Jacobi symbols, and it corrects two classifications in the wildcard list (§4.2).
+> Every sign examined is either a congruence function of N or equivalent, under randomized
+> reductions, to μ, λ or a Jacobi symbol of a hidden integer such as φ(N). No reciprocity law exists
+> for power-map signs, and proving one of these signs hard would separate UP ∩ coUP from ZPP. A sign
+> decides SEMIPRIME under the promise Ω ∈ {2, 3}; bounded sign families cannot decide it without one
+> (§6.1, §6.3).
 
 ## Executive summary
 
@@ -48,8 +59,9 @@ separation, or a unique remaining route to the conjecture. It has produced:
   CRT model, fixed character families, finite automata (prior art: Coons 2010), and now
   fixed-shape identity programs (§3.2);
 - factor-free characterizations: μ(N) as a single Jacobi sum and as the sign of one explicit
-  permutation, both with complete elementary proofs, and ω(N) mod 2 as a root number (§3.4).
-  These are information, not algorithms.
+  permutation, λ(N) as the sign of another, all with complete elementary proofs, and ω(N) mod 2
+  as a root number (§3.4). These are information, not algorithms: the permutation signs are
+  equivalent to μ and λ themselves under randomized reductions (§6.3).
 
 **The central error** was treating information *present* in an encoding as if that settled
 whether it can be *efficiently extracted*. O(n) bits of log N recover N; a single residue
@@ -60,7 +72,9 @@ equal means) as if they gave an indistinguishable simulation (§4).
 
 **What next.** The merged ranking (§7) puts first the question all five idea lists reached
 from different sides: whether any reciprocity-type descent can compute a product of
-non-character local factors, such as μ(N) (§6.3). Next come two single calculations that could
+non-character local factors, such as μ(N) (§6.3). For permutation signs the congruence-level
+answer is now exact: a sign family reduces to Jacobi symbols iff its local sign, restricted to the
+family's domain, extends to a character. Next come two single calculations that could
 each close a hub (class numbers mod 2^k, §6.4; twisted second moments at composite modulus,
 §6.2), the growing-shape form of the AKS question (§6.1), and one lattice-point experiment.
 
@@ -198,6 +212,17 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   two adjacent integers decides SEMIPRIME: d(N) = 3 means N = p², and d(N) = 4 means pq or p³,
   which a cube test separates. **[proved, elementary]** (`rerun-fourier.md` F3,
   `semiprime-round.md` S4, `rerun-analytic.md` A9)
+- **Congruence criterion for sign families.** Let a family of CRT-local permutations have local sign
+  s(p) and domain depending only on p mod M. Its composite sign ∏_{p∣N} s(p) is a function of N mod
+  some M′ iff s, on the domain classes, extends to a character of the group they generate. Otherwise,
+  for every M′ there are N₁ ≡ N₂ (mod M′) in the domain with opposite signs. Power maps x ↦ x^k with
+  k ≡ 3 (mod 4) are congruence families iff 3 ∣ k, and then the sign is (3/N′), N′ the part of N prime
+  to 3. **[proved, elementary]** (`work/permutation-sign.md` Thm 5.1, Cor 5.2)
+- **SEMIPRIME as one sign, on a promise.** For odd N, the layered power map σ_k(x) = g·(x/g)^k
+  (g = gcd(x, N)) is a poly-time permutation of ℤ/N, and x ↦ −σ_k(x) has sign λ(N). So for odd N with
+  Ω(N) ∈ {2, 3}, N is a semiprime iff that permutation is even. **[proved, elementary]**
+  (`work/permutation-sign.md` Thm 3.1, Cor 3.2, Cor 3.3). This is information, not an algorithm:
+  computing the sign is equivalent to computing λ(N).
 
 ### 3.2 Restricted-model results (keep the model attached)
 
@@ -216,6 +241,7 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
 | ω, Ω not k-regular (`additive-functional.md` §4) | finite automata | prior art: Coons 2010 |
 | no fixed-shape identity separates Ω = k from Ω = k + 1 for k ≥ 2; a pure identity that holds for all large semiprimes holds on whole residue classes (`semiprime-identity.md` Thm 1, Cor 1) | fixed-shape programs: fixed integer matrices, N only in polynomial exponents and coefficients, outputs = zero tests mod N (mod N^κ for pure programs), Jacobi symbols of outputs and N mod M₀, under any Boolean combination | computes primality and N mod M but not the top bit of N (C15); fooling pairs differ hugely in size; mod N^κ, κ ≥ 2, for programs that are not pure is heuristic; proof re-read for this update |
 | a single-point elliptic identity [P(N)]Q = O that holds for all large semiprimes forces P = 0 (`semiprime-identity.md` Prop 2) | one rational point of infinite order | the multi-output elliptic version is conditional on Lang–Trotter / Bunyakovsky-type input |
+| no finite set of permutation-sign features, together with N mod M, separates a semiprime from some N with Ω(N) = 2 + 2t (`permutation-sign.md` Prop 6.4) | CRT-local permutation families whose local sign at p^e depends only on (p mod M, e) | families whose period grows with N (Dickson maps at k > N) are outside it; the features cannot compute the top bit of N (C15) |
 
 **Restricted sketches from the rerun (unreviewed).** Each needs a referee before it is cited as a
 theorem, and keeps its model when it is.
@@ -261,9 +287,11 @@ progress until someone computes one efficiently: none is known to be computable 
 | object | value | label | what blocks extraction |
 |---|---|---|---|
 | Σ_{x mod N} ((ax² + bx + c)/N), with gcd(2a·disc, N) = 1 | μ(N)·(a/N) for odd squarefree N; absolute value ≥ 3 otherwise | [proved, elementary] (`semiprime-round.md` S1, `rerun-fourier.md` F1) | N terms; expanding the Jacobi symbol through its Gauss sum returns the Ramanujan sum c_N(1) = μ(N), with no descent |
-| sgn(x ↦ x^k on ℤ/N), k ≡ 3 (mod 4) coprime to λ(N) | μ(N)·(−1/N) for odd squarefree N | [proved, elementary; re-checked; prior art unchecked] (`rerun-wildcard.md` W1) | no method is known; the sign is the parity of a "degree-k Dedekind sum" with no second argument for reciprocity to swap |
+| sgn(x ↦ x^k on ℤ/N), k ≡ 3 (mod 4) odd and coprime to the exponent of (ℤ/N)^× | μ(N)·(−1/N) for odd squarefree N; x ↦ −x^k and the Rédei map R_k(x, −1) have sign μ(N) | [proved, elementary; prime case known: Wang–Wu 2019] (`rerun-wildcard.md` W1; `work/permutation-sign.md` Thm 2.1, Cor 2.2, Thm 4.1) | equivalent to μ under randomized reductions; the sign is a character of conductor 4 in k, so reciprocity has nothing to descend on, and no Jacobi-type law exists (`permutation-sign.md` Prop 6.1, Prop 6.3) |
+| sign of the layered power map σ_k(x) = g·(x/g)^k, g = gcd(x, N), k as above | (−1)^{(N − d(N²))/2} = λ(N)·(−1/N) for every odd N (λ is Liouville's function); x ↦ −σ_k(x) has sign λ(N) | [proved, elementary] (`work/permutation-sign.md` Thm 3.1, Cor 3.2) | equivalent to λ under randomized reductions; the sign is d(N²) mod 4, the parity of a divisor count |
 | root number of E_{jN}: y² = x³ + x² − jN, with j small and 27jN − 4 prime | (−1)^{ω(N)} up to computable factors | [empirical] (`rerun-fourier.md` F13) | local root numbers need the factors; an approximate functional equation costs ≳ √rad(N) (A10, sketch) |
 | the quaternion algebra over ℚ ramified exactly at the p ∣ N | definite iff ω(N) is odd | [known] (`rerun-algebraic.md` C4, `rerun-wildcard.md` W10) | realizing it needs a total non-residue, which is a quadratic-residuosity problem |
+| sgn(D_k on ℤ/N), D_k the Dickson polynomial, prime k > N + 1 | (Ψ(N)/k) for odd squarefree N, Ψ(N) = ∏_{p∣N}(p − (−1/p)); for N = pq with p ≡ q ≡ 1 (mod 4) this is (φ(N)/k) | [proved, elementary] (`work/permutation-sign.md` Thm 4.3) | a Jacobi symbol of a hidden integer; it depends on k, so an oracle for it returns many bits, and whether such an oracle factors N is open (`permutation-sign.md` Question 6.5) |
 | 1 + min_m [v₂(h(−Nm)) − ω(m)] over small m | ω(N) | [empirical] (`rerun-fourier.md` F4; `semiprime-round.md` S3 for the ω = 2 test) | exact h factors N; h mod 2^k is open (§6.4) |
 | the mean over a of \|K(a, 1; N)\|⁴/N² | about 2^{ω(N)} | [empirical; heuristic variance] (`semiprime-round.md` S1) | no fast Kloosterman evaluation at composite modulus is known |
 | D(N) − D(N − 1) | d(N), which is 2^ω for squarefree N | [proved, elementary] (§3.1) | the best known exact D takes about x^{1/3} steps, and a size-windowed version would factor N |
@@ -271,8 +299,8 @@ progress until someone computes one efficiently: none is known to be computable 
 | the coefficient of N^{−s} in ½(P(s)² + P(2s)), P the prime zeta function | 1 if Ω(N) = 2, else 0 | [proved, elementary] (`rerun-analytic.md` A5) | the series is cheap to evaluate; linear extraction of one coefficient is blocked (A1, sketch) |
 | the virtual cohomological dimension of SL₂(ℤ[1/N]) | 1 + ω(N) | [known] (Borel–Serre); the generating set ⟨S, T, diag(N, N^{−1})⟩ is a [sketch] (`rerun-algebraic.md` C5) | every known computation goes through the local Bruhat–Tits trees |
 
-The first four rows are four faces of μ(N), or of ω(N) mod 2. Whether any of them can be computed
-efficiently is the subject of §6.3.
+The first five rows are faces of μ(N), λ(N) or ω(N) mod 2, and the sixth is a Jacobi symbol of the
+hidden integer Ψ(N). Whether any of them can be computed efficiently is the subject of §6.3.
 
 ---
 
@@ -306,18 +334,22 @@ tested mechanically.
 ### 4.2 Refuted or corrected in the rerun round
 
 The rerun round (PRs #42–#47) refuted one conjectured lemma and found six over-broad statements
-in older notes. Each location now carries a dated note; the sources are listed in
-[`ideas/rerun-merged.md`](ideas/rerun-merged.md) §7.
+in older notes. The permutation-sign work (PR #49) corrected two classifications in the wildcard
+list. Each location now carries a dated note; the sources are listed in
+[`ideas/rerun-merged.md`](ideas/rerun-merged.md) §7 and
+[`work/permutation-sign.md`](work/permutation-sign.md) §5.
 
 | claim | where | correction | source |
 |---|---|---|---|
-| signs of algebraic permutation families are Dirichlet characters in p, so the global sign is a congruence function of N | `rerun-algebraic.md` C4 | **[refuted]** for power maps. For prime k ≡ 3 (mod 4), k ≥ 7, the local sign is −χ₋₄(p), which is periodic but not a character, and the global sign μ(N)·(−1/N) is not a function of N mod M for any M (§3.4) | `rerun-wildcard.md` W1 |
+| signs of algebraic permutation families are Dirichlet characters in p, so the global sign is a congruence function of N | `rerun-algebraic.md` C4 | **[refuted]** for power maps. For prime k ≡ 3 (mod 4), k ≥ 7, the local sign is −χ₋₄(p), which is periodic but not a character, and the global sign μ(N)·(−1/N) is not a function of N mod M for any M (§3.4). The congruence criterion of §3.1 is the exact form, with witness pairs at fixed moduli for six families, e.g. x^7: 983 ≡ 11·13 (mod 840) with signs +1 and −1 | `rerun-wildcard.md` W1; `work/permutation-sign.md` §5 |
 | Korselt-type properties are "not testable with poly(n) bases in general" | this file, previous §6.1 | testable: co-RP with random bases, deterministic under GRH by Bach's bound; true only on a sparse set (§3.1) | `rerun-algebraic.md` C16 |
 | root numbers attached to N telescope to congruences | `round3.md` B5 | false: the root number of y² = x³ + x² − N carries (−1)^{ω(N)} **[empirical]** | `rerun-fourier.md` F13 |
 | even exact h does not give ω | `classgroup.md` §3.2 | one discriminant does not; a multiplier family does **[empirical]**. Moot for algorithms, since exact h factors N | `rerun-fourier.md` F4 |
 | a summatory function cannot give a pointwise value without the factorization | `analytic.md` Wall A | d(N) = D(N) − D(N − 1); the obstruction is the cost of computing D exactly | `rerun-fourier.md` F3, `semiprime-round.md` S4, `rerun-analytic.md` A9 |
 | r₂, r₄, r₈ are cheap closed forms | `round8-unanchored.md` §9 | they are divisor sums, and r₄(N) = 8σ(N) for odd N, which factors N | `rerun-fourier.md` Part C |
 | any factorization-dependent generic-ring algorithm must produce a zero divisor | `literature/known.md` §6 | over-broad: Miller–Rabin separates primes from composites without one. Thm 1 of `semiprime-identity.md` gives the correct fixed-shape statement | `semiprime-round.md` S6, `semiprime-identity.md` Thm 1 |
+| x ↦ x^3 is a μ-type, non-character case | `rerun-wildcard.md` W1(c) and its script table | on its domain (p ≡ 2 mod 3) the local sign of x^3 is the character (3/p), so its composite sign is the computable (3/N′); the classification ignored the domain | `work/permutation-sign.md` Cor 5.2 |
+| Dickson D₅(x, 1) has a character mod 40 as local sign, so its composite sign is computable | `rerun-wildcard.md` W1(c) and its script table | the test passed vacuously, because no product of two domain classes (p ≡ ±2 mod 5) lies in the domain. The composite sign (Ψ(N)/5) is not a congruence function: 13 and 3·7·13 are congruent mod 20 and have opposite signs | `work/permutation-sign.md` Thm 4.3, Thm 5.1 |
 
 ---
 
@@ -411,6 +443,13 @@ What a candidate has to handle, from §1, §3 and the checklist:
 - **Guess-indexed families factor N.** If an identity's passing set depends on
   (p mod r, q mod r), running every guess over the small primes r factors N (§3.1, residue
   leakage). A useful family needs a guess-independent passing set.
+- **Permutation signs read only the parity of Ω.** For odd N, the poly-time permutation
+  x ↦ −σ_k(x) of ℤ/N has sign λ(N), so under the promise Ω(N) ∈ {2, 3} SEMIPRIME is one permutation
+  sign, and on that class it is equivalent to λ under randomized reductions. Without the promise, no
+  finite set of bounded-period sign families, together with N mod M, separates a semiprime from
+  integers with Ω = 2 + 2t (**[proved, model: bounded-period sign families]**,
+  `work/permutation-sign.md` Cor 3.3, Prop 6.4). Families whose period grows with N, such as Dickson
+  maps at k > N, are outside that model; their signs are Jacobi symbols of hidden integers (§6.3).
 - Counting-type tests whose pass rate is exponentially small (Fermat-liar densities, square
   roots of 1) are unsamplable; `semiprime-aks.md` measured about 2^{−56} versus 2^{−53} at its
   size. The Fermat-liar group of pq is (ℤ/g)² with g = gcd(p − 1, q − 1), so its size is a
@@ -474,6 +513,20 @@ to computable factors (§3.4). Three lists, in four phrasings, conjectured the s
 descent reaches a product of non-character local factors. W1 shows that the conjecture has
 content, because power maps have local signs that are not characters (§4.2).
 
+**What the permutation-sign work settled** ([`work/permutation-sign.md`](work/permutation-sign.md)).
+The W1 identity holds for every valid exponent k, not only primes k > N, and extends to every odd N
+through Liouville's λ(N) (§3.4). Rédei, Dickson, étale-algebra and ±1-quotient families all have
+closed-form composite signs, and every closed form needs the factors. The dichotomy is exact at the
+level of congruences (§3.1): a sign family reduces to Jacobi symbols, that is, to a function of N mod M,
+iff its local sign extends to a character of the group generated by the family's domain classes, and
+otherwise no fixed modulus works. It has to be read on the domain: the local sign −χ₋₄(p) of x^3 is not
+a character on all primes, but x^3 is a congruence family, because on its domain p ≡ 2 (mod 3) that
+sign agrees with (3/p). Outside the congruence case, every sign examined is equivalent under randomized
+reductions to μ, to λ, or to a Jacobi symbol of a hidden integer such as φ(N). Reciprocity stops at a
+precise point: the power-map sign is a character of conductor 4 in k, so the k side carries nothing to
+descend on, and no law P(k, N)·P(N, k) = R(N mod m, k mod m) can hold, because the swapped sign
+P(N, k) of x ↦ x^N on ℤ/k is identically +1.
+
 Two cautions travel with it:
 
 - **It only makes sense in a model.** With arbitrary poly-time post-processing,
@@ -482,16 +535,22 @@ Two cautions travel with it:
   combined, a theorem there is in-model (C15), and it must be checked against trivial functions
   the model cannot compute.
 - **Unrestricted, it is out of reach.** The "only if" half of W1's dichotomy, applied to power
-  maps, says μ(N) is not poly-time computable. That implies factoring ∉ P, hence P ≠ NP. Only an
-  in-model version is a realistic theorem target.
+  maps, says μ(N) is not poly-time computable. That implies factoring ∉ P, hence P ≠ NP. More
+  exactly, μ and λ lie in UP ∩ coUP, so such a proof would show UP ∩ coUP ⊄ ZPP
+  (`work/permutation-sign.md` Prop 6.2). Only an in-model version is a realistic theorem target.
 
-Next steps, cheapest first: a literature check on whether μ(N) = (−1/N)·sgn(x ↦ x^k) or the
-conic-sum identity is already stated (Lerch 1896, Frobenius 1914, Brunyate–Clark on
-Zolotarev–Frobenius); a few searches of a few hours each, all predicted null (a reciprocity
-relation for Σ_x ((x² + c)/N), the same for twisted Dedekind sums, more permutation families
-such as Dickson and Rédei maps, the joint kernel of power-residue symbols for e = 3, 4, 8, and
-reciprocity-computable invariants of Γ₀(N) at 40–64 bits with the log₂N control); then the
-closure lemma, stated for a rewriting-system model of descent.
+Done: the literature check for the permutation identity, and the search over Dickson and Rédei
+maps. The prime case of the identity is Wang–Wu (2019, Thm 1.2), and power maps on finite groups are
+Hablicsek–Mantilla-Soler (2011). Neither treats ℤ/N with its zero divisors or mentions μ, so the
+composite statement is folklore-level; the λ, Dickson and congruence-criterion results were not found
+in the four sources read, and a wider search (checklist A.9) comes before any novelty claim. Next
+steps, cheapest first: the same literature check for the conic-sum identity; the remaining searches,
+all predicted null (a reciprocity relation for Σ_x ((x² + c)/N), the same for twisted Dedekind sums,
+the joint kernel of power-residue symbols for e = 3, 4, 8, and reciprocity-computable invariants of
+Γ₀(N) at 40–64 bits with the log₂N control); Question 6.5 of `work/permutation-sign.md`, whether an
+oracle for the Dickson signs (Ψ(N)/k) at large primes k factors N, since that is the one sign family
+whose answers carry more than one bit; then the closure lemma, stated for a rewriting-system model of
+descent, with the congruence criterion as its congruence-level special case.
 
 ### 6.4 Additive counts, class numbers and genus theory
 
@@ -541,10 +600,13 @@ close it.
 The merged ranking, with the reasons for each position, is in
 [`ideas/rerun-merged.md`](ideas/rerun-merged.md) §3–§4. In order:
 
-1. **Non-character local factors (R1, §6.3).** The literature check, a few searches predicted
-   null, then the closure lemma in a rewriting-system model of descent. A proof would be a
-   restricted theorem showing that, inside the model, the Jacobi symbol is computable and μ is
-   not. A counterexample would be the result the project is looking for.
+1. **Non-character local factors (R1, §6.3).** The permutation-sign search is done
+   (`work/permutation-sign.md`): every sign family examined is a congruence function or equivalent
+   to μ, λ or a hidden Jacobi symbol. Next: the remaining searches predicted null, Question 6.5 on
+   Dickson-sign oracles, then the closure lemma in a rewriting-system model of descent, with the
+   congruence criterion as its base case. A proof would be a restricted theorem showing that, inside
+   the model, the Jacobi symbol is computable and μ is not. A counterexample would be the result the
+   project is looking for.
 2. **Class numbers mod 2^k (R3, §6.4).** The composite Mordell congruence: does h(−Nm) mod 4
    determine a non-trivial square root of 1 mod N?
 3. **Twisted second moments at composite modulus (R4, §6.2).** Redo Young's or Bettin's
@@ -581,7 +643,7 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 `ideas/rerun-fourier.md` (PR #42), `ideas/semiprime-round.md` (PR #43),
 `ideas/rerun-algebraic.md` (PR #44), `work/semiprime-identity.md` (PR #45),
 `ideas/rerun-wildcard.md` (PR #46) and `ideas/rerun-analytic.md` (PR #47), merged in
-[`ideas/rerun-merged.md`](ideas/rerun-merged.md).*
+[`ideas/rerun-merged.md`](ideas/rerun-merged.md); and `work/permutation-sign.md` (PR #49).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate

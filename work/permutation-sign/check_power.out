@@ -1,0 +1,12 @@
+T0 Lerch/Frobenius: 23645 pairs (m <= 240, odd k <= 2m+1 coprime to m)
+T1 plain power map: 35444 (N,k) pairs, N < 2500 squarefree (11920 with N even, 3072 with random prime k in (N,4N+20]); 3797 invalid k confirmed non-bijective
+T1' non-squarefree N: x^k (k=3,5,7) never bijective on Z/N: 2928 cases
+T2 layered power map: 32474 (N,k) pairs, 2 <= N < 2500 (3055 with N odd and not squarefree)
+T3 localization: 387 odd N with omega >= 2 (layered map with random prime k; linear map x -> a x with (a/N) = -1 checked too)
+T4 Gauss-lemma form: 5432 permutations
+T5 k = 3: 399 odd squarefree N < 2500 with all prime factors 2 mod 3 (or 3): sign = (3/N'), also as a cubic floor sum
+T6 promise Omega in {2,3}: 770 odd N; SEMIPRIME(N) == [sign = chi_-4(N)] every time
+T7 involution form: 1249 odd N < 2500: Fix(iota) = d(N^2), sign = (-1)^((N - d(N^2))/2); x -> -sigma_k(x) has sign lambda(N); x -> -x^k has sign mu(N) on squarefree N
+
+0 failures; 46.2 s
+exit 0
