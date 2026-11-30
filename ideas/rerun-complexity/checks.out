@@ -1,0 +1,19 @@
+[PASS] K1a  P(QR | Jacobi=+1) = 2^(1-omega), odd non-square N < 3000  1037 N, 0 mismatches
+[PASS] K1c  (Jacobi, QR) law identical on pq and p^2 q  31/31 pairs
+      (1.6 s)
+[PASS] K1b  primes <= 2 ln^2 N give codim = omega; incremental QR algorithm finds min(omega,3)  18810 odd non-square N < 200000 with no factor <= 2ln^2 N; max 175 QR queries, mean 82.4
+      (1.7 s)
+[PASS] K1d  all small units are N-th power residues  <=>  gcd(N, phi(N)) = 1  (all odd N)  49950 odd N in [101, 10^5); non-squarefree flagged 9464/9464; squarefree composites outside the slice 10394/30919
+[PASS] K1d  same, rough N (no prime factor <= 2 ln^2 N)  78354 N in (1.5e5, 1e6); squarefree composites outside the slice 19/13612
+      (11.4 s)
+[PASS] K1e  d(N^k), k <= omega+2, interpolates to degree omega with linear coefficient Omega  N < 20000, 0 mismatches
+      (2.2 s)
+[PASS] K1f  SEMIPRIME = lambda(N) + prime factors <= N^(1/4) + primality  all 2 <= N < 1000000
+      (2.1 s)
+[PASS] K2a  torus T(Z/pq) has (p-e_p)(q-e_q) points and h^2 liars, h = gcd(p-e_p, q-e_q)  132 (N, D) cases, brute force
+[PASS] K2b  torus Korselt passes pq  <=>  p - e_p = q - e_q (twin-type); never passes p^2 q  N < 200000, 8 values of D: 62 passing pq, all twin-type; p^2 q passes: 0
+[PASS] K2c  torus Korselt + 'N+1 not a square' never accepts Omega = 2 (N < 10^6)  D=-1: Omega=2: 16 pass (0 after patch), Omega=3: 116 pass (105 after patch), Omega=4: 85 pass (76 after patch), Omega=5: 7 pass (6 after patch); D=2: Omega=2: 8 pass (0 after patch), Omega=3: 34 pass (31 after patch), Omega=4: 8 pass (8 after patch); D=3: Omega=3: 29 pass (29 after patch), Omega=4: 5 pass (5 after patch); D=5: Omega=2: 9 pass (0 after patch), Omega=3: 22 pass (21 after patch), Omega=4: 3 pass (3 after patch)
+      (5.8 s)
+[PASS] K3   |ker x^N| = (N/rad N) G on (Z/N)^*, N G on (Z/N^2)^*; ratio rad(N)  odd N < 180, brute force
+      (0.3 s)
+total 25.0 s
