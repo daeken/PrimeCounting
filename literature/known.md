@@ -398,14 +398,38 @@ the Fourier story, its precise status matters.
   long-standing question in algorithmic number theory."
   Booker, Hiary, Keating, *Detecting squarefree numbers*, Duke Math. J. **164**
   (2015), 1735–1766; arXiv:[1304.6937](https://arxiv.org/pdf/1304.6937).
-- **Best unconditional:** Pollard–Strassen gives squarefree testing in
-  $O_\varepsilon(N^{1/6+\varepsilon})$, improvable to
-  $O(N^{1/6 - c/\log\log N})$ — **exponential in $\log N$**, practical only to
-  $\sim10^{70}$, and at that size "it is always better to try to factor"
-  (*op. cit.*).
-- **Conditional:** a GRH-based method is conjectured (not proven) to run in
+- **Best unconditional (updated 2026-11-30, `work/cubefree.md` §2):** Harvey and
+  Hittmeir, *A deterministic algorithm for finding r-power divisors*, Res. Number
+  Theory **8** (2022), no. 94 (ANTS XV; arXiv:2202.12401), Thm 1.1: all $p$ with
+  $p^r \mid N$, for $r \le \lg N$, in $O(N^{1/(4r)}(\lg N)^{10+\varepsilon}/r^3)$,
+  deterministic. Their abstract: squarefreeness in $O(N^{1/8+\varepsilon})$,
+  where "the best rigorous bound for this problem was $O(N^{1/6+\varepsilon})$"
+  (Pollard–Strassen, as surveyed by Booker–Hiary–Keating, who also give
+  $O(N^{1/6 - c/\log\log N})$, practical only to $\sim10^{70}$). The worst case
+  is $p \approx N^{1/(2r)}$, $q \approx N^{1/2}$; balanced $p^r q$ costs
+  $N^{1/(r+1)^2}$ (their Remark 3.5, after Boneh–Durfee–Howgrave-Graham,
+  CRYPTO '99). Gao–Feng–Hu–Pan (arXiv:2512.19076, Dec 2025) improve only the
+  log factors. **Exponential in $\log N$.**
+- **Conditional:** Booker–Hiary–Keating assume GRH for quadratic Dirichlet
+  $L$-functions and output a square factor or a proof of squarefreeness; the
+  running time is conjectured (their Conj 3.1, not proven even under GRH) to be
   $\exp[(\log N)^{2/3+o(1)}]$ — **subexponential, still super-polynomial.**
-- **Restricted model:** not detectable by bounded-depth circuits (§6).
+- **Heuristic:** Mulder, *Fast square-free decomposition of integers using class
+  groups* (arXiv:2308.06130, 2023): $N = a^2 b$ in heuristic expected time
+  $L_N[1/2]$ under conjectural assumptions (his Assumptions 3.4). By
+  `work/cubefree.md` Prop 1.3 this also decides every $k$-free property.
+- **Characterizations:** Gu–Martin (arXiv:1709.02411): for $N \ge 10$, $N$ is
+  squarefree iff $A(k,N) = G(k,N)$ (counts of automorphic representations);
+  computing $A$ needs the factorization. They write "we do not know any
+  polynomial-time algorithm for testing squarefreeness."
+- **Restricted model:** not detectable by bounded-depth circuits (§6;
+  Shparlinski 2003).
+- **$k$-free and cubefree:** for fixed $k$, $N$ is squarefree iff $N^{k-1}$ is
+  $k$-free, so no fixed $k$ is easier in the worst case; the best known
+  exponents are $N^{1/(4k)}$ (cubefree: $N^{1/12}$). Hales–Hiary
+  (arXiv:2209.15586) give a decision-form "factor or prove $r$-power free" in
+  $N^{1/(r+2)}$. Coron–Faugère–Renault–Zeitoun (CT-RSA 2016): $p^r q^s$ factors in
+  polynomial time when $r$ or $s \ge (\log p)^3$. See `work/cubefree.md`.
 
 No $\mathrm{poly}(\log N)$ algorithm — unconditional or under GRH — is known.
 

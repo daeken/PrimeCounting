@@ -1,0 +1,16 @@
+Experiment 1: N = p^r q with b = 64-bit p, q.  u = unknown low bits of p.
+ r  m   n | u found u pred(m,n) u asympt | hint bits hint/b 1/(r+1) | search 2^hint as N^e 1/(r+1)^2 | sec
+ 1 10  20 |      29          30     32.0 |        35  0.547   0.500 |               0.2734    0.2500 | 0
+ 2  8  25 |      38          39     42.7 |        26  0.406   0.333 |               0.1354    0.1111 | 0
+ 3  7  30 |      42          43     48.0 |        22  0.344   0.250 |               0.0859    0.0625 | 3
+ 4  6  34 |      44          45     51.2 |        20  0.312   0.200 |               0.0625    0.0400 | 11
+ 5  6  38 |      45          46     53.3 |        19  0.297   0.167 |               0.0495    0.0278 | 30
+ 6  5  38 |      45          46     54.9 |        19  0.297   0.143 |               0.0424    0.0204 | 28
+
+Experiment 2: r = 3, b = 64, m = 5, n = 22, u = 39 (in range).  log2 ||first LLL vector|| - log2 det^(1/n):
+  correct hint on p^r q : mean -0.70, range [-1.01, -0.54]
+  wrong hint on p^r q   : mean +0.38, range [+0.27, +0.58]
+  random hint, random N : mean +0.32, range [+0.08, +0.46]
+  no hint (P = 0): basis diagonal = True; entries N^max(0, m - floor(s/r)) X^s depend on N only through its size, so the lattice (and anything LLL returns) is the same for p^r q and any other N
+
+Summary: measured u within 3 bits of the (m, n) prediction for 6/6 r; correct-hint gap below every wrong/random gap by 0.62 bits; no-hint basis diagonal: True.  Total 73 s
