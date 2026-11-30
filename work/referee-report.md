@@ -573,3 +573,61 @@ Green on a different axis). Fine.
 
 *Addendum audited at `main` = `4e5d618`. Probes not re-run (CRT-mechanism / diagnostic, not bearing on the
 findings); methodology inspected and consistent with earlier rounds.*
+
+---
+
+## Round 10 addendum — the GRH proof discharges H1 (external event, 2026-11-30)
+
+**Event.** Levent Alpöge, working with Anthropic's Claude, announced (20 Nov 2026) a proof of
+the Riemann Hypothesis **and of the Generalized Riemann Hypothesis for Dirichlet
+$L$-functions**. It is a Lean formal development (≈17 M lines, 175,187 files), independently
+machine-checked (M. Rubinstein, Waterloo, 21 & 26 Nov; A. Sutherland, MIT; E. Arledge; the
+`nanoda` kernel; compact re-proof by L. Sernau et al., Anthropic, 25 Nov). Status: Lean-
+verified and holding up across independent re-checks; **not yet journal-peer-reviewed** (the
+human-readable drafts rest on the Lean proof).
+
+**Label audit — what this changes, and what it does not.**
+
+1. **H1 ("GRH for a single large modulus") is discharged — verified, not over-claimed.** Across
+   `consistency-gate.md` (H1), `gcc.md` (§2.1 giant-factor stratum), `gcc-archimedean.md`
+   ($\le4d$-bit full-law), and `adaptive-schedule.md`, every H1 invocation is *literally*
+   "effective equidistribution of primes in APs to one modulus $r$ ($r\le N^{1/2-\epsilon}$)."
+   That is the Dirichlet-$L$ form of GRH — **exactly** what Alpöge proved. The discharge is
+   sound; no file invokes GRH in a form stronger than Dirichlet-$L$ GRH for its H1.
+
+2. **H2 (Bombieri–Vinogradov) was already a theorem** — unchanged.
+
+3. **H3 (Erdős–Kac-in-sub-bands) is NOT a GRH consequence and remains conditional.** It is a
+   distributional CLT-type law for $\omega$ over restricted bands / polynomial-value arguments,
+   independent of the zero-free region. **Do not let "GRH proved" promote H3.** The
+   bare-$\omega$-oracle separation (polynomial + structured) is now **[conditional: H3 alone]**.
+
+4. **Adaptive case — the strengthening is EK-only, no "GRH stronger than GRH" (precision check,
+   confirming `adaptive-schedule.md`'s new banner).** The round-8 correction required the inputs
+   uniform over adaptive conditionings. Its GRH coordinate is covered *without* strengthening:
+   Alpöge's GRH is for all Dirichlet characters, and Lemma 2 (CRT-conditioning) keeps each
+   conditioned event a single-modulus AP, so plain GRH applies. The residual strengthening is
+   confined to EK (uniform over adaptively-selected sequences). `adaptive-schedule.md`'s claim
+   that the GRH part needs no strengthening is **CORRECT**.
+
+5. **Scope caveat — do NOT over-read (GAP to guard against).** Alpöge covers **Dirichlet**
+   $L$-functions only. The class-group / real-quadratic background citations
+   (`classgroup.md` Hafner–McCurley subexp class group; `round7-hatch4.md` regulator
+   subexponentiality) invoke GRH for **Hecke/Dedekind** $L$-functions of number fields — **not
+   covered**. They are background on the hardness of computing $h,R_N$, not project results, and
+   nothing in the barrier map depends on them being open (the hatch-4 closures rest on $R_N$
+   being exponential-length, not on any GRH); so no relabel is warranted there, but do not claim
+   those became unconditional.
+
+6. **`known.md` / SYNTHESIS §2 squarefree testing:** the GRH-conditional subexponential bound
+   (Booker–Hiary–Keating) becomes unconditional insofar as its GRH is Dirichlet-form, but is
+   **still super-polynomial** — "not known in P" status unchanged.
+
+**Net verdict.** The reclassification in SYNTHESIS.md (status callout, §4.3, §4.5, §6, §7, §8)
+is **sound and not over-claimed**: H1 and H2 are theorems; the separation's analytic content is
+now exactly **Erdős–Kac-in-sub-bands** (plus its uniform-over-histories form for the adaptive
+case); the unstructured-query gap and the $c\cdot\omega$ cell are untouched (neither was a GRH
+question).
+
+*Addendum written at `main` = `41c3c97`. No probes bear on this (external mathematical event);
+GRH scope and verification status confirmed from the sources cited in SYNTHESIS.md's footer.*

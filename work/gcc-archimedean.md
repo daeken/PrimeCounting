@@ -1,5 +1,14 @@
 # Closing the Archimedean coordinate of the Coprimality Conjecture
 
+> **⚡ Hypothesis-status update (2026-11-30): GRH is now a theorem.** Alpöge (with Anthropic's
+> Claude, 20 Nov 2026; Lean-verified) proved GRH for Dirichlet $L$-functions. The
+> **[proved, GRH]** lines below — each of the $\le4d$ large-prime bits being a single modular
+> event $N\equiv\rho\pmod r$ that GRH renders $b$-blind — are now **unconditional**, and the
+> BV-mean line was already unconditional. So the **full conditional law** of
+> $\omega_{>y}(f(N))$ given $b(N)$ is $b$-free **modulo (H3) Erdős–Kac-in-sub-bands alone**;
+> GRH no longer appears. The §7 observation that "no averaging or short-interval result
+> removes that GRH" is now moot — GRH is proved outright. (See SYNTHESIS.md status callout.)
+
 **Thread role:** hardness worker, round 5 — close (or sharply characterize) the **last open coordinate** of
 the Generic Coprimality Conjecture. `work/gcc.md` reduced the whole GCC gap — and, via
 `work/unified-barrier.md` (OCC, Thm R) and `work/jacobi-escape.md` (the three-hatch decision), the

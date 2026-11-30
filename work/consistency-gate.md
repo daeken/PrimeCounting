@@ -1,5 +1,16 @@
 # The Consistency Gate: factor refinement discharges cross-query consistency
 
+> **⚡ Hypothesis-status update (2026-11-30): GRH is now a theorem.** Alpöge (with Anthropic's
+> Claude, 20 Nov 2026; Lean-verified) proved GRH for Dirichlet $L$-functions. Every
+> **(H1) GRH / "GRH for one large modulus"** input below is *exactly* effective prime
+> equidistribution in APs to a single modulus — the Dirichlet-$L$ form — so **H1 is
+> discharged**, and **(H2) Bombieri–Vinogradov** was already an unconditional theorem. Hence
+> every "[conditional: GRH]" or "[conditional: BV/GRH]" label below is now **unconditional**,
+> leaving **(H3) Erdős–Kac-in-sub-bands as the sole remaining analytic hypothesis**. In
+> particular the full computational-indistinguishability conclusion of Theorem 3, which the
+> text repeatedly notes *"requires H1 (GRH)"*, now holds modulo H3 alone. (See SYNTHESIS.md
+> status callout and §4.3.)
+
 **Thread role:** hardness worker, round 6 — close (or correct) the **sole remaining gate** of the
 Generic Coprimality Conjecture program: `gcc.md` §5 / `oracle-separation.md` §5's
 **consistency ⇒ `gcd`-witness** reduction. After `gcc.md` (modular coordinate, Thm 1) and

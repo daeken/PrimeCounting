@@ -1,5 +1,16 @@
 # Discharging the OCC adaptive-schedule clause: a hybrid + CRT-conditioning reduction
 
+> **⚡ Hypothesis-status update (2026-11-30): GRH is now a theorem.** Alpöge (with Anthropic's
+> Claude, 20 Nov 2026; Lean-verified) proved GRH for Dirichlet $L$-functions. Everywhere this
+> note imports **{GRH, BV, EK}**, GRH and BV are now theorems, so the imported stack is just
+> **{EK-in-sub-bands}**. The referee's true-primes correction — that the inputs must hold
+> *uniformly over adaptive conditionings* — is now refined: the **GRH/BV part of that uniform
+> demand is discharged with no strengthening**, because Alpöge's GRH is for *all* Dirichlet
+> characters and Lemma 2's CRT-conditioning leaves each conditioned event a single-modulus AP
+> (so **no "GRH stronger than GRH"**); the residual strengthening lives **entirely in the EK
+> input** (EK uniform over adaptively-selected value sequences). The RED-only $\delta_j=0$ and
+> Theorem 1's algebraic reduction were already unconditional. (See SYNTHESIS.md §4.5.)
+
 **Thread role:** hardness worker, round 9 — SYNTHESIS.md §8 direction 1 / §6 open #2. The
 **adaptive-schedule clause** of the Oblivious Coprimality Conjecture is the single gap shared by the
 representation barrier (`unified-barrier.md` Thm R, `jacobi-escape.md`), the polynomial-oracle separation
