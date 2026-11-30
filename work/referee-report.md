@@ -357,3 +357,114 @@ adversaries.*
 
 *Addendum audited at `main` = `4d90d9b`; probe `work/consistency-gate/refine_probe.py` re-run (400
 samples, reproduced).*
+
+---
+
+# Addendum (round 7) — `work/general-queries.md` (PR #33) and `work/lattice-hatch4.md` (PR #31)
+
+Audited at `main` = `dc94fd4`. `general-queries.md` is the direct response to my H0 finding (it tries to
+extend the separation past polynomial queries). `lattice-hatch4.md` tests whether LLL/Coppersmith is a
+"hatch-4" primitive. Probe `general_probe.py` Mode B re-run (800 samples): combined AUC 0.539 vs NEG
+control 0.528, within the 40-feature noise band — consistent with the doc; not fabricated.
+
+## `work/general-queries.md` — **split verdict: §1/§3 SOUND; §2 EH is CIRCULAR for the open case**
+
+### §1 spine extension + §3 structured-family reductions — **SOUND, and genuine progress**
+The spine (coprimality dichotomy, consistency gate, coprime base) really is query-form-independent — every
+step is a `gcd`/division fact about the explicit query *integers*, blind to the circuit that formed them.
+Prop 1.2 (spine holds unconditionally for all general-integer queries) is correct. And §3's reductions are
+correct and valuable: for the **structured** families the ω-relevant large primes are pinned to a small,
+free `poly(n)`-bit witness —
+- `⌊N/a⌋`: `a·⌊N/a⌋ = N − (N mod a)`, so for `p|N`, `p∤a`: `p | ⌊N/a⌋ ⟺ p | (N mod a)` ✓
+- `isqrt`: `p | ⌊√N⌋ ⟺ p | (N − ⌊√N⌋²)` (a `≤ n/2+1`-bit witness) ✓
+- Beatty `⌊αN⌋` → floor-quotient of `sN`; bit-masks → affine or floor-truncation ✓
+
+So the floor / isqrt / Beatty / high-low-bit-mask families **reduce to affine/polynomial queries plus a
+residue witness** — they are covered by the *existing* polynomial result (modulo H1–H3), with **no new
+hypothesis**. This is real, honest closure, and it is the substantive content of the note. Had the note
+stopped here, the honest headline would be: "the structured general-query families reduce to the polynomial
+theorem; the spine is form-free; the genuinely unstructured case remains open."
+
+### §2 Equidistribution Hypothesis (EH) — **CIRCULAR for the unstructured case (the coordinator's worry, confirmed)**
+EH (§2.1) states: *conditioned on the cheap-observable class `𝒢` of `N`, `ω_{>T}(Q(N))` is distributed
+independently of `(p,q)`, jointly over a non-adaptive schedule.* But the conclusion the note wants is
+exactly: *the transcript `(ω(Q_i))` is simulable from `N` alone* — i.e. `(ω(Q_i)) ⊥ (p,q) | 𝒢`. Since
+`ω = ω_{≤T}` (simulable from `𝒢`) `+ ω_{>T}`, that conclusion **is** EH. **EH ≈ the conclusion**, not an
+independent reduction.
+
+Contrast the polynomial stack, which is **not** circular: there, residue-measurability (a *consequence of
+polynomiality*, `gcc.md` Lemma 1.2) reduced "`ω(f(N)) ⊥ (p,q) | 𝒢`" to statements about **prime
+distribution** — GRH/BV/Erdős–Kac — which are pre-existing facts of analytic number theory with **no
+reference to the oracle**. The blindness was *derived*. For an unstructured circuit (digit reversal, mid-bit
+scramble) residue-measurability is gone (the note concedes this, §0), so there is no reduction to a
+prime-distribution fact — EH simply *posits* the blindness. Assuming "ω of arbitrary circuit outputs looks
+`(p,q)`-independent" is assuming the oracle is useless.
+
+Therefore the framings that EH is "the general-query analogue of H3, **not a new kind of hypothesis**"
+(§2.1) and "a **strictly weaker**, query-form-free analytic input" (§Intro) **overclaim**. H3 (Erdős–Kac
+for `f(pq)` in sub-bands) is an oracle-free statement about the ω-distribution of an arithmetic sequence,
+from which blindness is *derived* via residue-measurability; EH for unstructured circuits is the blindness
+itself, with no derivation. The note does partly concede this (§6 open #1: "EH for unstructured
+digit-scramble circuits is **not** reducible to GRH/BV/EK… a new-domain equidistribution hypothesis"), which
+is the honest line — but it is buried under headline claims that the gap is "closed" and EH is "the same
+kind as H3."
+
+### §4 "adaptive general queries = identical OCC gap, no new hole" — **OVERCLAIMED (rests on an EH-flavored genericity assumption)**
+Floor division gives a primitive polynomials lack: `⌊N/a⌋ = q` exactly when `a = p`, a factor-marking
+needle. §4 argues this needle "has no pointer" (`ω(⌊N/a⌋)` is erratic, with no gradient toward `a=p`), so
+adaptive floor search can't localize `p` faster than exhaustive, hence reduces to the *same* OCC clause.
+This is plausible, but "`ω(⌊N/a⌋)` is a generic integer's ω with no informative trend in `|a−p|`" is itself
+an **unproved genericity assumption of the same flavor as EH** — not a reduction to the *identical* OCC
+clause. Labeled `[analysis]`, which is honest about its status, but "opens **no new gap**" is stated too
+strongly: floor adaptivity is a new primitive whose harmlessness is conjectured, not reduced to the existing
+clause.
+
+### Honest scope — what the note actually establishes
+- **Structured general queries** (floor, isqrt, Beatty, bit-masks): **reduced to the polynomial theorem +
+  residue witnesses** — genuine progress, modulo the same H1–H3. ✓
+- **The algebraic spine**: form-free and unconditional for *all* general queries. ✓
+- **Fully general (unstructured) queries**: **still open.** EH ≈ the conclusion, so "closed modulo EH" is
+  relabeling the open problem, not closing it.
+- The §6 upgrade from "*open for general-integer queries*" to "*proved for general-integer queries,
+  non-adaptive, modulo EH*" is therefore **honest only if EH's near-equivalence to the conclusion is stated
+  in the same breath.** As written ("closes most of that gap") it overstates. **Recommendation:** restate as
+  "*structured general queries are reduced to the polynomial theorem; the spine is form-free and
+  unconditional; fully general/unstructured queries remain open, with EH essentially a restatement of the
+  desired blindness, not an independent analytic input.*"
+
+**Net on PR #33:** the spine-is-form-free observation and the structured-family reductions are a real,
+correct contribution that genuinely shrinks the H0 gap. But the note does **not** "close most of" the
+general-query gap: the part that was actually open (non-polynomial, non-floor-structured queries) is
+"closed" only by a hypothesis (EH) that is tantamount to the conclusion. The coordinator's read is correct.
+
+## `work/lattice-hatch4.md` — **SOUND; exemplary methodology**
+Claim: Coppersmith/LLL/Schnorr lattice reduction is not hatch 4 — it collapses to hatch 1 (small-root =
+factor) + magnitude + congruence. Verdict **SOUND**, and the empirical discipline is the best in the set:
+- **Out-of-sample transfer, not in-sample CV**, as the honest metric — and a **negative control** (L1b, a
+  provably ω-blind fixed lattice row-scaled by powers of `N`) that reads *identically* to L1a in-sample,
+  decisively exposing the in-sample 0.56–0.63 as overfitting. This is exactly the right way to kill a
+  spurious AUC, and most docs in this project don't do it.
+- A **positive control** (plant factor high-bits → recovers the factor 60/60) showing the *only* working
+  route is hatch 1.
+- A genuine **numerical-trap** disclosure (fpylll double-precision GSO silently corrupts profiles above
+  ~500-bit determinants; mpfr-400 required) — a real, non-obvious pitfall.
+
+One qualification: §3(d)'s "**shape-deviation ⟺ short vector below GSA ⟺ small root ⟺ a divisor**" is a
+**heuristic/structural argument, not a theorem** — the reverse direction (any ω-dependent shape deviation
+*must* come from a divisor in the tuned window) is asserted, not proved. It is honestly placed under "the
+theoretical argument" and **not** tagged `[proved]`, and it is backed by the held-out-null experiment, so
+this is fine — but §3(d) calling it "The general principle" and §5 saying lattice reduction is "closed, with
+… a mechanism" slightly overstate a heuristic. And the §5 "barrier **tight** at ω" / "covers **every** known
+classical primitive" lines inherit the round-5 caveat: "tight" is relative to the *named* hatches, and the
+lattice result is empirical+heuristic, not a theorem like the (also-sketch) Thm G. No new error; recommend
+the one-word hedge on "principle."
+
+### Label fixes (this PR)
+1. `general-queries.md` §2/§6: note that EH is, for the unstructured case, essentially equivalent to the
+   conclusion (not an independent reduction like H3); the honest status is structured-closed /
+   unstructured-open. §4's "no new gap" rests on an unproved genericity assumption.
+2. `lattice-hatch4.md` §3(d): note the "⟺ … ⟺ factor" chain is a heuristic (empirically supported), not a
+   proved theorem.
+
+*Addendum audited at `main` = `dc94fd4`; `general_probe.py` Mode B re-run (800 samples), consistent with
+the doc. `lattice_probe.py` not re-run (needs `fpylll`); methodology and controls inspected and sound.*

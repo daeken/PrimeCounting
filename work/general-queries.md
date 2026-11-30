@@ -170,6 +170,20 @@ value sequence `{f(N)}`. EH is the same statement with the sequence widened from
 query" clause defining the object — the object is any coprime integer the circuit writes, and
 EH speaks about *its* ω directly.
 
+> **[Referee note, round-7 audit].** For the **unstructured** case, EH is **essentially equivalent to the
+> conclusion**, not an independent reduction — so "the general-query analogue of H3, not a new kind of
+> hypothesis" and "a strictly weaker analytic input" overstate. EH asserts `ω_{>T}(Q(N)) ⊥ (p,q) | 𝒢`,
+> which (since `ω_{≤T}` is `𝒢`-simulable) **is** "the transcript is simulable from `N` alone" = the oracle
+> is useless. The polynomial stack is *not* circular because residue-measurability (a consequence of
+> polynomiality) **reduces** blindness to oracle-free prime-distribution facts (GRH/BV/EK); for an
+> unstructured circuit that reduction is gone (§0 concedes it), so EH merely *posits* the blindness.
+> §6 open #1 states this honestly ("not reducible to GRH/BV/EK… a new-domain hypothesis"); the headline
+> "closes most of that gap" does not. **Honest status:** the §3 *structured* families (floor/isqrt/Beatty/
+> bit-mask) are genuinely reduced to the polynomial theorem + a residue witness (real progress, no new
+> hypothesis); fully general/unstructured queries remain **open**. Likewise §4's "no new gap" rests on an
+> unproved genericity assumption about `ω(⌊N/a⌋)` of the same flavor as EH, not a reduction to the
+> *identical* OCC clause.
+
 ### 2.2 What is unconditional even without EH
 
 - **The entire spine** (§1): dichotomy, consistency gate, coprime base. **[proved]**
