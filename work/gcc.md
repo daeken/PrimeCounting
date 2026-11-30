@@ -1,5 +1,15 @@
 # Attacking the Generic Coprimality Conjecture (GCC)
 
+> **⚡ Hypothesis-status update (2026-11-30): GRH is now a theorem.** Alpöge (with Anthropic's
+> Claude, 20 Nov 2026; Lean-verified) proved GRH for Dirichlet $L$-functions. The §2.1
+> stratification (SW-unconditional / BV-mean / **GRH-giant-factor**) of the modular coordinate
+> now has its top stratum unconditional: the giant-factor full-law blindness that needed GRH is
+> discharged (it is exactly primes-in-APs to one large modulus), and BV was already a theorem.
+> So the **modular coordinate's full-law blindness is now unconditional**, and Thm 1's
+> conditional-MI vanishing holds beyond the CRT model. The sole analytic hypothesis surviving
+> anywhere in the GCC/OCC program is **(H3) Erdős–Kac-in-sub-bands**. (See SYNTHESIS.md status
+> callout and §4.3.)
+
 **Thread role:** hardness worker, round 3 — refine `work/oracle-separation.md` by either *proving*
 the Generic Coprimality Conjecture (or a meaningful weakening) or *breaking* it with an adaptive query
 strategy.

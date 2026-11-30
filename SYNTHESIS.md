@@ -2,6 +2,32 @@
 
 *A consolidated, honestly-labeled account of the PrimeCounting project to date.*
 
+> **⚡ Status update (2026-11-30): GRH is now a theorem.** Levent Alpöge, working with
+> Anthropic's Claude, announced (20 Nov 2026) a proof of the Riemann Hypothesis **and of the
+> Generalized Riemann Hypothesis for Dirichlet $L$-functions**. The proof is a **Lean formal
+> development** (≈17 M lines, 175,187 files), independently machine-checked by M. Rubinstein
+> (Waterloo, 21 & 26 Nov), A. Sutherland (MIT), E. Arledge, and an independent kernel
+> (*nanoda*); a compact re-proof by L. Sernau *et al.* (Anthropic, 25 Nov) passes the same
+> checks. It is **not yet journal-peer-reviewed** — the human-readable drafts *rest on* the
+> Lean proof, which does not prove the key inequality on paper — but the formal verification
+> has held up across independent re-checks (sources in footer).
+>
+> **Consequence for this project.** The project's hypothesis **(H1) "GRH for a single large
+> modulus"** is *exactly* effective equidistribution of primes in arithmetic progressions to
+> one modulus — the Dirichlet-$L$ form — so **H1 is now discharged.** With **(H2)
+> Bombieri–Vinogradov** already an unconditional theorem, the bare-$\omega$-oracle separation
+> (polynomial + structured queries) now rests on **(H3) Erdős–Kac-in-sub-bands alone** — a
+> distributional law that is *not* a GRH consequence, so still open (§4.3, §6). The *modular*
+> coordinate of GCC is thereby **unconditional**; only the *Archimedean* coordinate's full law
+> still needs H3. The adaptive case keeps one *strengthening* of H3 (EK uniform over
+> adaptively-chosen histories), but **not** any "GRH stronger than GRH": the GRH-coordinate's
+> uniform form is covered, because Alpöge's GRH holds for *all* Dirichlet characters and
+> CRT-conditioning leaves each conditioned event a single-modulus AP (§4.5). *Scope caveat:*
+> Alpöge covers **Dirichlet** $L$-functions only; the class-group / real-quadratic background
+> citations (§4.4; Hafner–McCurley, regulator subexponentiality) invoke GRH for
+> **Hecke/Dedekind** $L$-functions of number fields and are **not** covered — though nothing
+> in the barrier map depends on them being open.
+
 ## Executive summary
 
 **The question.** Can the number of prime factors of $N$ — $\omega(N)$ (distinct) or
@@ -17,7 +43,9 @@ one dichotomy — **split-or-blind**: a cheap operation on $N$ is either CRT-uni
 blind to the prime *count*) or it forms a zero-divisor (hence a factor); and (2) one
 genuinely new conditional result — **a bare $\omega$-oracle does not factor $N$** — over
 polynomial and *structured* general-integer query models, with an unconditional algebraic
-spine and a named analytic hypothesis stack (GRH + Bombieri–Vinogradov + Erdős–Kac-in-sub-bands).
+spine. Its analytic hypothesis stack was (GRH + Bombieri–Vinogradov + Erdős–Kac-in-sub-bands);
+**after the November 2026 proof of GRH (above), the stack collapses to Erdős–Kac-in-sub-bands
+alone** — GRH and Bombieri–Vinogradov are now both theorems.
 
 **The central discovered fact** is an asymmetry: every oracle known to break factoring
 reveals *multiplicative structure* ($\varphi,\sigma,\lambda$, orders, point counts); a bare
@@ -34,9 +62,10 @@ opening (a "$c\cdot\omega$" additive-in-primes functional) is pinned to exactly 
 $\omega,\Omega$ are shown **not** finite-state ($k$-regular) computable.
 
 **Bottom line.** The center of gravity has shifted from "find the algorithm" to "complete the
-separation." The live frontier is singular: the analytic stack {GRH, BV, EK} — now also,
-uniformly, covering the adaptive case — plus the unstructured-query gap; and, on the
-constructive side, the single unrealized $c\cdot\omega$ cell. Honest odds favor a completed
+separation." The live frontier is now *narrower still*: with GRH and BV both theorems, the
+analytic stack has collapsed to a **single unproved input — Erdős–Kac-in-sub-bands** (and its
+uniform-over-histories form for the adaptive case) — plus the unstructured-query gap; and, on
+the constructive side, the single unrealized $c\cdot\omega$ cell. Honest odds favor a completed
 *separation* (counting below factoring) over a counting *algorithm*, but the latter is not
 foreclosed.
 
@@ -52,8 +81,10 @@ $\operatorname{poly}(\log N)$. It consolidates `literature/known.md`,
 **[proved]** (unconditional theorem, proof complete at its stated level);
 **[proved, model]** (theorem inside a restricted model — generic ring, bounded-degree
 proof system — which the project has itself shown *over-states* real hardness);
-**[conditional: X]** (true modulo hypothesis X — GRH, BV level, Erdős–Kac-in-sub-bands,
-or the OCC conjecture); **[heuristic]**; **[empirical]** (numerical evidence at stated
+**[conditional: X]** (true modulo hypothesis X — Erdős–Kac-in-sub-bands, or the OCC
+conjecture; **GRH and BV, formerly in this list, are now both theorems** — see the status
+callout — so labels reading "[conditional: GRH]" or "[conditional: BV]" below are
+**discharged**, kept only where they record the historical dependency); **[heuristic]**; **[empirical]** (numerical evidence at stated
 sizes, not a proof); **[known]** (established prior art — the project's contribution is
 framing, not the result). Where the adversarial referee (`work/referee-report.md`,
 audited at `main=b1a7f41`) found a label over-claimed, **the referee's verdict governs
@@ -127,8 +158,9 @@ squarefree factorization over $\mathbb F_q$ is in P via $\gcd(f,f')$ — **and t
 analogue is exactly what is not known**, which is the whole problem. **[known]**
 
 **Not known in P.** Integer squarefree testing (best unconditional
-$N^{1/6+o(1)}$, Booker–Hiary–Keating 2015; conditional subexponential under GRH, still
-super-polynomial); $\omega$; $\Omega$; $\mu$; $\lambda$; SEMIPRIME; and $\varphi,\sigma,d$
+$N^{1/6+o(1)}$, Booker–Hiary–Keating 2015; a subexponential bound that was conditional on GRH
+— now *unconditional* insofar as it uses the Dirichlet-$L$ form, but **still
+super-polynomial**, so the status is unchanged); $\omega$; $\Omega$; $\mu$; $\lambda$; SEMIPRIME; and $\varphi,\sigma,d$
 (these last three factoring-equivalent). **[known]**
 
 **Quantum.** Shor puts all of these in BQP; the entire problem is open *only classically*.
@@ -321,14 +353,17 @@ The structural results boxing it in:
   factorization. Its two coordinates were then closed:
   - **Modular coordinate** (`gcc.md`): $L$ is $\mathcal G$-measurable after conditioning on
     small residues; conditional-MI vanishes in the uniform-prime/CRT model, with BV-mean and
-    GRH-full-law upgrades. **[proved, model]** + **[conditional: BV / GRH]**. *(Referee
-    imprecision, respected: the headline should read "$\sigma(\mathcal S\cup\mathcal
-    G)$-measurable; $\mathcal G$-measurable given the small residues.")*
+    GRH-full-law upgrades. **Both upgrades are now theorems** (BV unconditional; GRH proved),
+    so this coordinate's full-law blindness is **[proved, unconditional]** (was **[proved,
+    model]** + **[conditional: BV / GRH]**). *(Referee imprecision, respected: the headline
+    should read "$\sigma(\mathcal S\cup\mathcal G)$-measurable; $\mathcal G$-measurable given
+    the small residues.")*
   - **Archimedean coordinate** (`gcc-archimedean.md`): the balance $b(N)=|\log p-\log q|$;
     the bulk is **mean-blind** to $b$ (Thm A, unconditional modulo BV for primes in long
-    sub-bands), the Archimedean-sensitive part is confined to $\le4d$ bits (Prop 4.1,
-    deterministic), and the full conditional law is $b$-free under GRH + Erdős–Kac-in-
-    sub-bands. **[proved]** (mean + confinement) + **[conditional: GRH + EK]**.
+    sub-bands — now simply unconditional), the Archimedean-sensitive part is confined to
+    $\le4d$ bits (Prop 4.1, deterministic), and the full conditional law is $b$-free under
+    GRH + Erdős–Kac-in-sub-bands. With GRH proved, the full-law blindness is now
+    **[conditional: EK-in-sub-bands only]**; mean + confinement stay **[proved]**.
   - **Consistency gate** (`consistency-gate.md`, PR #25 — the last algebraic gate): a prime
     shared by two coprime-to-$N$ queries is *itself* coprime to $N$, so exposing it via gcd
     is **not** a witness for $N$. Factor refinement (coprime base, Bach–Driscoll–Shallit /
@@ -343,8 +378,12 @@ The structural results boxing it in:
 > FACTOR$\in\mathrm P$ **fails** in that model. The algebraic rows (dichotomy, consistency
 > gate, factor refinement, genericity) are **unconditional**; the two blindness coordinates
 > carry the conditionality.
-> **[conditional on {(H1) GRH for a single large modulus; (H2) Bombieri–Vinogradov;
-> (H3) Erdős–Kac for $f(pq)$ in sub-bands}].**
+> **[formerly conditional on {(H1) GRH for a single large modulus; (H2) Bombieri–Vinogradov;
+> (H3) Erdős–Kac for $f(pq)$ in sub-bands}; after Nov 2026, H1 and H2 are theorems, so this is
+> now conditional on (H3) Erdős–Kac-in-sub-bands alone].** The giant-prime full-law blindness
+> that previously *required* H1 — the single hardest analytic input, which `consistency-gate.md`
+> and `gcc-archimedean.md` §7 flagged as removable by no averaging argument — is now
+> unconditional; what remains is the EK spread against which blindness is stated.
 >
 > **(H0) is constitutive, not a peer hypothesis** (referee addendum, PR #27). The
 > restriction "every query is a polynomial $f_i(N)$" *defines the object the argument
@@ -361,29 +400,33 @@ picture refines into three strata:
 - **structured** families — floor-quotient $\lfloor N/a\rfloor$, integer square root, Beatty
   $\lfloor\alpha N\rfloor$, bit-masks — **reduce to the polynomial theorem plus a free
   $\operatorname{poly}(n)$-bit residue witness** (e.g. $p\mid\lfloor N/a\rfloor\iff
-  p\mid(N\bmod a)$), so they inherit the separation under the *same* {GRH, BV, EK}, with **no
-  new hypothesis**. **[proved]**
+  p\mid(N\bmod a)$), so they inherit the separation under the *same* stack — now just
+  {EK-in-sub-bands}, GRH and BV being theorems — with **no new hypothesis**. **[proved]**
 - the **fully unstructured** case (digit reversal, mid-bit scramble) **stays open.** The
   proposed closure rests on an *Equidistribution Hypothesis* (EH), but the referee (PR #34)
   confirmed EH is **circular** there — it is essentially the conclusion itself
   ("$\omega_{>T}(Q)\perp(p,q)\mid\mathcal G$" *is* "the transcript is simulable from $N$
   alone"), not an oracle-free analytic input like H3. For polynomial/structured queries
   residue-measurability *derives* blindness from GRH/BV/EK; for unstructured circuits that
-  derivation is gone, so EH merely *posits* blindness. The claim that general-query
+  derivation is gone, so EH merely *posits* blindness. *(The derivation now draws GRH/BV as
+  theorems, so for structured queries blindness rests on EK alone; the unstructured gap is
+  unaffected — it was never a GRH question.)* The claim that general-query
   *adaptivity* reduces to the *identical* OCC clause likewise rests on an unproved,
   EH-flavored genericity assumption about $\omega(\lfloor N/a\rfloor)$.
 
 So the honest current statement is: **proved for polynomial-query *and structured*
-general-integer adversaries, modulo {GRH, BV, EK-in-sub-bands}, with a form-free
-unconditional algebraic spine; open for fully unstructured integer queries (there EH is
-tantamount to the conclusion).**
+general-integer adversaries, modulo Erdős–Kac-in-sub-bands alone (GRH and BV now theorems),
+with a form-free unconditional algebraic spine; open for fully unstructured integer queries
+(there EH is tantamount to the conclusion).**
 
 **Honest reading of the stack — the referee's most important correction.** The compounded
 top-line ("bare $\omega$-oracle $\not\Rightarrow$ FACTOR") is true only for
 **polynomial-query adversaries** (H0 defines that class; the general-integer-query case is
-open — §4.3) and only under **CRT-model $\lor$ (GRH + BV + Erdős–Kac-in-sub-bands)**. The
-strongest *unconditional*
-statements are weaker and must not be inflated:
+open — §4.3) and only under **CRT-model $\lor$ Erdős–Kac-in-sub-bands** (GRH and BV, formerly
+the other two disjuncts' inputs, are now theorems). The strongest *unconditional*
+statements have correspondingly **strengthened** — the modular full-law blindness and the
+giant-prime-bit blindness, formerly GRH-conditional, are now unconditional — but the headline
+still must not be inflated past the one remaining input:
 - the coprimality dichotomy and consistency gate (algebraic, unconditional);
 - generic-ring simulability of a count oracle (modulo the degree analysis);
 - **mean-blindness** of the modular and Archimedean bulks (no *linear* distinguisher beats
@@ -393,10 +436,12 @@ statements are weaker and must not be inflated:
 
 In particular, **`gcc-archimedean.md` Corollary 4.2's "unconditional $O(1)$-bit
 mutual-information cap" over-claims** (referee GAP): mean-blindness does *not* bound mutual
-information, so the honest unconditional residue is mean-blindness + the $O(1)$-entropy
-confinement, *not* an MI cap. The full MI / full-law blindness needs GRH (Thm B). The
-consistency-gate note (PR #25) explicitly folded this in: **no mean$\to$MI upgrades are
-relied on**; without GRH there is **no** full separation. **Novelty: the GCC/OCC framing
+information, so the honest unconditional residue *at the time* was mean-blindness + the
+$O(1)$-entropy confinement, *not* an MI cap. The full MI / full-law blindness needed GRH
+(Thm B) — **which is now a theorem**, so the full-law blindness *is* available, and the full
+separation goes through modulo EK-in-sub-bands (the consistency-gate note, PR #25, was careful
+to rely on **no mean$\to$MI shortcut** precisely so that this upgrade would be clean once GRH
+landed). **Novelty: the GCC/OCC framing
 and the whole separation program are new**; the generic-ring unconditional fragment is
 known technique; the conditional theorem sits exactly at the known-open gap.
 
@@ -474,14 +519,23 @@ representation barrier and the oracle separation. Round 9 shows that attribution
   needs BV/Erdős–Kac blindness for the **adaptively-selected** query over $N$ restricted to a
   $\operatorname{poly}(n)$-size, answer-dependent residue set — i.e. the analytic inputs must
   hold **uniformly over adaptive conditionings / adaptively-chosen value sequences**, a
-  *strengthening* of the non-adaptive stack, not the bare {GRH, BV, EK}.
+  *strengthening* of the non-adaptive stack.
+- **Post-GRH refinement of exactly which part strengthens (2026-11-30).** Of that uniform
+  demand, the **GRH- and BV-coordinate parts are now discharged with no strengthening smuggled
+  in**: Alpöge's GRH holds for *all* Dirichlet characters, and by CRT a $\operatorname{poly}(n)$
+  residue history at moduli coprime to a fresh modulus $r$ leaves $N\bmod r$ a *single-modulus*
+  AP event (Lemma 2), to which the already-proved GRH applies verbatim — so the adaptive case
+  uses **no "GRH stronger than GRH."** The residual strengthening lives **entirely in the EK
+  input**: Erdős–Kac-in-sub-bands must hold uniformly over the adaptively-selected value
+  sequences. That — and only that — is the adaptive case's surplus over the non-adaptive EK
+  hypothesis.
 
 **Net:** the algebraic/combinatorial part of adaptivity is **dissolved unconditionally**
 (Theorem 1 + the RED-only $\delta_j=0$); what remains is not "adaptivity" but a
-**worst-case-history uniformity** demand on BV/EK for true primes — which merges into the
-non-adaptive analytic frontier rather than standing beside it. **[proved (Thm 1);
-CRT-model (Lemma 2); the true-prime residue is a *strengthened* analytic input, per the
-referee].**
+**worst-case-history uniformity** demand on *EK alone* for true primes (its BV/GRH companions
+now theorems, the GRH part needing no strengthening) — which merges into the non-adaptive
+analytic frontier rather than standing beside it. **[proved (Thm 1); CRT-model (Lemma 2); the
+true-prime residue is a *strengthened EK* input, per the referee].**
 
 **The additive fork** (`additive-functional.md`, PR #36) — pressing the one live constructive
 shape, $F(N)=\sum_{p\mid N}g(p)\approx c\cdot\omega$:
@@ -544,10 +598,11 @@ be both real and RSA-safe.
 ## 6. Open questions, ranked
 
 1. **Make the bare-$\omega$-oracle separation unconditional (or refute it).** The algebraic
-   spine is now unconditional (§4.3); what remains is to remove the analytic stack — most
-   sharply, **GRH for a single large modulus**, the one obstruction no averaging or
-   short-interval result removes — and to **make (H3) Erdős–Kac-in-sub-bands rigorous**. A
-   clean *no* (counts are strictly weaker than factoring) would place the project's target
+   spine is unconditional (§4.3), and **after the Nov 2026 GRH proof the hardest analytic input
+   — GRH for a single large modulus, long flagged as the one obstruction no averaging removes —
+   is discharged**, together with BV. What remains is a *single* unproved input: **make (H3)
+   Erdős–Kac-in-sub-bands rigorous** (and, for the adaptive case, in its uniform-over-histories
+   form). A clean *no* (counts are strictly weaker than factoring) would place the project's target
    *below* factoring and strongly support "$\omega\in\mathrm P$ is plausible and
    RSA-safe." The separation now covers **polynomial-query *and structured* general-integer
    adversaries** (round 8, §4.3); the still-open piece is the **fully unstructured** query
@@ -558,10 +613,11 @@ be both real and RSA-safe.
 2. **The OCC adaptive-schedule clause — now largely relocated, not open on its own** (round 9,
    §4.5). The hybrid reduction removes the *algebraic* adaptivity unconditionally, and RED-only
    adaptivity is dead unconditionally; what remains for true primes is not adaptivity but a
-   **worst-case-history uniformity** of BV/Erdős–Kac (the analytic inputs holding uniformly
-   over adaptively-selected value sequences and $\operatorname{poly}(n)$ conditionings). The
-   open task is therefore to establish that uniform form of the stack — which then certifies
-   both the non-adaptive and the adaptive separation at once. *(Merges into #1.)*
+   **worst-case-history uniformity of Erdős–Kac** — and *only* EK: its GRH/BV companions are
+   now theorems, and the GRH coordinate needs no strengthening (Alpöge's GRH is for all
+   characters; CRT keeps each conditioned event a single-modulus AP, §4.5). The open task is
+   therefore to establish the uniform-over-histories form of EK-in-sub-bands — which then
+   certifies both the non-adaptive and the adaptive separation at once. *(Merges into #1.)*
 
 3. **Find a hatch-4 primitive — or prove none exists.** Round 7 (§4.4) closed every named
    candidate (lattice reduction, real-quadratic regulator, Dedekind/$\eta$-defects), so the
@@ -606,18 +662,22 @@ that it hasn't. What it has produced is:
   to either factoring or $\omega$-blindness, with prior art correctly credited;
 - one genuinely new conditional structural result — **a bare $\omega$-oracle does not factor
   $N$ against polynomial-query and structured general-integer adversaries**, with an
-  unconditional, query-form-free algebraic spine and a named analytic hypothesis stack
-  (GRH + BV + EK-in-sub-bands); the fully *unstructured* query case stays open (its EH is
-  circular) — which, if completed, places the target *below* factoring;
+  unconditional, query-form-free algebraic spine; its analytic hypothesis stack, formerly
+  (GRH + BV + EK-in-sub-bands), **has collapsed to Erdős–Kac-in-sub-bands alone** after the
+  Nov 2026 GRH proof; the fully *unstructured* query case stays open (its EH is circular) —
+  which, if completed, places the target *below* factoring;
 - a precise guard-rail: **any winning algorithm must either factor (hence break RSA, if
   unconditional) or use a primitive no one has exhibited.**
 
-The strongest *unconditional* facts remain modest — the coprimality dichotomy and
-consistency gate; generic-ring simulability; mean-blindness; $O(1)$-entropy confinement —
-and the headline words ("closed", "tight", "fully blind") are accurate only at the
-GRH/model level. The live frontier is singular and well-isolated: the **counting-oracle vs
-factoring separation** — and, after round 9, its remaining content is the **analytic stack
-holding uniformly (adaptive case included)**, not a separate adaptivity gap.
+The strongest *unconditional* facts have **grown** with the GRH proof — the coprimality
+dichotomy and consistency gate; generic-ring simulability; and now the **modular full-law
+blindness and giant-prime-bit blindness** (formerly GRH-conditional); the mean-blindness and
+$O(1)$-entropy confinement were already unconditional. The headline words ("closed", "tight",
+"fully blind") are now accurate at the **full-law level modulo one input** — Erdős–Kac-in-sub-
+bands — rather than modulo the whole {GRH, BV, EK} stack. The live frontier is singular and
+well-isolated: the **counting-oracle vs factoring separation** — and, after round 9 *and* the
+GRH proof, its remaining content is a **single distributional law (EK-in-sub-bands) holding
+uniformly (adaptive case included)**, not a stack and not a separate adaptivity gap.
 
 ---
 
@@ -627,16 +687,18 @@ Nine rounds in, the barrier map is essentially complete and round 9 cleared the 
 adaptivity gap. Ranked by expected value — likelihood of a real result (either way) times its
 significance:
 
-1. **Unconditionalize the analytic stack — now the one frontier, and it carries the adaptive
-   case too.** Round 9 (§4.5) showed adaptivity is not a separate gap: the hybrid dissolves it
-   algebraically, leaving only a demand that BV/Erdős–Kac hold **uniformly over
-   adaptively-selected value sequences and $\operatorname{poly}(n)$ conditionings**. The
-   concrete program: make Erdős–Kac-in-sub-bands rigorous — first along the *structured*
-   sequences ($\lfloor N/a\rfloor$, $\lfloor\alpha N\rfloor$, $\lfloor\sqrt{cN}\rfloor$), in the
-   mature BV/EK area — in that *uniform* form, and replace **GRH for a single large modulus**
-   with an averaging argument where possible. One analytic advance here certifies the
-   non-adaptive *and* adaptive separation at once, for the polynomial + structured classes.
-   Highest leverage and most likely to yield a clean theorem near-term.
+1. **Make Erdős–Kac-in-sub-bands rigorous — now the *sole* analytic gate, and it carries the
+   adaptive case too.** The Nov 2026 GRH proof discharged H1 (and BV was already a theorem), so
+   the whole analytic stack has collapsed to **one unproved input: EK-in-sub-bands**. Round 9
+   (§4.5) showed adaptivity is not a separate gap: the hybrid dissolves it algebraically,
+   leaving only a demand that *EK* hold **uniformly over adaptively-selected value sequences and
+   $\operatorname{poly}(n)$ conditionings** (its GRH/BV companions now theorems, the GRH part
+   needing no strengthening). The concrete program: prove Erdős–Kac-in-sub-bands — first along
+   the *structured* sequences ($\lfloor N/a\rfloor$, $\lfloor\alpha N\rfloor$,
+   $\lfloor\sqrt{cN}\rfloor$), in the mature BV/EK area — in that *uniform* form. One analytic
+   advance here certifies the non-adaptive *and* adaptive separation at once, for the
+   polynomial + structured classes, leaving no GRH to remove. Highest leverage and most likely
+   to yield a clean theorem near-term — and markedly closer to reach now that GRH is settled.
 
 2. **Close the unstructured-query gap non-circularly.** The separation's one genuinely open
    query class is the fully unstructured (digit-scramble) circuits, where the proposed EH is
@@ -671,4 +733,12 @@ algorithm.
 `integer-rank`, `rank-descent`, `reciprocity`, `higher-reciprocity`, `real-arith`,
 `ramanujan-fourier`, `compressed-sensing`, `average-case`, `sos-degree`, `bare-counts`;
 `ideas/round7-hatch4`, `ideas/round8-unanchored`; and `work/referee-report.md` (through its
-round-8 addendum), whose verdicts govern all labels above.*
+round-10 addendum, which audits the GRH discharge), whose verdicts govern all labels above.*
+
+*GRH status (status callout, §4.3, §4.5): L. Alpöge, "Remark" (announcement, 20 Nov 2026,
+alpo.ge/remark.pdf), proof found with Anthropic's Claude; Lean formal development with
+independent verification tracked at `math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/`
+(M. Rubinstein, checks 21 & 26 Nov 2026; further checks by A. Sutherland (MIT), E. Arledge,
+and the `nanoda` kernel); compact Lean re-proof by L. Sernau et al. (Anthropic),
+`github.com/lsernau/grh-lean`, 25 Nov 2026. Covers RH and GRH for **Dirichlet $L$-functions**;
+Lean-verified, not yet journal-peer-reviewed as of this writing.*
