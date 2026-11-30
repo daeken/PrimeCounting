@@ -137,6 +137,30 @@ $\varphi$, $\sigma$, or counting square roots mod $N$ has reduced the target to
 a problem **as hard as factoring** — not progress unless it also cracks that
 problem. Flag as *partially known / circular*.
 
+### 3.3 The oracle-factoring boundary — structure factors, counts don't
+
+A sharp asymmetry runs through the oracle-factoring literature, and it is the
+single most useful fact for judging "does this oracle/sub-result break factoring":
+**every oracle known to enable polynomial-time factoring reveals multiplicative
+structure, not a bare count of prime factors.**
+
+- **Factor from these:** $\varphi$ (Miller 1976, ERH; Shoup, unconditional
+  randomized), $\sigma$ (Bach–Miller–Shallit 1986), Carmichael $\lambda$, the
+  order oracle $\mathrm{ord}_N(a)$, and $\sigma$ again — Morain, Renault, Smith,
+  *Deterministic factoring with oracles*,
+  [arXiv:1802.08444](https://arxiv.org/abs/1802.08444) (2018); orders ≡ factoring
+  (Long); an elliptic-curve point-count oracle — Dąbrowski, Pomykała,
+  Shparlinski, *On oracle factoring of integers*,
+  [arXiv:1912.00345](https://arxiv.org/abs/1912.00345) (2019); general oracle
+  complexity — Maurer, Comput. Complexity **5** (1996), 237–247.
+- **No such result exists for $\omega(N)$, $\Omega(N)$, or $d(N)$.** A bare count
+  ("$N$ has two prime factors") names none of them and is information-theoretically
+  far weaker. So **"a count oracle $\Rightarrow$ factoring" is open and essentially
+  untouched** — see §8.
+- **Witness vs count:** a *witness* square root of $1$ other than $\pm1$ factors
+  $N$ instantly (Miller–Rabin); the *count* $2^{\omega}$ does not obviously yield
+  one. Keep these apart when judging "count the group structure" ideas.
+
 ---
 
 ## 4. Quantum results (the problem is "easy" quantumly)
@@ -340,6 +364,7 @@ No $\mathrm{poly}(\log N)$ algorithm — unconditional or under GRH — is known
   Theory*, CRYPTO '88 ([PDF](https://link.springer.com/content/pdf/10.1007/0-387-34799-2_7.pdf)) · Adleman & McCurley, *Open Problems in Number Theoretic Complexity II*, ANTS-I 1994.
 - **In P:** AKS primality ([annals](https://annals.math.princeton.edu/2004/160-2/p12)) · Bernstein perfect powers ([AMS](https://www.ams.org/journals/mcom/1998-67-223/S0025-5718-98-00952-1)).
 - **Factoring-equivalence:** Miller 1976 ($\varphi$) · Bach–Miller–Shallit 1986 ($\sigma$) ([PDF](https://cs.uwaterloo.ca/~shallit/Papers/spf.pdf)).
+- **Oracle factoring (structure factors, counts don't — §3.3):** Morain–Renault–Smith 2018 ([arXiv](https://arxiv.org/abs/1802.08444)) · Dąbrowski–Pomykała–Shparlinski 2019 ([arXiv](https://arxiv.org/abs/1912.00345)) · Maurer, Comput. Complexity 5 (1996) 237–247.
 - **Quantum:** Shor 1997 · Li–Peng–Du 2012 squarefree decomposition ([arXiv](https://arxiv.org/pdf/1108.5848)) · Jacobi Factoring Circuit 2024 ([arXiv](https://arxiv.org/html/2412.12558v3)).
 - **Lower bounds / randomness:** Green 2012 Möbius–$\mathrm{AC}^0$ ([arXiv](https://arxiv.org/abs/1103.4991)) · Sarnak 2011 Möbius randomness · Chowla conjecture.
 - **Analytic statistics:** Hardy–Ramanujan 1917 · Erdős–Kac 1940 · Landau 1900 · Selberg–Delange method.
