@@ -1,0 +1,6 @@
+
+=== hatch-1 positive control (plant true MSBs of a factor) ===
+    unbalanced semiprime N=p*q, p ~ N^0.62 (so beta>1/2, the collection {N^(m-i) f^i} can reach it); m=14
+  unknown low bits = 20% of p (23b): factor recovered 20/20  (every recovery outputs p itself = a split = hatch 1)
+  unknown low bits = 30% of p (35b): factor recovered 20/20  (every recovery outputs p itself = a split = hatch 1)
+  unknown low bits = 34% of p (40b): factor recovered 20/20  (every recovery outputs p itself = a split = hatch 1)

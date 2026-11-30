@@ -1,0 +1,46 @@
+=== lattice hatch-4 probe | bits=192 per_class=250 m=6 seed=12345 ===
+# samples: 750  factor-producing runs: 0 (CLEAN factor-free)
+
+--- omega 2v3 (n=500) ---
+  S0  log2(N)   [size control, must ~0.5] : 0.500
+  ORACLE omega  [pos control, must ~1.0]  : 1.000
+  CV logistic over ALL shape features     : 0.546
+  top per-feature folded AUC (post size-control):
+      L2_prof10              0.526
+      L2_slope               0.526
+      L2_curv                0.526
+      L2_maxgap              0.526
+      L2_shape_rms           0.526
+      L2_spread              0.526
+      L2_orthdef             0.522
+      L2_prof7               0.513
+
+--- omega 2v4 (n=500) ---
+  S0  log2(N)   [size control, must ~0.5] : 0.528
+  ORACLE omega  [pos control, must ~1.0]  : 1.000
+  CV logistic over ALL shape features     : 0.501
+  top per-feature folded AUC (post size-control):
+      L1a_lam1               0.536
+      L2_curv                0.525
+      L2_maxgap              0.525
+      L2_shape_rms           0.525
+      L2_slope               0.525
+      L2_spread              0.525
+      L2_prof10              0.525
+      L2_orthdef             0.522
+
+--- omega 3v4 (n=500) ---
+  S0  log2(N)   [size control, must ~0.5] : 0.528
+  ORACLE omega  [pos control, must ~1.0]  : 1.000
+  CV logistic over ALL shape features     : 0.590
+  top per-feature folded AUC (post size-control):
+      L1a_lam1               0.524
+      L2_prof10              0.503
+      L2_curv                0.503
+      L2_maxgap              0.503
+      L2_shape_rms           0.503
+      L2_slope               0.503
+      L2_spread              0.503
+      L1a_curv               0.502
+
+factor-producing runs: 0  (factor-free throughout)
