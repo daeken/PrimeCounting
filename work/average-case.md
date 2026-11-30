@@ -243,6 +243,8 @@ wire*; A2 asks to hide them *from existence*. Formally: ZK gives
 e.g., `MA ∩ coMA` with a **factor-oblivious** honest prover. That remains open and is the right
 place to push.
 
+> **Note 2026-11-30** ([`ideas/rerun-wildcard.md`](../ideas/rerun-wildcard.md) W4; [`ideas/rerun-merged.md`](../ideas/rerun-merged.md) §4). The SZK placement extends past the promise form: for x uniform on the units, H(x) − H(x² mod N) = ω(N), so {N : ω(N) ≤ k} ∈ SZK for every k via Entropy Difference, with no promise needed [sketch]. The factor-oblivious-prover question above is untouched; W4 argues that factor-free certificates of non-negligible density under a samplable distribution would amount to a randomized algorithm.
+
 ### 4.3 Net complexity map for ω-recognition
 
 ```

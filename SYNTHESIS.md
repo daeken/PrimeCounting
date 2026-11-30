@@ -1,6 +1,7 @@
 # Counting the prime factors of N: a synthesis
 
-*Audited 2026-11-30. This version replaces the synthesis at `e75ea97`.*
+*Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47). This version
+replaces the synthesis at `e75ea97`.*
 
 > **Status.** An external review and an independent audit
 > ([`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md)) found that the previous
@@ -14,6 +15,15 @@
 > clearer view of what a valid argument has to do. Every reviewer and worker now runs
 > [`REVIEW_CHECKLIST.md`](REVIEW_CHECKLIST.md) and `python3 audit/counterexamples.py` before
 > labeling a claim `[proved]`.
+>
+> **Rerun round (PRs #42–#47).** Five independent idea lists and one worker. The worker proved,
+> inside a fixed-shape model, that no AKS-style identity of fixed shape separates Ω = 2 from
+> Ω = 3 (§3.2, §6.1). The lists found several factor-free characterizations of μ(N), ω(N) mod 2
+> and ω(N) (§3.4). Each is information present in N, and none is known to be efficiently
+> computable. The round refuted one conjectured lemma (`rerun-algebraic.md` C4) and corrected six
+> statements in older notes, one of them in this file (§4.2). The 62 candidates are deduplicated
+> into 13 mechanisms and ranked in [`ideas/rerun-merged.md`](ideas/rerun-merged.md); §7 gives the
+> next round.
 
 ## Executive summary
 
@@ -27,13 +37,19 @@ project has **not** established a nearly complete barrier map, a counting-versus
 separation, or a unique remaining route to the conjecture. It has produced:
 
 - experiments with honest controls, including the discovery that a theta-function "signal"
-  was a size leak (AUC 0.78 → 0.51 once size is controlled), and null results for the
-  specific features, sizes and classifiers tested (§3.3);
+  was a size leak (AUC 0.78 → 0.51 once size is controlled), null results for the specific
+  features, sizes and classifiers tested, and an exhaustive screen of 41 fixed-shape identities
+  on every odd N ≤ 30,000 with no survivor (§3.3);
 - a few correct elementary facts: gcd(f(N), N) = gcd(f(0), N); coprime bases; a large-factor
   counting bound; the arithmetic-derivative leak (pq)′ = p + q; the downward reduction
-  between almost-primality tests (§3.1);
+  between almost-primality tests; and, from the rerun, leak lemmas that expose disguised
+  factoring (§3.1);
 - restricted-model results that are correct inside their models: generic ring, uniform-prime
-  CRT model, fixed character families, finite automata (prior art: Coons 2010) (§3.2).
+  CRT model, fixed character families, finite automata (prior art: Coons 2010), and now
+  fixed-shape identity programs (§3.2);
+- factor-free characterizations: μ(N) as a single Jacobi sum and as the sign of one explicit
+  permutation, both with complete elementary proofs, and ω(N) mod 2 as a root number (§3.4).
+  These are information, not algorithms.
 
 **The central error** was treating information *present* in an encoding as if that settled
 whether it can be *efficiently extracted*. O(n) bits of log N recover N; a single residue
@@ -42,10 +58,11 @@ called such data "blind to ω" were false, and arguments that conditioned on suc
 vacuous. A second recurring error was treating matching distributions (a Gaussian limit,
 equal means) as if they gave an indistinguishable simulation (§4).
 
-**What next.** Work the SEMIPRIME and k-almost-primality decision problems directly,
-including the search for an AKS-style identity (§6.1); pursue the reopened constructive
-directions with the efficiency question stated correctly (§6.2–6.5); and, if the oracle line
-continues, specify one narrow model completely and prove one scoped theorem in it (§5).
+**What next.** The merged ranking (§7) puts first the question all five idea lists reached
+from different sides: whether any reciprocity-type descent can compute a product of
+non-character local factors, such as μ(N) (§6.3). Next come two single calculations that could
+each close a hub (class numbers mod 2^k, §6.4; twisted second moments at composite modulus,
+§6.2), the growing-shape form of the AKS question (§6.1), and one lattice-point experiment.
 
 ---
 
@@ -55,8 +72,8 @@ continues, specify one narrow model completely and prove one scoped theorem in i
 model M only; it must keep that label wherever it is used. **[empirical]** numerical
 evidence within the tested features, sizes, distributions and classifiers. **[known]**
 prior art. **[sketch]** an unreviewed argument. **[withdrawn]** false as stated, or not
-established by its proof. **[open]**. A claim downstream of a withdrawn or gapped lemma is
-itself withdrawn until repaired.
+established by its proof. **[refuted]** a conjecture shown false. **[open]**. A claim
+downstream of a withdrawn or gapped lemma is itself withdrawn until repaired.
 
 ---
 
@@ -76,7 +93,13 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   Among the hard instances are balanced semiprimes pq set against products of three or more
   large primes; on those, a SEMIPRIME test decides whether a composite N has a prime factor
   below N^{1/3}, without finding it. (Unbalanced pq against pqr is hard too.)
-  **[proved, elementary; prior art not yet checked]**
+  **[proved, elementary; folklore]**
+- **Best known algorithms.** The same observation gives deterministic Õ(N^{1/6}) algorithms
+  for Ω, ω, μ, λ, squarefreeness and SEMIPRIME: remove every prime factor up to N^{1/3} with
+  Pollard–Strassen, then apply AKS and a square test to the cofactor. The best known
+  deterministic factoring algorithm takes Õ(N^{1/5}) (Harvey 2021; Harvey–Hittmeir 2022). The
+  gap is between best known rigorous deterministic algorithms only; randomized and heuristic
+  factoring (ECM, NFS) is subexponential. **[known, elementary]** (`rerun-wildcard.md` W2)
 - **Relation to factoring.** FACTOR ∈ P implies all of ω, Ω, μ, λ, SEMIPRIME, squarefreeness
   in P. In the other direction φ(N) and σ(N) are factoring-equivalent (Miller 1976;
   Bach–Miller–Shallit 1986). For ω, Ω, d(N), SEMIPRIME, squarefreeness and quadratic
@@ -84,7 +107,16 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   factoring, and the converse is open. **[known]** (The previous synthesis called d(N)
   factoring-equivalent; no such result is known.)
 - **Complexity placement.** The factorization certifies either answer, so SEMIPRIME and each
-  T_k are in NP ∩ coNP, and in BQP by Shor. **[known]**
+  T_k are in NP ∩ coNP, and in BQP by Shor. **[known]** For x uniform on the units mod N,
+  H(x) − H(x² mod N) = ω(N), which puts {N : ω(N) ≤ k} in SZK for every k through Entropy
+  Difference **[sketch]** (`rerun-wildcard.md` W4). Like NP ∩ coNP, SZK membership says nothing
+  about P.
+- **Approximation is no easier in the worst case.** Ω(N) = Ω(N^k)/k, so approximating Ω within
+  additive (log M)^{1−ε} for every M is as hard as computing it exactly. Likewise
+  d(N^k) = ∏(k·aᵢ + 1), so a constant-factor approximation of d at powers of N gives ω exactly,
+  and a factor below √2 decides SEMIPRIME. **[proved, elementary; novelty unchecked]**
+  (`rerun-analytic.md` A12) An algorithm can detect perfect powers, so this is an equivalence of
+  worst-case difficulty, not a shortcut.
 
 ---
 
@@ -94,9 +126,10 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   perfect-power detection (Bernstein), hence prime-power detection. Polynomial squarefree
   factorization over 𝔽_q is easy via gcd(f, f′); its integer analogue is exactly what is not
   known. **[known]**
-- **Not known in P:** integer squarefreeness (best unconditional N^{1/6+o(1)},
-  Booker–Hiary–Keating 2015), ω, Ω, μ, λ, d, SEMIPRIME, quadratic residuosity mod composite
-  N, deciding whether N is a sum of two squares. **[known]**
+- **Not known in P:** integer squarefreeness (best known deterministic N^{1/6+o(1)} via
+  Pollard–Strassen, as surveyed by Booker–Hiary–Keating 2015, who also give a GRH-based method
+  conjectured to run in subexponential time), ω, Ω, μ, λ, d, SEMIPRIME, quadratic residuosity mod
+  composite N, deciding whether N is a sum of two squares. **[known]**
 - **Analytic theory** (Hardy–Ramanujan, Erdős–Kac, Selberg–Delange, Dirichlet series with
   Euler products) describes averages and distributions. Reading a single coefficient at a
   specific N by Perron/Mellin inversion is not known to be cheap. These are known
@@ -138,6 +171,33 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   theory)
 - For p ∣ N, p ∤ a: p ∣ ⌊N/a⌋ ⟺ p ∣ (N mod a). **[proved]**
 - The almost-primality reduction and the N^{1/3} observation of §1. **[proved]**
+- **Leak lemmas from the rerun.** Each turns a class of proposals into factoring in disguise.
+  The full filter is in [`ideas/rerun-merged.md`](ideas/rerun-merged.md) §6.
+  - *Residue leakage.* If a procedure's output depends on (p mod r, q mod r) for N = pq, running
+    it for the primes r ≤ O(n log n) gives p + q mod ∏r > N, hence p + q and the factors. So an
+    identity or test indexed by guesses of p mod r needs a guess-independent passing set.
+    **[proved, elementary; folklore]** (`rerun-algebraic.md` structural fact F3)
+  - *Localisation.* A procedure that counts the prime factors, or divisors, of N in an arbitrary
+    size window factors N by bisection. A poly-time partial hyperbola count Σ_{a≤y} ⌊x/a⌋ is an
+    example. A fast Ω algorithm therefore has to be global. **[proved, elementary]**
+    (`rerun-analytic.md` A3, `rerun-fourier.md` F3)
+  - *Continuous leak.* For N = pq, a real invariant that is a strictly monotone function of p + q
+    (given N), computable precisely enough to separate integer values of p + q, gives p + q by
+    bisection and hence the factors. Coppersmith lowers the precision needed to relative
+    N^{−1/4}. **[proved, elementary, for the monotone form]** (`rerun-analytic.md` A2)
+  - *Known order.* If |G(𝔽_p)| = Q(p) and |G(ℤ/N)| = Q(N) for all squarefree N, with Q a fixed
+    polynomial, then Q = x^k. This is why Pocklington, Lucas, ECPP and AKS certify primes only.
+    **[proved, elementary]** (`rerun-algebraic.md` structural fact F4)
+- **Korselt is testable, and sparse.** "N is Carmichael" says the subgroup {a : a^{N−1} = 1} is
+  all of (ℤ/N)^×, so random bases decide it with one-sided error (co-RP), and Bach's bound makes
+  the test deterministic under GRH. No pq and no p²q is Carmichael, so a pass certifies Ω ≥ 3,
+  but only on a sparse set: below 10⁶ there are 43 Carmichael numbers and no Carmichael pq.
+  Mixed-character torus analogues are not safe: one of them accepts every twin-prime product
+  q(q + 2). **[known ingredients]** (`rerun-algebraic.md` C16)
+- **Summatory differencing.** d(N) = D(N) − D(N − 1), where D(x) = #{(a, b) : ab ≤ x}. Exact D at
+  two adjacent integers decides SEMIPRIME: d(N) = 3 means N = p², and d(N) = 4 means pq or p³,
+  which a cube test separates. **[proved, elementary]** (`rerun-fourier.md` F3,
+  `semiprime-round.md` S4, `rerun-analytic.md` A9)
 
 ### 3.2 Restricted-model results (keep the model attached)
 
@@ -154,6 +214,21 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
 | pass-rate dichotomy (`semiprime-aks.md`) | multiplicative pass-rate tests | open gap at t = 2; QR is not known factoring-hard |
 | no multiplicative random self-reduction (`average-case.md`) | the multiplicative family | — |
 | ω, Ω not k-regular (`additive-functional.md` §4) | finite automata | prior art: Coons 2010 |
+| no fixed-shape identity separates Ω = k from Ω = k + 1 for k ≥ 2; a pure identity that holds for all large semiprimes holds on whole residue classes (`semiprime-identity.md` Thm 1, Cor 1) | fixed-shape programs: fixed integer matrices, N only in polynomial exponents and coefficients, outputs = zero tests mod N (mod N^κ for pure programs), Jacobi symbols of outputs and N mod M₀, under any Boolean combination | computes primality and N mod M but not the top bit of N (C15); fooling pairs differ hugely in size; mod N^κ, κ ≥ 2, for programs that are not pure is heuristic; proof re-read for this update |
+| a single-point elliptic identity [P(N)]Q = O that holds for all large semiprimes forces P = 0 (`semiprime-identity.md` Prop 2) | one rational point of infinite order | the multi-output elliptic version is conditional on Lang–Trotter / Bunyakovsky-type input |
+
+**Restricted sketches from the rerun (unreviewed).** Each needs a referee before it is cited as a
+theorem, and keeps its model when it is.
+
+| sketch | model | source |
+|---|---|---|
+| formulas in x = log N cannot decide SEMIPRIME: 1[Ω(N) ≤ 2] changes value ≍ 2^n·log n/n times per bit window, more zeros than Khovanskii's bound allows | Pfaffian formulas of bounded chain length and polynomial degree, read by sign; any fixed o-minimal family | `rerun-wildcard.md` W3 |
+| reading one Dirichlet coefficient linearly needs (number of twists) × (height) ≳ N | fixed linear combinations of Dirichlet-series values | `rerun-analytic.md` A1 |
+| a root number that sees every p ∣ N has conductor ≥ rad(N), so an approximate functional equation costs ≳ √rad(N) | approximate-functional-equation methods | `rerun-analytic.md` A10 |
+| sparse Fourier sampling on ℤ_N finds a factor only through a function biased mod p; algebraic recipes have bias O(d/√p), archimedean ones O(d/p) | algebraic, archimedean and exponentiation recipes | `rerun-fourier.md` F2 |
+| extracting one coefficient of a modular form from aliased samples needs moduli ≳ √X | sequence-oblivious linear methods | `rerun-fourier.md` F7 |
+| identities built from X ↦ X^m, N-th powers and ring operations cannot single out the right Frobenius twist | that grammar | `rerun-algebraic.md` C1 |
+| "sample, project, count collisions" needs a projection that uses neither the group order nor a square test | algebraic group functors over ℤ/N | `rerun-algebraic.md` C7 with structural fact F4 |
 
 ### 3.3 Experiments
 
@@ -168,9 +243,42 @@ be standard. Each null is evidence against the tested features at the tested siz
 not evidence about other features, and AUC ≈ 0.5 is not a proof of independence. The
 experiments were not re-run during the audit.
 
+**Rerun round.** `work/semiprime-identity.md` screened 41 fixed-shape identities on every odd
+N ≤ 30,000, plus a 37-output battery of classical tests. None separates Ω = 2 from Ω = 3. The only
+apparent semiprime bias was trial division by 2, 3 and 5, and it vanished once the least prime
+factor exceeded 13. On 5,000 balanced pq and 5,000 pqr from [2^40, 2^40.5), 0 of 155,000 zero
+tests accepted in either class, and the six Jacobi outputs agreed within 0.007. Explicit fooling
+pairs (a 63-bit Ω = 2 and a 468-bit Ω = 3) agree on 37/37 outputs, and an elliptic pair agrees on
+11/11. The idea lists' scripts (`ideas/rerun-*/`, `work/semiprime-round/`) verify the identities
+of §3.4 on small N. They check algebra; they are not evidence about the complexity of ω.
+
+### 3.4 Factor-free characterizations (information present, extraction open)
+
+The rerun found explicit functions of N whose values are μ(N), ω(N) mod 2, ω(N) or d(N). Each is
+information present in N. By checklist C1–C4 that is never an obstruction, and it is also not
+progress until someone computes one efficiently: none is known to be computable in poly(n) time.
+
+| object | value | label | what blocks extraction |
+|---|---|---|---|
+| Σ_{x mod N} ((ax² + bx + c)/N), with gcd(2a·disc, N) = 1 | μ(N)·(a/N) for odd squarefree N; absolute value ≥ 3 otherwise | [proved, elementary] (`semiprime-round.md` S1, `rerun-fourier.md` F1) | N terms; expanding the Jacobi symbol through its Gauss sum returns the Ramanujan sum c_N(1) = μ(N), with no descent |
+| sgn(x ↦ x^k on ℤ/N), k ≡ 3 (mod 4) coprime to λ(N) | μ(N)·(−1/N) for odd squarefree N | [proved, elementary; re-checked; prior art unchecked] (`rerun-wildcard.md` W1) | no method is known; the sign is the parity of a "degree-k Dedekind sum" with no second argument for reciprocity to swap |
+| root number of E_{jN}: y² = x³ + x² − jN, with j small and 27jN − 4 prime | (−1)^{ω(N)} up to computable factors | [empirical] (`rerun-fourier.md` F13) | local root numbers need the factors; an approximate functional equation costs ≳ √rad(N) (A10, sketch) |
+| the quaternion algebra over ℚ ramified exactly at the p ∣ N | definite iff ω(N) is odd | [known] (`rerun-algebraic.md` C4, `rerun-wildcard.md` W10) | realizing it needs a total non-residue, which is a quadratic-residuosity problem |
+| 1 + min_m [v₂(h(−Nm)) − ω(m)] over small m | ω(N) | [empirical] (`rerun-fourier.md` F4; `semiprime-round.md` S3 for the ω = 2 test) | exact h factors N; h mod 2^k is open (§6.4) |
+| the mean over a of \|K(a, 1; N)\|⁴/N² | about 2^{ω(N)} | [empirical; heuristic variance] (`semiprime-round.md` S1) | no fast Kloosterman evaluation at composite modulus is known |
+| D(N) − D(N − 1) | d(N), which is 2^ω for squarefree N | [proved, elementary] (§3.1) | the best known exact D takes about x^{1/3} steps, and a size-windowed version would factor N |
+| the order of Σ_{(n,N)=1} n^{−s} at s = 0 | ω(N) | [proved, elementary] (`rerun-analytic.md` A4, `rerun-wildcard.md` W5) | continuation needs φ(N), and the leading coefficient leaks the factors |
+| the coefficient of N^{−s} in ½(P(s)² + P(2s)), P the prime zeta function | 1 if Ω(N) = 2, else 0 | [proved, elementary] (`rerun-analytic.md` A5) | the series is cheap to evaluate; linear extraction of one coefficient is blocked (A1, sketch) |
+| the virtual cohomological dimension of SL₂(ℤ[1/N]) | 1 + ω(N) | [known] (Borel–Serre); the generating set ⟨S, T, diag(N, N^{−1})⟩ is a [sketch] (`rerun-algebraic.md` C5) | every known computation goes through the local Bruhat–Tits trees |
+
+The first four rows are four faces of μ(N), or of ω(N) mod 2. Whether any of them can be computed
+efficiently is the subject of §6.3.
+
 ---
 
-## 4. What was withdrawn
+## 4. What was withdrawn or corrected
+
+### 4.1 Withdrawn by the audit
 
 | claim | where | why |
 |---|---|---|
@@ -187,12 +295,29 @@ experiments were not re-run during the audit.
 | adaptivity "dissolved" | `adaptive-schedule.md` Thms 1, 3; Lemma 2(b) | the continuation can repeat a query across the hybrid boundary (C11); a conditioned history has modulus above N (C6) |
 | general-query simulation makes the elimination "fail" | `general-queries.md` Claim 2.1 | simulation would make it hold (C17); EH conditions on data containing N (C4) |
 | "ω ∈ P ⇒ SEMIPRIME ∈ P after one perfect-power peel" | `oracle-separation.md` §6 | p²q (C7) |
+| O(1)-bit mutual-information cap; general-to-generic query reduction; statistical GCC | `gcc-archimedean.md` Cor 4.2; `consistency-gate.md` Cor 2; `oracle-separation.md` §4 | equal means do not bound mutual information; Cor 2 holds for non-adaptive queries only and imports the false sampler claim above; a simulator given N can run the algorithm, so the statistical GCC is vacuous (C16). Audit §2, nodes N10, N18, N27 |
 | bare ω-oracle ⇏ FACTOR (the headline) | old §4.3, §7 | rests on the rows above; and even repaired it is oracle elimination, not a separation (C17) |
 | "barrier map complete"; "every known classical primitive accounted for" | old §4.4, §7 | the classification theorems behind it fail; an unanchored generator landing in mapped clusters is not a completeness proof |
 
 The previous referee rounds caught several smaller problems but missed the central
 information-versus-computation error. The checklist exists so that this class of error is
 tested mechanically.
+
+### 4.2 Refuted or corrected in the rerun round
+
+The rerun round (PRs #42–#47) refuted one conjectured lemma and found six over-broad statements
+in older notes. Each location now carries a dated note; the sources are listed in
+[`ideas/rerun-merged.md`](ideas/rerun-merged.md) §7.
+
+| claim | where | correction | source |
+|---|---|---|---|
+| signs of algebraic permutation families are Dirichlet characters in p, so the global sign is a congruence function of N | `rerun-algebraic.md` C4 | **[refuted]** for power maps. For prime k ≡ 3 (mod 4), k ≥ 7, the local sign is −χ₋₄(p), which is periodic but not a character, and the global sign μ(N)·(−1/N) is not a function of N mod M for any M (§3.4) | `rerun-wildcard.md` W1 |
+| Korselt-type properties are "not testable with poly(n) bases in general" | this file, previous §6.1 | testable: co-RP with random bases, deterministic under GRH by Bach's bound; true only on a sparse set (§3.1) | `rerun-algebraic.md` C16 |
+| root numbers attached to N telescope to congruences | `round3.md` B5 | false: the root number of y² = x³ + x² − N carries (−1)^{ω(N)} **[empirical]** | `rerun-fourier.md` F13 |
+| even exact h does not give ω | `classgroup.md` §3.2 | one discriminant does not; a multiplier family does **[empirical]**. Moot for algorithms, since exact h factors N | `rerun-fourier.md` F4 |
+| a summatory function cannot give a pointwise value without the factorization | `analytic.md` Wall A | d(N) = D(N) − D(N − 1); the obstruction is the cost of computing D exactly | `rerun-fourier.md` F3, `semiprime-round.md` S4, `rerun-analytic.md` A9 |
+| r₂, r₄, r₈ are cheap closed forms | `round8-unanchored.md` §9 | they are divisor sums, and r₄(N) = 8σ(N) for odd N, which factors N | `rerun-fourier.md` Part C |
+| any factorization-dependent generic-ring algorithm must produce a zero divisor | `literature/known.md` §6 | over-broad: Miller–Rabin separates primes from composites without one. Thm 1 of `semiprime-identity.md` gives the correct fixed-shape statement | `semiprime-round.md` S6, `semiprime-identity.md` Thm 1 |
 
 ---
 
@@ -237,12 +362,17 @@ aggregate.
   cannot make ω factoring-hard unless factoring is already easy. It says nothing about ω
   being easy. **[sketch]**
 
+**Status after the rerun round.** No oracle work was done in PRs #42–#47. The model above is
+still a proposal, and its target theorem is still a sketch.
+
 ---
 
 ## 6. Live directions
 
 These are open. Reopening a direction restores uncertainty that the withdrawn proofs had not
-resolved; it is not evidence that the direction will work.
+resolved; it is not evidence that the direction will work. The rerun's 62 ideas fall into 13
+mechanisms, R1–R13 ([`ideas/rerun-merged.md`](ideas/rerun-merged.md) §2). The subsections below
+cite them by those labels and by the ideas' own labels (S, C, F, A, W).
 
 ### 6.1 SEMIPRIME and k-almost-primality (current focus)
 
@@ -252,27 +382,50 @@ analogous open problem until AKS (2002), whose engine is a polynomial identity:
 The question is whether some identity, in this ring or another structure built from N,
 characterizes Ω(N) = 2.
 
-What a candidate has to handle, from §1 and the checklist:
+What a candidate has to handle, from §1, §3 and the checklist:
 
 - It must separate balanced pq from products of three or more large primes, and so in effect
-  certify "no prime factor below N^{1/3}" without finding one.
-- For N = pq, (ℤ/N)[X]/(f) splits as 𝔽_p[X]/(f) × 𝔽_q[X]/(f); AKS uses that p acts as
-  Frobenius in the first factor. For a semiprime, (X + a)^N = (X^p + a)^q in the 𝔽_p factor,
-  which is not an identity the algorithm can check without p. A semiprime identity has to
-  exploit something else.
-- Universally quantified congruences can interact with Ω: by Korselt, a composite N with
-  N ∣ a^N − a for all a has at least three prime factors (C14). Such properties are not
-  testable with poly(n) bases in general, but they show the space is not "prime-symmetric
-  only".
+  certify "no prime factor below N^{1/3}" without finding one. It must also reject p²q, so a
+  test built on ω or μ needs a squarefreeness test beside it (C7; R13).
+- **The cofactor survives only as an exponent.** At the component of a prime p ∣ N, Frobenius
+  absorbs p: (X + a)^N = (X^p + a)^m in 𝔽_p[X], with m = N/p. An identity that holds exactly for
+  semiprimes has to decide "m is prime" in characteristic p, where m enters only as an
+  exponent. Nothing information-theoretic forbids this, and no such test is known. Four of the
+  five idea lists reached this framing independently (`rerun-merged.md` §2.2).
+- **Fixed shape is closed** (§3.2; `semiprime-identity.md` Thm 1, **[proved, model: fixed-shape
+  programs]**). No program of fixed shape separates Ω = k from Ω = k + 1 for any k ≥ 2, and a
+  pure identity that holds for all large semiprimes amounts to trial division (Cor 1). AKS,
+  Fermat and Lucas tests use the isolated zero at cofactor 1, and that mechanism stops at
+  Ω = 1. The model computes primality and N mod M but not the top bit of N, so the theorem is
+  evidence about that model only (C15).
+- **Growing shape is live.** Programs whose shape grows with N, as AKS's own r does, are
+  outside Thm 1. No candidate mechanism is known there; the first step is a model, not a search.
+- **Universally quantified congruences carry one-sided count information, on a sparse set.**
+  By Korselt, a composite N with N ∣ a^N − a for all a has at least three prime factors (C14).
+  The property is testable: the Fermat liars form a subgroup, so random bases give a co-RP test,
+  and Bach's bound makes it deterministic under GRH. But it holds only on a sparse set (below
+  10⁶ there are 43 Carmichael numbers and no Carmichael pq), and analogues built from other
+  tori are not automatically one-sided: the norm-1 torus test accepts every twin-prime product
+  q(q + 2). *(Corrected 2026-11-30. This bullet used to say that such properties "are not
+  testable with poly(n) bases in general"; see §4.2.)*
+- **Guess-indexed families factor N.** If an identity's passing set depends on
+  (p mod r, q mod r), running every guess over the small primes r factors N (§3.1, residue
+  leakage). A useful family needs a guess-independent passing set.
 - Counting-type tests whose pass rate is exponentially small (Fermat-liar densities, square
   roots of 1) are unsamplable; `semiprime-aks.md` measured about 2^{−56} versus 2^{−53} at its
-  size.
+  size. The Fermat-liar group of pq is (ℤ/g)² with g = gcd(p − 1, q − 1), so its size is a
+  perfect square; that is information, not a test.
 
-First concrete steps: (a) a literature map of semiprimality and almost-primality testing,
-including Frobenius/Lucas pseudoprime theory restricted to two prime factors and the
-N^{1/3} reformulation; (b) an exhaustive small-N search over structured identity families,
-reporting exact truth patterns against Ω up to a stated bound with no exceptions, before any
-theory.
+Next steps (R2, `rerun-merged.md` §3.4): (a) define a poly-size growing-shape model and either
+extend Thm 1 to it or find the step that fails, looking first at the choice of the auxiliary
+prime s′, whose Chebotarev conditions grow with the shape; (b) a census of the Ω = 3 integers up
+to 10⁹ certified by the pure Korselt-type families, with a proof that each family never fires on
+Ω = 2, p²q included (this calibrates; it does not decide); (c) a search for introspective
+subgroups, other than power-map kernels, whose fullness holds at every semiprime and fails on a
+dense set of Ω ≥ 3 integers. No candidate for (c) exists yet. The literature map of
+semiprimality and almost-primality testing (Frobenius and Lucas pseudoprimes restricted to two
+prime factors, the N^{1/3} reformulation) is still to do. The concrete AKS-style
+characterizations in hand are the faces of μ(N) in §6.3.
 
 ### 6.2 Logarithmic, analytic and Fourier
 
@@ -280,56 +433,160 @@ O(n) bits of log N determine N, so the question is computational: is there an an
 functional of N, evaluable to poly(n) precision in poly(n) time, from which Ω, ω or one
 SEMIPRIME bit can be read efficiently? Known obstacles remain (Perron inversion cost, Möbius
 pseudorandomness against AC⁰, the scoped empirical nulls), but none is an impossibility
-result. One concrete link: r₂(N) = 4·Σ_{d∣N} χ₋₄(d) is the N-th Fourier coefficient of θ(z)²,
-and for semiprimes N ≡ 1 (mod 4) it decides whether p ≡ q ≡ 1 (mod 4) (§6.4). Which
-modular-form coefficients at a single composite N are computable without factoring is a
-well-posed question.
+result.
 
-### 6.3 Residues and congruences
+The rerun gave the question a sharp form. With P(s) = Σ_p p^{−s}, the Dirichlet series
+½(P(s)² + P(2s)) has coefficient 1[Ω(N) = 2] at N^{−s} **[proved, elementary]**
+(`rerun-analytic.md` A5), and the series is cheap to evaluate. So SEMIPRIME is one coefficient of
+a computable series, and the whole difficulty is extraction. Two restricted sketches (§3.2) say
+what does not extract it: fixed linear combinations of Dirichlet-series values need
+(number of twists) × (height) ≳ N (A1), and Pfaffian formulas in log N of polynomial degree,
+read by sign, need chain length Ω(√n) (W3). Neither covers bit-level computation on log N, which
+is computation on N. Two leak rules from §3.1 shape what is worth trying: a procedure that can
+be restricted to primes in a size window factors N by bisection (A3), so a fast method has to be
+global; and a real invariant of pq that is monotone in p + q and can be computed accurately
+enough to fix p + q to within about N^{1/4} factors N by Coppersmith (A2).
+
+Concrete targets from the merged ranking: the composite-modulus form of the twisted
+second-moment reciprocity M(h, N) = Σ_{χ mod N} χ(h)·|L(½, χ)|² (Conrey; Young; Bettin), where
+one derivation sorts the divisor terms into size-like terms (which factor N; exact M(1, N) would
+give φ(N)) and count-like terms (c^ω) (R4, `rerun-merged.md` §3.3); a fast evaluation of
+Kloosterman sums at composite modulus, which would make the fourth-moment row of §3.4 usable;
+and exact hyperbola counting with the unit twist of x² + xy − y², whose representation count is
+2^ω when every p ∣ N splits (R5, `rerun-merged.md` §3.5). One older link stands:
+r₂(N) = 4·Σ_{d∣N} χ₋₄(d) is the N-th Fourier coefficient of θ(z)², and for semiprimes
+N ≡ 1 (mod 4) it decides whether p ≡ q ≡ 1 (mod 4) (§6.4). Which modular-form coefficients at a
+single composite N are computable without factoring is a well-posed question.
+
+### 6.3 Residues, complete sums and reciprocity
 
 Residues at enough moduli determine N, so residue data cannot be dismissed as blind; ideas
 built on residues have to be judged on whether they extract ω efficiently.
 
-### 6.4 Additive and congruence-weighted counts
+The rerun's strongest convergence is here (R1, `rerun-merged.md` §3.1). Every factor-free
+quantity the project knows how to compute in poly(n) time comes from a Euclid-type descent:
+Jacobi symbols, quadratic Gauss sums, Dedekind sums, power-residue symbols, floor sums. At
+N = ∏p each such value factors into local factors that are Dirichlet characters in p, times
+computable magnitudes. μ(N) needs the local factor −1 at every p, which is not a character. Yet
+for odd squarefree N, μ(N) is now known to equal a single complete Jacobi sum and, up to
+(−1/N), the sign of one explicit permutation; and, empirically, ω(N) mod 2 is a root number up
+to computable factors (§3.4). Three lists, in four phrasings, conjectured the same thing: no
+descent reaches a product of non-character local factors. W1 shows that the conjecture has
+content, because power maps have local signs that are not characters (§4.2).
+
+Two cautions travel with it:
+
+- **It only makes sense in a model.** With arbitrary poly-time post-processing,
+  "descent-computable" includes all of P: Jacobi symbols at the first 40 odd primes already
+  separate every non-square odd 15-bit N (C13). The model has to limit how descent outputs are
+  combined, a theorem there is in-model (C15), and it must be checked against trivial functions
+  the model cannot compute.
+- **Unrestricted, it is out of reach.** The "only if" half of W1's dichotomy, applied to power
+  maps, says μ(N) is not poly-time computable. That implies factoring ∉ P, hence P ≠ NP. Only an
+  in-model version is a realistic theorem target.
+
+Next steps, cheapest first: a literature check on whether μ(N) = (−1/N)·sgn(x ↦ x^k) or the
+conic-sum identity is already stated (Lerch 1896, Frobenius 1914, Brunyate–Clark on
+Zolotarev–Frobenius); a few searches of a few hours each, all predicted null (a reciprocity
+relation for Σ_x ((x² + c)/N), the same for twisted Dedekind sums, more permutation families
+such as Dickson and Rédei maps, the joint kernel of power-residue symbols for e = 3, 4, 8, and
+reciprocity-computable invariants of Γ₀(N) at 40–64 bits with the log₂N control); then the
+closure lemma, stated for a rewriting-system model of descent.
+
+### 6.4 Additive counts, class numbers and genus theory
 
 F_g(N) = Σ_{p∣N} g(p) for g depending on p mod M defines a family of intermediate problems.
 For g = 1[p ≡ 1 mod 4] and N = pq ≡ 1 (mod 4) with p ≠ q, F_g ∈ {0, 2} decides whether N is
 a sum of two squares. Where these problems sit relative to ω, to SEMIPRIME and to factoring is
 open in this project and worth a literature check (e.g. Rabin–Shallit on sums of squares).
 
-### 6.5 Representatives and lifts
+**The genus ladder** (R3, `rerun-merged.md` §3.2). Genus theory ties the 2-rank of Cl(D) to the
+number of primes dividing D, and varying an auxiliary multiplier m removes the 4-rank (Rédei)
+obstruction. Empirically, ω(N) = 1 + min_m [v₂(h(−Nm)) − ω(m)] over a few dozen small m
+(`rerun-fourier.md` F4), and for the ω = 2 versus ω = 3 decision h(D) mod 2^{r+1} suffices, with
+r ≤ 3 the predicted 2-rank (`semiprime-round.md` S3; it decides ω, not Ω, so it needs a
+squarefreeness test beside it). **[empirical]** Exact h(D) factors D, so the question is whether
+h(D) modulo a small power of 2 is easier for composite D. For prime discriminants, h(−p) mod 8
+and mod 16 follow from representations of p by binary forms (Barrucand–Cohn, Williams); the
+composite analogue needs representations of N, whose count is again a bare count.
+
+The decisive calculation is a **composite Mordell congruence**. Mordell's theorem ties h(−p)
+mod 4 to the half-factorial ((p − 1)/2)! mod p for primes p ≡ 3 (mod 4). For squarefree
+semiprimes N < 3000, the Gauss half-factorial of N is a square root of ±1 mod N, and a
+non-trivial one (so a gcd factors N) in 487 of 587 cases **[empirical]**. If h mod 4 determines
+that square root, then h mod 4 is factoring-hard and the hub closes with a theorem. If not,
+h(D) mod 8 becomes the cleanest single target in the project. A search for a Euclid-type
+recursion for Σ_{0<a<x} (a/D) mod 8, the analogue of Dedekind reciprocity, can run alongside.
+
+### 6.5 Representatives, lifts and lattices
 
 Integer invariants of canonically lifted matrices over ℤ/N (determinants, Smith and Hermite
 forms, reduced bases) are not ruled out. The nulls in `integer-rank.md` and
-`lattice-hatch4.md` are data for the features and sizes they tested.
+`lattice-hatch4.md` are data for the features and sizes they tested. The rerun narrowed one
+corner by a mechanism-level argument (`rerun-algebraic.md` C8): the Smith normal form of a
+matrix whose entries are fixed integer polynomials in N gives only h(N) times a divisor of a
+fixed resultant, and a lattice that contains N·ℤ^k reduces to Howell form over ℤ/N. Canonical
+lifts with no N·ℤ^k adjoined stay open (C9).
+
+One cheap experiment is queued (R10, `rerun-merged.md` §4, item 8): Howgrave-Graham lattices for
+a divisor in a window wider than the provable bound, on balanced pqr versus pq at 60–90 bits,
+with the log-size control (`semiprime-round.md` S5). W7's classifier on continued-fraction
+partial quotients and Gram–Schmidt profiles is the same experiment. AUC ≈ 0.5 at δ = 0.02 would
+close it.
 
 ---
 
 ## 7. Proposed next round
 
-1. **SEMIPRIME identity search** (§6.1): literature map, then an exhaustive small-N search
-   with exact verification. Deliverable: truth tables and any exact separators found, with
-   the bound to which they were checked.
-2. **One narrow oracle model, one theorem** (§5): either prove the guessing-plus-concentration
-   elimination with explicit parameters, or show where it fails. Acceptance: a reviewer runs
-   the checklist, especially C5, C6, C11, C12 and C17.
-3. **Intermediate problems** (§6.4): place r₂(N), sum-of-two-squares decision and
-   congruence-weighted counts relative to ω, SEMIPRIME and factoring, with citations.
-4. **One analytic or lift-based probe with a correct question** (§6.2, §6.5): a functional
-   computable in poly(n) time, tested with the size and residue controls of §3.3, and stated
-   as evidence about that functional only.
+The merged ranking, with the reasons for each position, is in
+[`ideas/rerun-merged.md`](ideas/rerun-merged.md) §3–§4. In order:
+
+1. **Non-character local factors (R1, §6.3).** The literature check, a few searches predicted
+   null, then the closure lemma in a rewriting-system model of descent. A proof would be a
+   restricted theorem showing that, inside the model, the Jacobi symbol is computable and μ is
+   not. A counterexample would be the result the project is looking for.
+2. **Class numbers mod 2^k (R3, §6.4).** The composite Mordell congruence: does h(−Nm) mod 4
+   determine a non-trivial square root of 1 mod N?
+3. **Twisted second moments at composite modulus (R4, §6.2).** Redo Young's or Bettin's
+   off-diagonal analysis with a Möbius decomposition over d₁, d₂ ∣ N and classify every divisor
+   term as size-like or count-like; compute M(h, N) exactly for N ≈ 10³–10⁴ as a check.
+4. **Growing-shape AKS identities (R2, §6.1).** Define the model, then extend Thm 1 or find where
+   it fails; run the Korselt coverage census alongside.
+5. **Exact hyperbola counting with a unit twist (R5, §6.2).** Count hull vertices for
+   x² + xy − y² in one fundamental domain of the unit action, for X ≤ 10¹², and look for
+   self-similarity under the unit. The prediction is growth like X^{1/3}.
+
+**Alongside**, each about a page: W3 and A1 written into `work/real-arith.md` as the restricted
+replacement for the withdrawn Lemma 0, and short write-ups of A12, W2 and W4 (§1). **Cheap probes
+with predicted nulls:** S10's squarefreeness statistics (the p²q half of any ω-based SEMIPRIME
+test), S5's lattice distinguisher (§6.5), and four small searches (`rerun-merged.md` §4,
+item 11).
+
+**Carried over from the previous plan:** the narrow oracle model of §5 (prove the
+guessing-plus-concentration elimination with explicit parameters, or show where it fails, with a
+reviewer running C5, C6, C11, C12 and C17); placing r₂(N), the sum-of-two-squares decision and the
+congruence-weighted counts of §6.4 relative to ω, SEMIPRIME and factoring, with citations; and the
+literature map of §6.1.
 
 Assignments should name a concrete question, not "the sole remaining gap", and reviewers
-should be independent of the workers whose claims they check.
+should be independent of the workers whose claims they check. Every new proposal should pass the
+pre-reject filter in `rerun-merged.md` §6 before it is assigned.
 
 ---
 
 *Sources: `literature/known.md`, `literature/triage.md`, every note in `work/` (each now
 carries an audit banner where its claims changed), `ideas/`, `work/referee-report.md`
-(superseded where it conflicts with the audit), the external review of 2026-11-30, and
-[`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md).*
+(superseded where it conflicts with the audit), the external review of 2026-11-30,
+[`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md), and the rerun round:
+`ideas/rerun-fourier.md` (PR #42), `ideas/semiprime-round.md` (PR #43),
+`ideas/rerun-algebraic.md` (PR #44), `work/semiprime-identity.md` (PR #45),
+`ideas/rerun-wildcard.md` (PR #46) and `ideas/rerun-analytic.md` (PR #47), merged in
+[`ideas/rerun-merged.md`](ideas/rerun-merged.md).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
-L-functions (L. Alpöge with Anthropic's Claude, November 2026). This audit does not evaluate
-that claim. Nothing above depends on it, because the project's uses of GRH were outside the
-range where GRH error terms control the main terms (C6).*
+L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate
+that claim. None of the project's results depends on it, because the project's earlier uses of
+GRH were outside the range where GRH error terms control the main terms (C6). The rerun adds one
+use that is in range: Bach's bound, a statement about a single modulus N, makes the Carmichael
+test of §3.1 deterministic. If the announced proof stands, that test is deterministic
+unconditionally. The randomized test needs no hypothesis.*

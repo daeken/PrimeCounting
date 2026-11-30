@@ -208,6 +208,8 @@ construction and watch it fail (instructive).
 
 ## 9. Fast multiplicative-form coefficients (Hecke / modular) read backwards
 
+> **Correction 2026-11-30** ([`rerun-fourier.md`](rerun-fourier.md) Part C; [`rerun-merged.md`](rerun-merged.md) §7). r₂, r₄ and r₈ are divisor sums, not cheap closed forms: r₄(N) = 8σ(N) for odd N, and computing σ(N) factors N.
+
 **Mechanism.** Hecke eigenvalue a_N of a modular form is multiplicative: a_N = ∏ a_{pᵃ}, and the
 number of Euler factors is ω. For some forms, a_N is computable quickly (point-counts on CM
 curves, class numbers, θ-series coefficients like r_k(N) = # representations as k squares). r_2(N)

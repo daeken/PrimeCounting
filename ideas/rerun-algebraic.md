@@ -266,6 +266,13 @@ fixed family*. A growing family of such signs is a function of N mod D with D po
 above N (checklist C13), which is no obstruction at all, and the question reverts to
 extraction. P8 in §4 supports the lemma for x ↦ x^k: the sign depends only on p mod 4k
 for k = 3, 5, 7, with no exceptions among 1,634 primes.
+**[REFUTED 2026-11-30: see `rerun-wildcard.md` W1 and `rerun-merged.md` §5.]** The lemma is false for
+power maps. For odd squarefree N and k coprime to λ(N), sgn(x ↦ x^k on Z/N) = (−1)^{ω₁(N)(k−1)/2}, where
+ω₁(N) counts the p | N with p ≡ 1 (mod 4). So for k ≡ 3 (mod 4) the local sign is −χ₋₄(p), which is
+periodic in p but not a character, and the global sign is μ(N)·(−1/N), which is not a congruence
+function of N. P8 tested periodicity, which is weaker than being a character. (For k = 3 the domain,
+all p ≡ 2 mod 3, makes the sign χ₁₂(N), a genuine character; for k ≡ 1 (mod 4) it is +1.) The reduction
+in test (a) below is unaffected.
 
 *Test.* (a) Write the reduction **μ(N) ≤_P "sample a total non-residue"**, and ask
 whether a μ-oracle yields total non-residues (I suspect not, so it is one-way). (b) Prove
@@ -607,7 +614,7 @@ couldn't check overlap with it. C1, C2 and C16 are the parts it should see.
 | P5 | BLS: p ≡ q ≡ 1 mod F, F³ > N ⇒ the base-F digits of N factor it (C10) | 200/200 |
 | P6 | #orbits of SL_2(Z/N) on (Z/N)² = τ(N) (C15) | equal for N = 15, 21, 35, 45, 105 |
 | P7 | sign(x ↦ bx on Z/N) = (b/N); total non-residues give (−1)^ω (C4) | all four N pass (ω = 2, 3, 4) |
-| P8 | sign(x ↦ x^k on F_p) depends only on p mod 4k (C4 lemma) | k = 3, 5, 7: 1,634 primes, 0 clashes |
+| P8 | sign(x ↦ x^k on F_p) depends only on p mod 4k (periodicity only; the C4 lemma itself is refuted, see C4) | k = 3, 5, 7: 1,634 primes, 0 clashes |
 | P9 | mixed-character torus Korselt test accepts twin-prime semiprimes (C16) | 25/25 twin products pass; 0/25 random semiprimes |
 
 There is no P2: the commutation lemma (C1) is a proof, not a probe. These are checks of
@@ -635,7 +642,8 @@ my own algebra, not evidence about ω.
    the only setting found where per-prime contributions add rather than multiply. *Work:*
    test the O(1/p) random-walk heuristic numerically, and survey global invariants that
    detect flat rank without exhibiting a flat.
-4. **C4: μ(N) parity via Zolotarev, Hilbert and quaternions.** Prove the
+4. **C4: μ(N) parity via Zolotarev, Hilbert and quaternions.** **[2026-11-30: the lemma below is
+   refuted by `rerun-wildcard.md` W1; see C4 and `rerun-merged.md` §5.]** Prove the
    "signs are Dirichlet characters" lemma (P8 supports it) and the reduction
    μ(N) ≤ sampling a total non-residue. Together with `rerun-fourier.md` F1 this gives two
    independent faces of the same missing primitive: a uniform local factor ∏_{p|N} ψ(p)

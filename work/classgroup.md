@@ -126,6 +126,8 @@ unity.
 
 ### 3.2 The analytic route: `O(N)` cost, and `v₂(h) ≠ r₂` anyway (experiments C, D)
 
+> **Note 2026-11-30** ([`ideas/rerun-fourier.md`](../ideas/rerun-fourier.md) F4; [`ideas/rerun-merged.md`](../ideas/rerun-merged.md) §3.2). "v₂(h) ≠ r₂" holds for one discriminant, but a family of multipliers recovers ω: ω(N) = 1 + min_m [v₂(h(−Nm)) − ω(m)] held in 150/150 tests with ω = 2 and 145/148 with ω = 3 (empirical). This is moot for algorithms, since exact h factors N, but it moves the open question to h modulo a small power of 2.
+
 The class group *does* have a tool `(ℤ/N)^×` lacks — the analytic class number
 formula `h(D) = (w√|D| / 2π)·L(1,χ_D)`, with a finite closed form
 `h = (w/2|D|)·|Σ_{a<|D|} (D|a)·a|`. The Kronecker symbol `(D|a)` is `poly(log N)`
