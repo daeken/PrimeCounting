@@ -103,9 +103,30 @@ gap `ω − 1` is the dimension the oblivious methods are blind to.
 
 ---
 
-## 2. An ω/Ω‑oracle vs. factoring: a conservation law  [proved]
+## 2. The bare‑count‑oracle ⇒ factoring question (open) + a conservation‑law barrier  [proved]
 
-Target: algebraic.md C3/D1, A2 — *does an ω‑oracle (or a `#{x²≡1}`‑count oracle) factor N?*
+Target: algebraic.md C3/D1, A2, and the literature scout's flag (known.md §3.3) —
+***does a bare count oracle for ω (or Ω, d, or `#{x²≡1}=2^ω`) imply poly‑time factoring?***
+**This is open, and it is the top‑priority question for the hardness side.** The scout's point is
+decisive: *every* oracle known to yield poly‑time factoring reveals **multiplicative group structure**
+— φ(N), σ(N), Carmichael λ(N), a multiplicative order, an elliptic curve's point count (known.md
+§3.2–§3.3). A bare count returns a single integer with no such structure, and **no reduction from any
+bare count to factoring is known.** So I do *not* claim to resolve it; §2 (a) pins down the right
+taxonomy and (b) proves a barrier ruling out the most natural reduction family — genuine partial
+progress, not a resolution.
+
+**Oracle taxonomy (the distinction the scout asked for — get this right or everything blurs).**
+
+| Oracle, on query input | Returns | Factors `N`? |
+|---|---|---|
+| **bare count** ω(M), Ω(M), d(M) | one integer | **OPEN** — no known reduction (this §) |
+| **bare `#{x²≡1 mod M}` = 2^{ω(M)}** | one integer | **OPEN** — ≡ bare ω, see **2.3** |
+| **per‑`a` root‑*count*** `#{x : x²≡a mod N}` | `0` or `2^ω` | **not known** — equals (QR‑indicator of `a`) × 2^ω, i.e. a *quadratic‑residuosity* oracle plus bare ω; QR is itself believed hard (Goldwasser–Micali) and **not known to factor** |
+| **per‑`a` root‑*finder*** returns an `x` with `x²≡a` | a witness | **YES, trivially** — `gcd(x−1,N)` for a nontrivial root of 1 (classical) |
+
+The cliff is **count vs. witness**, not which number is counted. A *finder* factors; a *counter* — even
+the richer per‑`a` one — is not known to. Only the bare‑count row is the project's open question; the
+root‑finder row is the well‑known easy direction and must not be conflated with it.
 
 **Observation 2.1 (multiplier identity, [proved]; verified exactly in `spectra.py` part C).**
 For squarefree `m`,
@@ -150,6 +171,23 @@ concrete attempt (A2, C3, the sqrt‑of‑1 count) lands. It is **not** a proof 
 ω ⇒ FACTOR exists — that remains the open problem of known.md §3.2/§8. What it does is explain *why*
 none has been found by these means and give the hardness branch a precise target: any reduction must
 be **non‑multiplier‑based** (and, by Theorem 1, non‑character‑based) — i.e. genuinely new.
+
+**Why even non‑multiplier queries look stuck (generic‑coprimality heuristic, [conjectural]).**
+Theorem 2 only covers queries `Q` built as products of candidate primes. A bare‑count oracle may be
+queried on *any* integer — `Q = N+k`, `N²−1`, `aᵗ−1`, etc. But a query answer `ω(Q)` carries
+information about a prime `p | N` only if `p | Q`. The ways a `poly(log N)`‑size `Q` can share a
+**large** prime `p` with `N` are strikingly limited:
+`gcd(N+k, N) | k`, so `N+k` shares only primes `≤ |k| = poly`; `gcd(N^t−1, N)=1` and `gcd(a^t−1,N)`
+is a *gcd* (cheap, factor‑finding when nontrivial — the witness route, not a count), not something a
+count query controls. Heuristically, a `poly(log N)`‑size integer produced from `N` without already
+isolating a factor is **coprime to every large prime of `N`** except with probability `poly/p`. If
+this "generic coprimality of cheap queries to the large primes of `N`" can be made rigorous (it is the
+oracle analogue of Theorem 1's small‑prime slice), it would upgrade Theorem 2 from *multiplier‑based*
+to *all* poly‑bounded‑query reductions — i.e. a genuine "bare ω‑oracle ⇏ FACTOR in the generic
+query model" theorem. **This is the single most valuable next target on the hardness side** and is
+posed as Open Question 1 below. I flag it as heuristic, not proved: the gap is that `Q` is computed
+*from* `N` (which contains `p`), so the `1/p` probability bound is not automatic and an adversarial
+query schedule must be ruled out.
 
 ---
 
@@ -220,13 +258,20 @@ and tells the "in P" side where a win cannot come from: any poly‑time `ω` alg
 **neither character‑based nor multiplier‑oracle‑based** — it has to engage the large‑prime structure
 of `V(N)` by some mechanism none of the current ideas use. That is a concrete, falsifiable guard‑rail.
 
-**Open sub‑questions this raises (for the idea threads):**
-1. Is there a *non*‑multiplier ω‑oracle reduction (e.g. via `ω(N+k)` or `ω(gcd(a^t−1,N)·…)`)? Theorem 2
-   only bars products. The `N+k` route has no additive identity for ω — worth a barrier of its own.
-2. Does `rank(H_N) ≤ 1` extend from quadratic to all cheap characters of prime order `ℓ`? The 2‑torsion
-   is the `ω`‑dim one; higher `ℓ`‑torsion has dimension = `#{p|N : ℓ | p−1}` < ω, a different (and
-   possibly leakier for special `N`) target — the one crack worth probing.
-3. Can the Walsh flatness of `ω mod 2` be upgraded from empirical to a `poly(log)`‑degree lower bound by
+**Open sub‑questions this raises (ranked; #1 is the top‑priority hardness target):**
+1. **Prove "bare ω‑oracle ⇏ FACTOR in the generic‑query model."** Make the §2 generic‑coprimality
+   heuristic rigorous: show that any `poly`‑many `poly(log N)`‑size count queries derived from `N`
+   (without an intervening factor‑finding gcd) are, w.h.p., jointly coprime to the large primes of `N`,
+   so their answers are simulable without the factorisation. This would convert the scout's "open" into
+   a real conditional barrier and is the direct analogue of Theorem 1 on the oracle side. Gap to close:
+   queries depend on `N`, so the `1/p` divisibility bound must survive an adversarial schedule.
+2. Is there a *non*‑multiplier ω‑oracle reduction that **beats** the §2 barrier (e.g. exploiting
+   `ω(N+k)` correlations across many `k`, or `d(N)`'s divisor‑count structure)? A concrete such reduction
+   would refute OQ1's premise; failure to find one is evidence for it.
+3. Does `rank(H_N) ≤ 1` extend from quadratic to all cheap characters of prime order `ℓ`? The 2‑torsion
+   is the `ω`‑dim one; higher `ℓ`‑torsion has dimension `#{p|N : ℓ | p−1}` < ω, a different (and possibly
+   leakier for special `N`) target — the one crack in Theorem 1 worth probing.
+4. Can the Walsh flatness of `ω mod 2` be upgraded from empirical to a `poly(log)`‑degree lower bound by
    piggy‑backing on Green/Bourgain for a *fixed* dyadic window (not just the asymptotic average)?
 
 ---
