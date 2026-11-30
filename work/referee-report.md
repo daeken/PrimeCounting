@@ -468,3 +468,108 @@ the one-word hedge on "principle."
 
 *Addendum audited at `main` = `dc94fd4`; `general_probe.py` Mode B re-run (800 samples), consistent with
 the doc. `lattice_probe.py` not re-run (needs `fpylll`); methodology and controls inspected and sound.*
+
+---
+
+# Addendum (round 8) — `work/adaptive-schedule.md` (PR #37) and `work/additive-functional.md` (PR #36)
+
+Audited at `main` = `4e5d618`. `adaptive-schedule.md` claims to discharge the OCC adaptive-schedule clause —
+the gap everything else in the program reduced to — so it gets the hardest scrutiny. Both docs are honest in
+tone (adaptive-schedule explicitly reads this report and avoids the MI/EH traps). Each has exactly the issue
+the coordinator flagged.
+
+## `work/adaptive-schedule.md` — Theorem 1 SOUND; the true-primes "no new hypothesis" OVERCLAIMS
+
+### Theorem 1 (hybrid reduction) — `[proved, unconditional]` → **SOUND, genuine progress**
+The `t`-step GGM hybrid correctly localizes adaptivity into `t` single-step comparisons `δ_j`, and the proof
+(telescoping with the prefix answered by `S` in both `H_{j-1}`, `H_j`) is right. It also correctly diagnoses
+and repairs a real hole: `consistency-gate.md` Cor 2's "general → generic via a fixed incidence map `M`" is
+**non-adaptive only** (against an adaptive adversary the real-world and simulated query integers differ, so
+there is no single `M`). The hybrid is the right tool for that hole. No objection.
+
+### Lemma 2(a) (CRT conditioning) — `[proved, model]` → **SOUND in the model; and it does survive ω-answer histories (coordinator's check 2, answered)**
+In the CRT/uniform-prime model, `N mod r` (fresh `r`) is independent of residues at moduli coprime to `r`,
+so a fresh atom's divisibility is the baseline `|E(r)|/r`. Correct. **Coordinator's check 2 — does this hold
+when the history includes ω-answers, not just residues? In the model, yes**, and for a reason worth stating
+explicitly: in the hybrid the prefix is answered by the *simulator* `S`, whose answers are (the real residue
+structure of `N`, via the coprime base `S` computes from the true `Q_i=f_i(N)`) **plus independent sampling
+noise** `\hatω`. A fresh `N mod r` is CRT-independent of the first and plain-independent of the second, so
+conditioning on the ω-answer history reduces to conditioning on residues + noise, and Lemma 2(a) applies.
+**Presentational gap:** Lemma 2 is *stated* as conditioning on residues `{N mod a_i}`, but the hybrid
+conditions on the full answer history; the doc should state Lemma 2 over the answer history and note the
+`\hatω` are independent noise. (Substantively fine in the model.)
+
+### **Finding — Lemma 2(b) / Theorem 3 / Corollary 4 overclaim for TRUE PRIMES (coordinator's check 1)**
+The coordinator asked whether the single-query, fixed-history advantage bound is proved **uniformly over
+histories an adversary can steer**, for true primes. **It is not, and the "no new hypothesis" framing
+overstates.** Two points the "fix the history ⇒ non-adaptive" move glosses:
+
+1. **Fixing the history does not make `Q_j` `N`-independent.** Given the realized prefix, `A` still computes
+   `Q_j = f_j(N)` with `f_j` *selected by* the prefix; over the conditioning set `{N : history = h}`, `Q_j`
+   still ranges with `N`. So `δ_j` is `TV` over `N | h` of [true `ω(f_j(N))` vs sampled], i.e. it needs
+   blindness/Erdős–Kac for the **adaptively-selected** polynomial `f_j` over `N` restricted to the
+   history's residue classes and sub-bands. The sequence `{f_j(N)}` is **not fixed** — `f_j` depends on `N`
+   through `h` — so fixed-sequence EK/BV (H3) does not directly apply. "`δ_j` is a non-adaptive quantity
+   (one query, fixed history)" is the precise overstatement.
+
+2. **The conditioning is a poly(n), adaptively-chosen residue set — not gcc.md Thm 1's small-residue
+   conditioning.** Lemma 2(b) says the true-prime baseline holds conditioned on the history "modulo exactly
+   `gcc.md` Thm 1's inputs, not new ones." But `gcc.md` Thm 1 conditions on `p mod m` for **small, fixed**
+   `m`; here the conditioning is on a **poly(n)-size, `ω`-answer-dependent** residue history, and BV is an
+   *average-over-moduli* statement whose survival under an adversarial poly(n) conditioning (and for an
+   adaptively-selected value sequence) is **strictly stronger** than non-adaptive BV/EK. §3's "the hybrid
+   adds nothing to the conditionality" and Cor 4's "OCC open #2 collapses into open #1 with no new
+   hypothesis" are therefore **true in the CRT model** (Lemma 2a is exact per-history) but **overclaimed for
+   true primes**: there the collapse is into a *strengthened* open #1 — the analytic stack required to hold
+   **uniformly over adaptive poly(n) conditionings / adaptively-selected value sequences**, not the bare
+   non-adaptive stack.
+
+So the honest statement: **Theorem 1 (the algebraic/combinatorial reduction of adaptivity) is real and
+unconditional; adaptivity genuinely collapses in the CRT model.** For true primes, the adaptive clause does
+**not** reduce to the existing `{GRH,BV,EK}` with no new hypothesis — adaptivity reappears as a *uniformity*
+demand on those inputs (BV/EK along adversarially-conditioned sub-progressions and adaptively-chosen
+sequences), which this note does not establish and which `gcc.md`'s adaptive-full-law line also quietly
+folded into its CRT-model/GRH statement. **Recommendation:** relabel Cor 4 as "collapses in the CRT model;
+for true primes, into a strengthened (uniform-over-adaptive-conditioning) analytic input." The genuine
+contribution — the hybrid dissolves the *algebraic* adaptivity — stands and is worth keeping front and
+centre.
+
+### Scope honesty (good) and numerics
+The doc is commendably honest elsewhere: it declines to discharge the unstructured/EH case (adopting my
+round-7 finding), avoids MI-from-mean (adopting my Cor 4.2 finding), and §4.1's "RED-only adaptivity is dead
+unconditionally" (`δ_j = 0` because residues are cheaply simulable) is **sound** and a nice clarification.
+The §6 numerics test only the mean/divisibility-rate channel and are labelled as such. (Probe not re-run;
+it is a CRT-mechanism demo that does not bear on the true-primes gap above, by the doc's own §5.)
+
+## `work/additive-functional.md` — §1–3 SOUND; Theorem 3 conclusion correct but MIS-CITES Müllner
+
+### §1 (no-free-lunch), §2 (additive fork), §3 — **SOUND, honest, modest**
+"Poly additive-in-primes functional `≈ c·ω` ≡ `ω∈P`" (Cauchy/free-abelian framing) is correct; the 2×2 fork
+is a reasonable `[proof sketch]`; the arithmetic-derivative witness is correct (`N' = N·Σ a_p/p =
+N(1/p+1/q) = p+q` for squarefree `pq`), cleanly killing the `1/p`-weight route. Honestly scoped ("no
+algorithm").
+
+### §4.2 Theorem 3 (`Ω` not `k`-regular) — **conclusion CORRECT, proof mis-cites Müllner (coordinator's check)**
+The chain `Ω` `k`-regular ⟹ `Ω mod 2` `k`-automatic (Allouche–Shallit) ⟹ `λ = (−1)^Ω` `k`-automatic is
+fine. The last step invokes *"Müllner's theorem (Sarnak for automatic sequences): every automatic `a` has
+`(1/x)Σ a(n)λ(n) → 0`"* and takes `a = λ` to get `(1/x)Σ λ² = 1 ↛ 0`. **But Müllner's theorem / Sarnak's
+conjecture is orthogonality to the MÖBIUS function `μ`, not Liouville `λ`.** The proof as written needs
+automatic-`⊥`-`λ`, a *different* statement (true, but not "Müllner's theorem"). **Clean fix using the actual
+cited theorem:** apply Müllner (`μ`) to `a = λ` (automatic by assumption): `(1/x)Σ λ(n)μ(n) → 0`. But
+`λμ = 1` on squarefree `n` and `0` otherwise, so `(1/x)Σ λμ → 6/π² ≠ 0` — contradiction, using only the
+`μ`-theorem and squarefree density. **Recommendation:** replace `Σλ² = 1` with `Σλμ → 6/π²` (or cite the
+Liouville-orthogonality result explicitly rather than attributing it to Müllner). The theorem stands; this
+is a citation/step precision fix. The `ω` case honestly flags its dependence on the automatic-multiplicative
+classification (Klurman–Kurlberg).
+
+### §4.1 (`k`-kernel rank blow-up) / §4.3 — **honest, diagnostic**; correctly not oversold (weaker than
+Green on a different axis). Fine.
+
+### Label fixes (this PR)
+1. `adaptive-schedule.md` Cor 4 / §3: note the CRT-model vs true-primes distinction — the collapse of OCC
+   open #2 into #1 is exact only in the model; for true primes it folds in a *strengthened* analytic input
+   (uniform over adaptive conditionings / adaptively-selected sequences).
+2. `additive-functional.md` §4.2: note Müllner is `μ`-orthogonality; give the `Σλμ → 6/π²` fix.
+
+*Addendum audited at `main` = `4e5d618`. Probes not re-run (CRT-mechanism / diagnostic, not bearing on the
+findings); methodology inspected and consistent with earlier rounds.*

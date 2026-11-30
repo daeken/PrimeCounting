@@ -208,6 +208,14 @@ sequences) every automatic sequence `a` is orthogonal to the Möbius/Liouville f
 `(1/x) Σ_{n≤x} a(n) λ(n) → 0`. Take `a = λ`: then `(1/x) Σ_{n≤x} λ(n)² = 1 ↛ 0` — contradiction.
 So `λ` is not automatic, so `Ω` is not `k`-regular. ∎
 
+> **[Referee note, round-8 audit].** Citation precision: Müllner's theorem / Sarnak's conjecture is
+> orthogonality of automatic sequences to the **Möbius** function `μ`, **not** Liouville `λ`. The step
+> above (`(1/x)Σ a(n)λ(n) → 0`, then `Σλ² = 1`) uses automatic-`⊥`-`λ`, a *different* (also true)
+> statement. **Clean fix with the actual `μ`-theorem:** take `a = λ` (automatic by assumption) in Müllner,
+> giving `(1/x)Σ λ(n)μ(n) → 0`; but `λμ = 1` on squarefree `n` and `0` otherwise, so `(1/x)Σ λμ → 6/π² ≠ 0`
+> — contradiction, using only the Möbius theorem and squarefree density. The conclusion (`Ω` not
+> `k`-regular) stands; replace `Σλ² = 1` with `Σλμ → 6/π²`, or cite Liouville-orthogonality explicitly.
+
 **`ω` (same engine, one extra citation).** If `ω` were `k`-regular, `β(n)=(−1)^{ω(n)}` is
 `k`-automatic. `β` is multiplicative (`β(p^a)=−1`) and **not eventually periodic**: any arithmetic
 progression `a+Tk` with `gcd(a,T)=1` contains both primes (`ω=1`, `β=−1`) and products of two
