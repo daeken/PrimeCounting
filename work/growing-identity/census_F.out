@@ -1,0 +1,17 @@
+== Part F: certificates are factorisations (Theorem B demos)
+   K1      certificates    172, factored from the certificate alone:    172  (complete factorisation: 172)
+   K2      certificates    232, factored from the certificate alone:    232
+   T(-1)   certificates    437, factored from the certificate alone:    437
+   T(5)    certificates     66, factored from the certificate alone:     66
+   T(-3)   certificates    595, factored from the certificate alone:    595
+   L(-1)   certificates    859, factored from the certificate alone:    859
+   L(5)    certificates    189, factored from the certificate alone:    189
+   L(-3)   certificates   1110, factored from the certificate alone:   1110
+   D3      certificates    388, factored from the certificate alone:    388
+   Chernick (6k+1)(12k+1)(18k+1), three primes, Carmichael; factor from N - 1 only:
+       126-bit N: complete factorisation recovered from N - 1 alone: True  (0.4 ms)
+       253-bit N: complete factorisation recovered from N - 1 alone: True  (0.8 ms)
+       510-bit N: complete factorisation recovered from N - 1 alone: True  (4.7 ms)
+      1021-bit N: complete factorisation recovered from N - 1 alone: True  (19.3 ms)
+   pass-rate version: semiprimes N = p(2p-1) have Fermat pass rate 1/2; lambda | 2(N-1):
+     factored 20/20 (512-bit N)

@@ -1,0 +1,20 @@
+== Part V: local-verdict lemma (twisted exponent form)
+   299 random programs on random pq / pqr (40-bit): mismatches 0
+== Part D: growing shapes read N (boundary lemma)
+      64-bit N: zero tests over primes r <= 53 recover N exactly: True  (0.0 s)
+     256-bit N: zero tests over primes r <= 197 recover N exactly: True  (0.1 s)
+    1024-bit N: zero tests over primes r <= 743 recover N exactly: True  (158.3 s)
+   one zero test in (Z/N)[X]/(Phi_13): 'N mod 13 in [1, 4, 9]' -> False, truth False
+== Part S: period sizes that the fixed-shape fooling-pair construction needs
+     48-bit N, regime mod: r =     53, ord_r(s) =      4, ord_r(t) =     13; s' must be 1 mod a number of up to ~404 bits (N has 48)
+     48-bit N, regime aks: r =   2243, ord_r(s) =   1121, ord_r(t) =   2242; s' must be 1 mod a number of up to ~79,643 bits (N has 48)
+     64-bit N, regime mod: r =     71, ord_r(s) =      7, ord_r(t) =     70; s' must be 1 mod a number of up to ~2,426 bits (N has 64)
+     64-bit N, regime aks: r =   4013, ord_r(s) =   4012, ord_r(t) =   2006; s' must be 1 mod a number of up to ~190,956 bits (N has 64)
+    128-bit N, regime mod: r =    131, ord_r(s) =     26, ord_r(t) =     65; s' must be 1 mod a number of up to ~5,768 bits (N has 127)
+    128-bit N, regime aks: r =  16127, ord_r(s) =   8063, ord_r(t) =  16126; s' must be 1 mod a number of up to ~1,533,749 bits (N has 127)
+
+real	2m38.640s
+user	2m26.480s
+sys	0m10.319s
+
+[exited with code 0]
