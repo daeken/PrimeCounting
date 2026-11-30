@@ -255,6 +255,8 @@ genuinely unexamined).
 
 ### B5. Root numbers of `N`-attached curves ≡ a cheap Liouville bit; Selmer = Rédei
 
+> **Correction 2026-11-30** ([`rerun-fourier.md`](rerun-fourier.md) F13; [`rerun-merged.md`](rerun-merged.md) §3.1). The prediction that N-attached root numbers telescope to a congruence on N is false. E_N: y² = x³ + x² − N has split multiplicative reduction at every p | N, and its root number carries (−1)^{ω(N)} up to computable factors (empirical, all odd N < 6000). The conclusion below stands: this is the Liouville-type parity problem, and no way to compute the root number without the factors, or with an approximate functional equation shorter than about √rad(N), is known.
+
 **Area:** elliptic curves / `L`-functions. **Unifies the EC field with the Liouville-
 parity open problem and the class-group pincer.**
 

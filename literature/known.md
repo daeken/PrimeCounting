@@ -286,6 +286,11 @@ the sharpest "this won't be easy" evidence.
   Linial–Mansour–Nisan Fourier concentration) and **primality is not in
   $\mathrm{AC}^0$** — both cited within Green's paper as companion facts.
 - **Generic-ring model (algebraic/straight-line algorithms over $\mathbb{Z}/N$).**
+  *[Correction 2026-11-30: over-broad as written. Miller–Rabin separates primes from
+  composites generically without producing a zero divisor, so the statement needs its
+  hypothesis (inputs from a hard core of fixed factorization shape). In the fixed-shape
+  model of `work/semiprime-identity.md` Thm 1, Ω = 1 is separable from Ω ≥ 2 (the isolated
+  zero m = 1) and Ω = k is not separable from Ω = k + 1 for k ≥ 2.]*
   Any generic-ring algorithm that does something factorization-dependent must
   produce a **zero-divisor**, which factors $N$ — so, *in-model*, computing
   $\omega,\Omega$ or recognizing semiprimes is "split-or-blind" (cf.

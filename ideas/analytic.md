@@ -25,7 +25,7 @@ So "any multiplicative-looking invariant of `N` must cost as much as factoring" 
 
 Nearly every naive analytic attack collapses into one of two shapes. Recognizing them early saves weeks.
 
-- **Wall A — "summatory, not pointwise."** Dirichlet series, Perron's formula, explicit formulas, and the circle method all natively produce `Σ_{n ≤ x} f(n)`, an *average over many `n`*. Recovering a single value `f(N)` from the average requires differencing at `N`, which costs you the individual terms — i.e. the factorization.
+- **Wall A — "summatory, not pointwise."** Dirichlet series, Perron's formula, explicit formulas, and the circle method all natively produce `Σ_{n ≤ x} f(n)`, an *average over many `n`*. Recovering a single value `f(N)` from the average requires differencing at `N`, which costs you the individual terms — i.e. the factorization. *[Correction 2026-11-30 (audit C1–C4; [`rerun-merged.md`](rerun-merged.md) §3.5): differencing an exact summatory count does give a pointwise value, e.g. d(N) = D(N) − D(N − 1) with D(x) = Σ_{k≤x} ⌊x/k⌋, and it does not need the factorization. The obstruction is the cost of computing D exactly (best known about x^{1/3}), not missing information.]*
 - **Wall B — "collapses to a divisor sum / needs the prime basis."** Exact identities for `Ω(N)`, `ω(N)`, `μ(N)` as `Σ_{d|N} g(d)`, or as `Σ_t (character sum)`, when you push the evaluation through, re-express themselves as a sum over the **divisors of `N`** (which you don't have) or over **all primes up to `√N`** (exponentially many in `log N`).
 
 An idea is only interesting insofar as it has a *specific, named reason* to dodge both walls. I flag which wall each idea must beat.
