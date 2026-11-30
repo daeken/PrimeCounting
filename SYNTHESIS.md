@@ -2,6 +2,46 @@
 
 *A consolidated, honestly-labeled account of the PrimeCounting project to date.*
 
+## Executive summary
+
+**The question.** Can the number of prime factors of $N$ — $\omega(N)$ (distinct) or
+$\Omega(N)$ (with multiplicity) — be computed in $\operatorname{poly}(\log N)$ time? Sera
+conjectures yes. Deciding $\omega=1$ (prime power) is already in P; the first open case is
+$\omega=2$ (recognizing RSA semiprimes). Factoring solves all of this — the open content is
+whether counting is strictly *easier*.
+
+**Where it stands after nine rounds.** No algorithm has been found and none proved
+impossible; both would be major results, and neither is claimed. The project has instead
+built (1) a near-complete **barrier map** of *why* every natural approach fails, organized by
+one dichotomy — **split-or-blind**: a cheap operation on $N$ is either CRT-uniform (hence
+blind to the prime *count*) or it forms a zero-divisor (hence a factor); and (2) one
+genuinely new conditional result — **a bare $\omega$-oracle does not factor $N$** — over
+polynomial and *structured* general-integer query models, with an unconditional algebraic
+spine and a named analytic hypothesis stack (GRH + Bombieri–Vinogradov + Erdős–Kac-in-sub-bands).
+
+**The central discovered fact** is an asymmetry: every oracle known to break factoring
+reveals *multiplicative structure* ($\varphi,\sigma,\lambda$, orders, point counts); a bare
+*count* reveals none of it, and the count$\Rightarrow$factor arrow is open and, on the
+project's evidence, plausibly false. If that can be made unconditional, $\omega$ sits *below*
+factoring — so "$\omega\in\mathrm P$" would be plausible and RSA-safe.
+
+**Round 9's advance.** Adaptivity — for eight rounds named as *the* sole remaining gap — is
+shown **not** to be the bottleneck: a hybrid argument removes the algebraic adaptivity
+unconditionally, relocating what remains for true primes into a *uniformity* demand on the
+same analytic stack, not a separate barrier. On the constructive side, the one surviving
+opening (a "$c\cdot\omega$" additive-in-primes functional) is pinned to exactly the elusive
+"hatch-4" primitive — with the arithmetic-derivative route shown to factor semiprimes — and
+$\omega,\Omega$ are shown **not** finite-state ($k$-regular) computable.
+
+**Bottom line.** The center of gravity has shifted from "find the algorithm" to "complete the
+separation." The live frontier is singular: the analytic stack {GRH, BV, EK} — now also,
+uniformly, covering the adaptive case — plus the unstructured-query gap; and, on the
+constructive side, the single unrealized $c\cdot\omega$ cell. Honest odds favor a completed
+*separation* (counting below factoring) over a counting *algorithm*, but the latter is not
+foreclosed.
+
+---
+
 **What this is.** A paper-style synthesis of everything the project's threads have
 produced so far, on the conjecture that $\omega(N)$ (the number of distinct prime
 factors of $N$) or $\Omega(N)$ (with multiplicity) can be computed in time
@@ -411,6 +451,62 @@ model possibly orthogonal to Green's $\mathrm{AC}^0$ bound. And two fresh angles
 the one constructive opening: a **non-multiplicative, additive-in-the-primes functional scaling
 as $c\cdot\omega$** (not $c^\omega$, not rank-1) — `semiprime-aks.md` §6's crack.
 
+### 4.5 Round 9 — adaptivity dissolved, the additive fork, finite-state placement
+
+**Adaptivity is not the bottleneck** (`adaptive-schedule.md`, PR #37). For eight rounds the
+program named "adaptive, $N$-dependent moduli" as *the* sole remaining gap of the
+representation barrier and the oracle separation. Round 9 shows that attribution is wrong:
+- **Theorem 1 (hybrid reduction) [proved, unconditional].** A standard $t$-step GGM hybrid
+  localizes an adaptive $t$-query schedule into $t$ *single-query* comparisons, each against a
+  frozen history; the cross-query algebraic coupling is already discharged by the consistency
+  gate. This repairs a real hole — `consistency-gate.md` Cor 2's "general → generic via a
+  fixed incidence map" is non-adaptive only. **The algebraic adaptivity is removed
+  unconditionally.**
+- **RED-only adaptivity is dead unconditionally** (§4.1 of the note): a pure residue schedule
+  is literally simulable (residues are cheap), so $\delta_j=0$.
+- **Lemma 2 (CRT conditioning) [proved, model].** Conditioning on a $\operatorname{poly}(n)$
+  residue history at moduli coprime to a fresh prime $r$ leaves $N\bmod r$ equidistributed, so
+  a fresh atom divides the next query at the split-blind baseline $|E(r)|/r$ — the rigorous
+  content of "the $1/p$ bound survives an adversarial schedule," in the CRT model.
+- **The referee's correction (coordinator's steer), respected:** for **true primes** the
+  collapse "OCC open #2 → open #1, no new hypothesis" **overclaims**. Fixing the history does
+  not make the next query $N$-independent ($f_j$ is *selected by* the history), so $\delta_j$
+  needs BV/Erdős–Kac blindness for the **adaptively-selected** query over $N$ restricted to a
+  $\operatorname{poly}(n)$-size, answer-dependent residue set — i.e. the analytic inputs must
+  hold **uniformly over adaptive conditionings / adaptively-chosen value sequences**, a
+  *strengthening* of the non-adaptive stack, not the bare {GRH, BV, EK}.
+
+**Net:** the algebraic/combinatorial part of adaptivity is **dissolved unconditionally**
+(Theorem 1 + the RED-only $\delta_j=0$); what remains is not "adaptivity" but a
+**worst-case-history uniformity** demand on BV/EK for true primes — which merges into the
+non-adaptive analytic frontier rather than standing beside it. **[proved (Thm 1);
+CRT-model (Lemma 2); the true-prime residue is a *strengthened* analytic input, per the
+referee].**
+
+**The additive fork** (`additive-functional.md`, PR #36) — pressing the one live constructive
+shape, $F(N)=\sum_{p\mid N}g(p)\approx c\cdot\omega$:
+- **No free lunch [proved].** "A $\operatorname{poly}$ additive-in-primes functional $\approx
+  c\cdot\omega$" is *equivalent to* $\omega\in\mathrm P$, not weaker (Cauchy / free-abelian
+  structure of $\mathbb Q_{>0}^\times$); the only additive function free as a continuous
+  function of $N$ is $c\log N$, weight $\log p$.
+- **The 2×2 fork [proof sketch].** On the squarefree-semiprime hard core every weight $g$ lands
+  in one cell: **LEAK** ($g=1/p$, $p$ → determines $\{p,q\}$, factors), **COLLAPSE-to-$N$**
+  ($\log$, magnitude, blind), **CONGRUENCE** (Dirichlet, blind), or **COLLAPSE-to-$\omega$**
+  ($g\equiv c$ = the target, *no realization*). The **arithmetic derivative** is the clean LEAK
+  witness: $N'=N\sum_{p^a\|N}a/p = p+q$ for a squarefree semiprime, so a poly algorithm for
+  $N'$ **factors every semiprime** (via $x^2-N'x+N$). The surviving cell is exactly hatch 4,
+  now with a sharpened necessary condition: a non-trivial, non-congruence, constant-on-primes
+  character that is $\operatorname{poly}$-samplable without naming a prime. **None known.**
+
+**Finite-state placement [settles round-8 B-i].** $\Omega$ is **not $k$-regular** for any $k$
+(no finite-state transducer computes it from the base-$k$ digits) — **unconditional**, via
+Müllner's Möbius-orthogonality theorem (the clean $\mu$-route the referee supplied: if
+$\lambda=(-1)^\Omega$ were automatic then $\frac1x\sum_{n\le x}\lambda\mu\to 6/\pi^2\ne0$,
+contradiction); $\omega$ likewise modulo the automatic-multiplicative classification
+(Klurman–Kurlberg), both confirmed by a $k$-kernel rank blow-up. A new (modest) lower-bound
+instrument, logically **orthogonal** to Green's $\mathrm{AC}^0$ bound. **[proved ($\Omega$);
+proved modulo a cited classification ($\omega$) + empirical]**
+
 ---
 
 ## 5. What any successful algorithm must do
@@ -459,23 +555,27 @@ be both real and RSA-safe.
    problem is to *derive* unstructured-query blindness from an oracle-free fact, or prove
    unstructured queries genuinely add power. *(Highest value; the algebraic spine is done.)*
 
-2. **Discharge the OCC adaptive-schedule clause.** The sole remaining gap in the
-   $\mathcal O_{\mathrm{rep}}$ barrier (and in the $\mathcal O^+$ adaptive decision) is
-   adaptive, $N$-dependent coprime moduli: show the $1/p$ divisibility bound survives an
-   adversarial query schedule. Shared by `unified-barrier.md`, `oracle-separation.md`,
-   `hardness.md`, `jacobi-escape.md`. *(The single most-cited hardness target.)*
+2. **The OCC adaptive-schedule clause — now largely relocated, not open on its own** (round 9,
+   §4.5). The hybrid reduction removes the *algebraic* adaptivity unconditionally, and RED-only
+   adaptivity is dead unconditionally; what remains for true primes is not adaptivity but a
+   **worst-case-history uniformity** of BV/Erdős–Kac (the analytic inputs holding uniformly
+   over adaptively-selected value sequences and $\operatorname{poly}(n)$ conditionings). The
+   open task is therefore to establish that uniform form of the stack — which then certifies
+   both the non-adaptive and the adaptive separation at once. *(Merges into #1.)*
 
 3. **Find a hatch-4 primitive — or prove none exists.** Round 7 (§4.4) closed every named
    candidate (lattice reduction, real-quadratic regulator, Dedekind/$\eta$-defects), so the
    question is now sharply posed: is there a factor-free, $\omega$-sensitive operation that is
    neither congruence, nor prime-symmetric, nor a split, nor magnitude? The honest expectation
    is no, but a proof the hatches are exhaustive (for a well-defined primitive class) would be
-   a real structural theorem, and a *positive* answer the breakthrough. The sharpest concrete
-   shape: a **non-multiplicative functional additive over the primes, $\approx c\cdot\omega$**
-   (`semiprime-aks.md` §6; round-8 idea 9). Sub-targets: does $\operatorname{rank} H_N\le1$
-   extend from quadratic to cheap order-$\ell$ characters (the one crack in `hardness.md`
-   Thm 1)? Does placing $\omega$ in the **$k$-regular sequence** hierarchy (round-8 B-i) give a
-   finite-state lower bound orthogonal to Green's $\mathrm{AC}^0$ bound?
+   a real structural theorem, and a *positive* answer the breakthrough. Round 9 sharpened the
+   target from the additive side (§4.5): the only unrealized shape is a **non-trivial,
+   non-congruence, constant-on-primes character, $\operatorname{poly}$-samplable without naming
+   a prime** ($g\equiv c$ in the additive fork; $\approx c\cdot\omega$); the arithmetic-derivative
+   ($g=1/p$) route is closed, as it factors semiprimes. Remaining sub-target: does
+   $\operatorname{rank} H_N\le1$ extend from quadratic to cheap order-$\ell$ characters (the one
+   crack in `hardness.md` Thm 1)? *(The $k$-regular finite-state placement is now settled —
+   §4.5 — $\Omega,\omega$ are not $k$-regular, a completed negative, not an open target.)*
 
 4. **SEMIPRIME $\in\mathrm P$ directly** — the smallest open wedge, with no reduction known
    either way to factoring. Separating $\omega=1$/$\omega=2$/$\omega\ge3$ would already be
@@ -516,56 +616,59 @@ The strongest *unconditional* facts remain modest — the coprimality dichotomy 
 consistency gate; generic-ring simulability; mean-blindness; $O(1)$-entropy confinement —
 and the headline words ("closed", "tight", "fully blind") are accurate only at the
 GRH/model level. The live frontier is singular and well-isolated: the **counting-oracle vs
-factoring separation** and its OCC adaptive clause.
+factoring separation** — and, after round 9, its remaining content is the **analytic stack
+holding uniformly (adaptive case included)**, not a separate adaptivity gap.
 
 ---
 
 ## 8. The three most promising next directions (my honest judgment)
 
-Eight rounds in, the barrier map is close to complete and the remaining questions are sharp.
-Ranked by expected value — likelihood of a real result (either way) times its significance:
+Nine rounds in, the barrier map is essentially complete and round 9 cleared the long-standing
+adaptivity gap. Ranked by expected value — likelihood of a real result (either way) times its
+significance:
 
-1. **Discharge the OCC adaptive-schedule clause — the one gap that unlocks the most.** It is
-   the *sole* remaining gap in the representation-model barrier (Theorem R), in the
-   polynomial-oracle separation, *and* — now shown in round 8 — in general-query (floor)
-   adaptivity. One lemma — "a $\operatorname{poly}(n)$ adversarial, $N$-dependent coprime-moduli
-   schedule cannot concentrate on the large primes of $N$ beyond the $1/p$ bound" — makes the
-   entire separation adaptive-safe; a counterexample is itself a reduction. Highest leverage
-   per theorem, and it is a concrete combinatorial/analytic statement, not a vague hope. This is
-   the project's true bottleneck.
+1. **Unconditionalize the analytic stack — now the one frontier, and it carries the adaptive
+   case too.** Round 9 (§4.5) showed adaptivity is not a separate gap: the hybrid dissolves it
+   algebraically, leaving only a demand that BV/Erdős–Kac hold **uniformly over
+   adaptively-selected value sequences and $\operatorname{poly}(n)$ conditionings**. The
+   concrete program: make Erdős–Kac-in-sub-bands rigorous — first along the *structured*
+   sequences ($\lfloor N/a\rfloor$, $\lfloor\alpha N\rfloor$, $\lfloor\sqrt{cN}\rfloor$), in the
+   mature BV/EK area — in that *uniform* form, and replace **GRH for a single large modulus**
+   with an averaging argument where possible. One analytic advance here certifies the
+   non-adaptive *and* adaptive separation at once, for the polynomial + structured classes.
+   Highest leverage and most likely to yield a clean theorem near-term.
 
-2. **Unconditionalize the analytic stack, starting with Erdős–Kac-in-sub-bands along the
-   structured value sequences.** The separation's conditionality reduces to three analytic
-   inputs; the binding one is **GRH for a single large modulus**. The tractable sub-goal is to
-   make (H3) rigorous — first along the *structured* sequences ($\lfloor N/a\rfloor$,
-   $\lfloor\alpha N\rfloor$, $\lfloor\sqrt{cN}\rfloor$), where it has exactly H3's shape and sits
-   in the mature Bombieri–Vinogradov / Erdős–Kac area — and then to replace GRH with an
-   averaging argument where possible. This moves the headline from "conditional" toward
-   "unconditional modulo only BV-level inputs" for the polynomial + structured-general classes.
-   Most likely to yield a clean theorem in the near term.
+2. **Close the unstructured-query gap non-circularly.** The separation's one genuinely open
+   query class is the fully unstructured (digit-scramble) circuits, where the proposed EH is
+   **circular** (it restates the conclusion). For structured queries, residue-measurability
+   *derives* blindness from an oracle-free fact; the real question is whether an analogue can be
+   *derived* for unstructured circuits — or whether unstructured queries genuinely add power (a
+   result either way). Harder than (1), but it is the honest boundary of the headline result.
 
-3. **The one live constructive opening — and its lower-bound complement.** Every primitive class
-   is closed *except* one shape: a **non-multiplicative functional additive over the primes,
-   scaling as $c\cdot\omega$** (not $c^\omega$, not rank-1) — `semiprime-aks.md` §6's crack,
-   re-derived from a compressed-sensing angle in round 8. If a $\operatorname{poly}(\log N)$
-   algorithm exists, it lives here (the elusive hatch 4); this is the only direction that could
-   still produce a *positive* result, so it is worth a bounded, honest attempt even at low odds.
-   Pair it with the cheap round-8 **$k$-regular / finite-state placement of $\omega$** (B-i) as
-   the lower-bound complement: a finite-state transducer bound for $\omega$ or $\lambda$ would be
-   a genuinely new hardness instrument, possibly orthogonal to Green's $\mathrm{AC}^0$ result.
-   Lowest probability, highest payoff — the moonshot, where (1)–(2) are consolidation.
+3. **The one live constructive opening — the $c\cdot\omega$ cell.** Every primitive class is
+   closed *except* one shape: a **non-trivial, non-congruence, constant-on-primes character,
+   $\operatorname{poly}$-samplable without naming a prime** — the additive fork's
+   COLLAPSE-to-$\omega$ cell (§4.5), equivalently `semiprime-aks.md` §6's crack and the elusive
+   hatch 4. Round 9 sharpened its necessary condition and closed the arithmetic-derivative
+   sub-route (it factors semiprimes); the finite-state lower bound ($\Omega,\omega$ not
+   $k$-regular) is now settled. If a $\operatorname{poly}(\log N)$ algorithm exists at all, it
+   lives in this one cell. Lowest probability, highest payoff — the moonshot, worth a bounded
+   honest attempt, where (1)–(2) are the consolidation that completes the separation.
 
-My overall read: the honest center of gravity has shifted from "find the algorithm" to
-"complete the separation." Directions 1–2 are where the next *provable* results are; direction 3
-is the only remaining path to the original conjecture and should be kept alive, not abandoned,
-but not mistaken for the likely outcome.
+My overall read: the center of gravity has shifted decisively from "find the algorithm" to
+"complete the separation," and round 9 removed the obstacle everyone expected to be hardest
+(adaptivity) by showing it was mis-attributed. Directions 1–2 are where the next *provable*
+results are; direction 3 is the only remaining path to the original conjecture — keep it alive,
+but the honest expectation is a completed separation (counting below factoring), not an
+algorithm.
 
 ---
 
 *Sources consolidated: `literature/known.md`, `literature/triage.md`; `work/` notes
 `unified-barrier`, `jacobi-escape`, `semiprime-aks`, `gcc`, `gcc-archimedean`,
-`oracle-separation`, `consistency-gate`, `general-queries`, `lattice-hatch4`, `hardness`,
-`classgroup`, `frobenius`, `integer-rank`, `rank-descent`, `reciprocity`, `higher-reciprocity`,
-`real-arith`, `ramanujan-fourier`, `compressed-sensing`, `average-case`, `sos-degree`,
-`bare-counts`; `ideas/round7-hatch4`, `ideas/round8-unanchored`; and `work/referee-report.md`
-(through its round-7 addendum), whose verdicts govern all labels above.*
+`oracle-separation`, `consistency-gate`, `general-queries`, `lattice-hatch4`,
+`adaptive-schedule`, `additive-functional`, `hardness`, `classgroup`, `frobenius`,
+`integer-rank`, `rank-descent`, `reciprocity`, `higher-reciprocity`, `real-arith`,
+`ramanujan-fourier`, `compressed-sensing`, `average-case`, `sos-degree`, `bare-counts`;
+`ideas/round7-hatch4`, `ideas/round8-unanchored`; and `work/referee-report.md` (through its
+round-8 addendum), whose verdicts govern all labels above.*
