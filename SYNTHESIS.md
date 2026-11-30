@@ -310,14 +310,33 @@ The structural results boxing it in:
 > restriction "every query is a polynomial $f_i(N)$" *defines the object the argument
 > reasons about* — residue-measurability and the whole coprime-base argument are **vacuous**
 > for a non-polynomial query — so it stands apart from the analytic hypotheses H1–H3 rather
-> than alongside them. **The general-integer-query case is open** in the oracle setting:
-> `oracle-separation.md` §0's full model permits arbitrary explicit-integer (digit-/RED-formed)
-> queries, which are not residue-measurable and are covered by neither the blindness
-> machinery nor the three-hatch analysis. (The hatch analysis answers "can RED/IDZ *compute*
-> $\omega$?" — a *different* question from "can an adversary *holding* an $\omega$-oracle
-> issue non-polynomial integer queries and factor?") So the honest statement is: **proved
-> for polynomial-query adversaries modulo {GRH, BV, EK-in-sub-bands}; open for
-> general-integer-query adversaries.**
+> than alongside them. The **general-integer-query** refinement (round 8) is given next.
+
+**General-integer queries (round 8, `general-queries.md`, PR #33; referee PR #34).** The
+picture refines into three strata:
+- the **algebraic spine** (dichotomy, consistency gate, coprime base) is
+  **query-form-independent and unconditional for *all* general-integer queries** — every step
+  is a gcd/division fact about the explicit query integers, blind to the circuit that formed
+  them. **[proved]**
+- **structured** families — floor-quotient $\lfloor N/a\rfloor$, integer square root, Beatty
+  $\lfloor\alpha N\rfloor$, bit-masks — **reduce to the polynomial theorem plus a free
+  $\operatorname{poly}(n)$-bit residue witness** (e.g. $p\mid\lfloor N/a\rfloor\iff
+  p\mid(N\bmod a)$), so they inherit the separation under the *same* {GRH, BV, EK}, with **no
+  new hypothesis**. **[proved]**
+- the **fully unstructured** case (digit reversal, mid-bit scramble) **stays open.** The
+  proposed closure rests on an *Equidistribution Hypothesis* (EH), but the referee (PR #34)
+  confirmed EH is **circular** there — it is essentially the conclusion itself
+  ("$\omega_{>T}(Q)\perp(p,q)\mid\mathcal G$" *is* "the transcript is simulable from $N$
+  alone"), not an oracle-free analytic input like H3. For polynomial/structured queries
+  residue-measurability *derives* blindness from GRH/BV/EK; for unstructured circuits that
+  derivation is gone, so EH merely *posits* blindness. The claim that general-query
+  *adaptivity* reduces to the *identical* OCC clause likewise rests on an unproved,
+  EH-flavored genericity assumption about $\omega(\lfloor N/a\rfloor)$.
+
+So the honest current statement is: **proved for polynomial-query *and structured*
+general-integer adversaries, modulo {GRH, BV, EK-in-sub-bands}, with a form-free
+unconditional algebraic spine; open for fully unstructured integer queries (there EH is
+tantamount to the conclusion).**
 
 **Honest reading of the stack — the referee's most important correction.** The compounded
 top-line ("bare $\omega$-oracle $\not\Rightarrow$ FACTOR") is true only for
@@ -345,6 +364,53 @@ A pervasive caution the referee raised, worth stating for future rounds: **AUC $
 is evidence against a *linear* leak, not a proof of independence.** Several threads' numerics
 test the mean/linear channel only; do not promote them to information-theoretic claims.
 
+### 4.4 The hatch-4 hunt (round 7) and an unanchored cross-check (round 8)
+
+**Round 7 — the search for a "hatch-4" primitive** (`ideas/round7-hatch4.md`,
+`work/lattice-hatch4.md`). With the three hatches (split / RED-congruence / IDZ-prime-symmetric)
+mapped, a $\operatorname{poly}(\log N)$ $\omega$-algorithm would need a *fourth*, unknown
+primitive. Round 7 wrote a precise **six-part specification** for such a primitive (not ring
+arithmetic, not a split, not congruence, not a prime-symmetric divisibility bit, not magnitude,
+not a $\mathbb Z/N$ character sum — yet reading one large-prime coordinate without naming it),
+proposed nine candidates, and closed all of them:
+- **C1 — lattice reduction (Coppersmith/LLL)**, the strongest candidate (the one textbook
+  poly-time primitive that provably escapes the generic-ring model, never examined before):
+  **collapsed** (`lattice-hatch4.md`, PR #31). On magnitude-matched hard-core samples the
+  held-out AUC of every reduced-basis shape feature is **0.50–0.54 with 0 factor-producing
+  runs**; mechanically, **shape-deviation $\iff$ short vector $\iff$ small root $\iff$ a
+  divisor** — so LLL's non-generic power is spent entirely on hatch 1 (its small-root success
+  *is* a found factor) plus magnitude (the $\det$-determined profile) plus the build-moduli
+  (hatch 2). **[empirical + heuristic]** — the referee rates the methodology exemplary
+  (out-of-sample transfer, a provably-blind negative control that exposed in-sample CV as
+  overfitting, a positive control, a real numerical-precision trap disclosed) but notes the
+  "$\iff$" chain is a **heuristic argument, not a theorem**.
+- **C2 — real-quadratic regulator / Pell CF period** and **C3 — Dedekind sums / $\eta$-defect
+  of the lens space**: both **collapsed** under PI pushback. C3 is hatch 2 + magnitude by
+  Dedekind reciprocity ($s(a,N)$ is magnitude $+\,f(N\bmod a)$); C2's poly-accessible pieces
+  are magnitude (period length tracks nearness-to-a-square, not $\omega$; the deep regulator is
+  not poly-computable). Six further candidates (point-count mod $N$, digit/carry automata,
+  iterated reciprocity, NFS components, log-subset-sum, Igusa zeta) collapse on sight.
+
+**Consequence:** the representation boundary now accounts for **every known classical
+poly-time integer primitive** — generic ring arithmetic, congruence functions,
+prime-symmetric predicates, magnitude/real-analytic functionals, Fourier-over-$\mathbb Z/N$,
+**and lattice reduction / CF–Diophantine / topological defects**. No hatch-4 primitive is
+known. (Caveat, per the referee: "the barrier is tight at $\omega$" remains *relative to the
+named hatches*, resting on empirical + heuristic closure of C1 and the sketch-level Theorem G,
+not a two-sided theorem.)
+
+**Round 8 — unanchored cross-check** (`ideas/round8-unanchored.md`). A generator produced ten
+from-scratch approaches *before* reading the corpus; on cross-check, **all ten land in clusters
+the project had already mapped** — an independent signal that the barrier map is complete. Two
+new *avatars* close on inspection (divisor-lattice poset topology; a spectral-zeta small
+matrix — both have "eigenvalues/atoms = the primes," so Theorem G applies). One genuinely new
+*framing* survives as a cheap **diagnostic** (not an algorithm): placing $\omega$ in the
+**automatic / $k$-regular sequence** hierarchy (Allouche–Shallit), a finite-state lower-bound
+model possibly orthogonal to Green's $\mathrm{AC}^0$ bound. And two fresh angles re-derive the
+*same* live frontier — the "$\lambda\in\mathrm P\Rightarrow$ FACTOR?" open parity arrow, and
+the one constructive opening: a **non-multiplicative, additive-in-the-primes functional scaling
+as $c\cdot\omega$** (not $c^\omega$, not rank-1) — `semiprime-aks.md` §6's crack.
+
 ---
 
 ## 5. What any successful algorithm must do
@@ -359,10 +425,15 @@ algorithm for $\omega$ (or SEMIPRIME) must do **one** of:
 2. **Use a genuinely new primitive outside $\mathcal O^+$** — a *hatch-4* operation that
    reads a single large-prime coordinate of $V(N)$ **without** naming the prime, and is
    *none of*: generic ring arithmetic, a split, congruence data (RED), or a prime-symmetric
-   divisibility predicate (IDZ). **No such classical primitive is known.** The two
-   "alternative perspectives" Sera flagged are provably *not* it: $\log N$ is Archimedean
-   magnitude ($\omega\ne F(\log N)$, `real-arith.md`), and Fourier over $\mathbb Z/N$ is
-   CRT-blind or a divisor-index (= split).
+   divisibility predicate (IDZ). **No such classical primitive is known, and round 7 closed
+   every candidate anyone has named** (§4.4): lattice reduction, the real-quadratic
+   regulator, and quantized topological/$\eta$-defects all collapse into hatch 1 + magnitude +
+   congruence. The two "alternative perspectives" Sera flagged are provably *not* it: $\log N$
+   is Archimedean magnitude ($\omega\ne F(\log N)$, `real-arith.md`), and Fourier over
+   $\mathbb Z/N$ is CRT-blind or a divisor-index (= split). The sharpest open shape for a
+   hatch-4 primitive is a **non-multiplicative functional additive over the primes, scaling as
+   $c\cdot\omega$** (not $c^\omega$, not rank-1) — `semiprime-aks.md` §6's crack, re-derived
+   independently in round 8.
 
 Equivalently: any factor-free, $\omega$-sensitive invariant must live in the **global
 integer structure over $\mathbb Z$ of a matrix whose entries are reductions mod $N$** — the
@@ -382,10 +453,11 @@ be both real and RSA-safe.
    short-interval result removes — and to **make (H3) Erdős–Kac-in-sub-bands rigorous**. A
    clean *no* (counts are strictly weaker than factoring) would place the project's target
    *below* factoring and strongly support "$\omega\in\mathrm P$ is plausible and
-   RSA-safe." The separation is currently established only for **polynomial-query
-   adversaries**; **extending it to the full general-integer-query model** (digit-/RED-formed
-   queries, not residue-measurable) is itself open and is the prerequisite step. *(Highest
-   value; the algebraic half is done.)*
+   RSA-safe." The separation now covers **polynomial-query *and structured* general-integer
+   adversaries** (round 8, §4.3); the still-open piece is the **fully unstructured** query
+   class, where the proposed EH is **circular** (it restates the conclusion) — so the real sub-
+   problem is to *derive* unstructured-query blindness from an oracle-free fact, or prove
+   unstructured queries genuinely add power. *(Highest value; the algebraic spine is done.)*
 
 2. **Discharge the OCC adaptive-schedule clause.** The sole remaining gap in the
    $\mathcal O_{\mathrm{rep}}$ barrier (and in the $\mathcal O^+$ adaptive decision) is
@@ -393,14 +465,17 @@ be both real and RSA-safe.
    adversarial query schedule. Shared by `unified-barrier.md`, `oracle-separation.md`,
    `hardness.md`, `jacobi-escape.md`. *(The single most-cited hardness target.)*
 
-3. **Find a hatch-4 primitive — or prove none exists.** Is there a factor-free,
-   $\omega$-sensitive operation that is neither congruence, nor prime-symmetric, nor a
-   split? The honest expectation is no, but a proof that the three hatches are exhaustive
-   (for a well-defined primitive class) would be a real structural theorem, and a *positive*
-   answer would be the breakthrough. The concrete sub-targets: does $\operatorname{rank}
-   H_N\le1$ extend from quadratic to all cheap order-$\ell$ characters (the one crack in
-   `hardness.md` Thm 1, leakier for special $N$)? Is there a *non*-multiplier oracle
-   reduction beating the §2 conservation law?
+3. **Find a hatch-4 primitive — or prove none exists.** Round 7 (§4.4) closed every named
+   candidate (lattice reduction, real-quadratic regulator, Dedekind/$\eta$-defects), so the
+   question is now sharply posed: is there a factor-free, $\omega$-sensitive operation that is
+   neither congruence, nor prime-symmetric, nor a split, nor magnitude? The honest expectation
+   is no, but a proof the hatches are exhaustive (for a well-defined primitive class) would be
+   a real structural theorem, and a *positive* answer the breakthrough. The sharpest concrete
+   shape: a **non-multiplicative functional additive over the primes, $\approx c\cdot\omega$**
+   (`semiprime-aks.md` §6; round-8 idea 9). Sub-targets: does $\operatorname{rank} H_N\le1$
+   extend from quadratic to cheap order-$\ell$ characters (the one crack in `hardness.md`
+   Thm 1)? Does placing $\omega$ in the **$k$-regular sequence** hierarchy (round-8 B-i) give a
+   finite-state lower bound orthogonal to Green's $\mathrm{AC}^0$ bound?
 
 4. **SEMIPRIME $\in\mathrm P$ directly** — the smallest open wedge, with no reduction known
    either way to factoring. Separating $\omega=1$/$\omega=2$/$\omega\ge3$ would already be
@@ -430,9 +505,10 @@ that it hasn't. What it has produced is:
   log-scale, rank/spectral, class-group, sparsity, proof-complexity — fails, each reduced
   to either factoring or $\omega$-blindness, with prior art correctly credited;
 - one genuinely new conditional structural result — **a bare $\omega$-oracle does not factor
-  $N$ against polynomial-query adversaries**, with an unconditional algebraic spine and a
-  named analytic hypothesis stack (GRH + BV + EK-in-sub-bands); the general-integer-query
-  case is open — which, if completed both ways, places the target *below* factoring;
+  $N$ against polynomial-query and structured general-integer adversaries**, with an
+  unconditional, query-form-free algebraic spine and a named analytic hypothesis stack
+  (GRH + BV + EK-in-sub-bands); the fully *unstructured* query case stays open (its EH is
+  circular) — which, if completed, places the target *below* factoring;
 - a precise guard-rail: **any winning algorithm must either factor (hence break RSA, if
   unconditional) or use a primitive no one has exhibited.**
 
@@ -444,9 +520,52 @@ factoring separation** and its OCC adaptive clause.
 
 ---
 
+## 8. The three most promising next directions (my honest judgment)
+
+Eight rounds in, the barrier map is close to complete and the remaining questions are sharp.
+Ranked by expected value — likelihood of a real result (either way) times its significance:
+
+1. **Discharge the OCC adaptive-schedule clause — the one gap that unlocks the most.** It is
+   the *sole* remaining gap in the representation-model barrier (Theorem R), in the
+   polynomial-oracle separation, *and* — now shown in round 8 — in general-query (floor)
+   adaptivity. One lemma — "a $\operatorname{poly}(n)$ adversarial, $N$-dependent coprime-moduli
+   schedule cannot concentrate on the large primes of $N$ beyond the $1/p$ bound" — makes the
+   entire separation adaptive-safe; a counterexample is itself a reduction. Highest leverage
+   per theorem, and it is a concrete combinatorial/analytic statement, not a vague hope. This is
+   the project's true bottleneck.
+
+2. **Unconditionalize the analytic stack, starting with Erdős–Kac-in-sub-bands along the
+   structured value sequences.** The separation's conditionality reduces to three analytic
+   inputs; the binding one is **GRH for a single large modulus**. The tractable sub-goal is to
+   make (H3) rigorous — first along the *structured* sequences ($\lfloor N/a\rfloor$,
+   $\lfloor\alpha N\rfloor$, $\lfloor\sqrt{cN}\rfloor$), where it has exactly H3's shape and sits
+   in the mature Bombieri–Vinogradov / Erdős–Kac area — and then to replace GRH with an
+   averaging argument where possible. This moves the headline from "conditional" toward
+   "unconditional modulo only BV-level inputs" for the polynomial + structured-general classes.
+   Most likely to yield a clean theorem in the near term.
+
+3. **The one live constructive opening — and its lower-bound complement.** Every primitive class
+   is closed *except* one shape: a **non-multiplicative functional additive over the primes,
+   scaling as $c\cdot\omega$** (not $c^\omega$, not rank-1) — `semiprime-aks.md` §6's crack,
+   re-derived from a compressed-sensing angle in round 8. If a $\operatorname{poly}(\log N)$
+   algorithm exists, it lives here (the elusive hatch 4); this is the only direction that could
+   still produce a *positive* result, so it is worth a bounded, honest attempt even at low odds.
+   Pair it with the cheap round-8 **$k$-regular / finite-state placement of $\omega$** (B-i) as
+   the lower-bound complement: a finite-state transducer bound for $\omega$ or $\lambda$ would be
+   a genuinely new hardness instrument, possibly orthogonal to Green's $\mathrm{AC}^0$ result.
+   Lowest probability, highest payoff — the moonshot, where (1)–(2) are consolidation.
+
+My overall read: the honest center of gravity has shifted from "find the algorithm" to
+"complete the separation." Directions 1–2 are where the next *provable* results are; direction 3
+is the only remaining path to the original conjecture and should be kept alive, not abandoned,
+but not mistaken for the likely outcome.
+
+---
+
 *Sources consolidated: `literature/known.md`, `literature/triage.md`; `work/` notes
 `unified-barrier`, `jacobi-escape`, `semiprime-aks`, `gcc`, `gcc-archimedean`,
-`oracle-separation`, `consistency-gate`, `hardness`, `classgroup`, `frobenius`,
-`integer-rank`, `rank-descent`, `reciprocity`, `higher-reciprocity`, `real-arith`,
-`ramanujan-fourier`, `compressed-sensing`, `average-case`, `sos-degree`, `bare-counts`;
-and `work/referee-report.md`, whose verdicts govern all labels above.*
+`oracle-separation`, `consistency-gate`, `general-queries`, `lattice-hatch4`, `hardness`,
+`classgroup`, `frobenius`, `integer-rank`, `rank-descent`, `reciprocity`, `higher-reciprocity`,
+`real-arith`, `ramanujan-fourier`, `compressed-sensing`, `average-case`, `sos-degree`,
+`bare-counts`; `ideas/round7-hatch4`, `ideas/round8-unanchored`; and `work/referee-report.md`
+(through its round-7 addendum), whose verdicts govern all labels above.*
