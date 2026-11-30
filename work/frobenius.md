@@ -135,6 +135,24 @@ Then exactly one of the following happens:
 So the rank of Ann(D(f)), `deg gcd(D(f), X^r − 1)`, Smith/Howell invariants, and so on, are all either uniform across the primes
 or a factoring event. This is Lenstra's "pretend N is prime; a failure is a factor" principle, used as a no-go statement.
 
+**Corollary 4′ (Howell/Smith forms and Fitting ideals; answer to the PI's question).** Two parts.
+
+- *If the per-prime nullities differ, a factor is necessarily exposed.* This is the first branch of Proposition 4: unequal ranks
+  mod p and mod q force some pivot candidate to be 0 mod one and non-zero mod the other. Howell form (Storjohann–Mulders) makes this
+  canonical: it runs in poly time without factoring, and its diagonal entries are divisors of N; unequal local ranks mean some
+  diagonal entry is a proper divisor.
+- *If they are equal, no division-free invariant of the module sees ω.* Every ideal of Z/N is (g) for a divisor g | N, and g is
+  computable from generators by gcds. So any **ideal-valued** invariant (Fitting ideals = ideals of minors, determinantal ideals,
+  annihilators, the Smith invariants) is a divisor of N: either trivial (1 or N, uniform across primes) or a proper divisor (a
+  factoring event). An **element-valued** invariant (a determinant, a trace, a coefficient of a characteristic polynomial) is a
+  residue x ∈ Z/N; ring operations can only test it for zero or take gcd(x, N), which is the same dichotomy. Its remaining content
+  is its integer lift, which is the non-generic gap discussed below.
+
+So an operator M(N) over Z/N "whose nullity tracks ω" cannot exist in the useful sense: nullity over Z/N is a per-prime vector, and
+ω would be its *length*, which is visible only when the entries disagree, i.e. only by splitting N. An operator whose nullity is a
+function of ω would have to live over a ring that does not decompose along the primes of N (Z, Q, F_ℓ with ℓ ∤ N), and then the
+question becomes how N enters its entries, which is the lift question again.
+
 How often is it a factoring event? (`exp_sideexit.py`: N = pq with p, q of b bits, random f ∈ R, Euclid on gcd(h, X^r − 1) with
 h = f^N − f ("fermat") or h = f(X)^N − f(X^N) ("aks"), 4000 trials per cell; the two kinds agree within noise, "aks" shown.)
 
