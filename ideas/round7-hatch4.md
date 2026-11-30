@@ -31,22 +31,30 @@ coordinator flagged as most promising — **lattice reduction** and **continued-
 approximation** — nor the **quantized topological-defect** family (`ideas/round3.md` A2). Those are the
 three live leads below; the rest are dispatched with reasons so no worker chases them twice.
 
-**Bottom line (ranked).** Of nine candidates, **three survive** as worth a worker and **six collapse** to a
-named hatch. The survivors, in priority order:
+> **Addendum (PI pushback, round 7, settled numerically — see §C-settle at the end).** The PI challenged C3
+> and C2 at once. Both are now **downgraded to collapsed**: C3's poly-computable handle (Dedekind sums / the
+> η-defect) is **hatch 2 + magnitude** by Dedekind reciprocity (verified), and C2's poly-accessible pieces are
+> **magnitude** (verified). **C1 is the sole strong survivor.** The ranking below is kept as originally written
+> for provenance; read it through §C-settle.
+
+**Bottom line (ranked).** Of nine candidates, **one survives** as a strong probe (C1) and the rest collapse to
+a named hatch — C3 and C2 after the §C-settle checks below, the other six on sight. The original ranking:
 
 1. **C1 — Coppersmith/LLL lattice-shape invariants.** The *one* textbook poly-time primitive that is
    provably **non-generic** (defeats the generic-ring model) and that the barrier program has never
    analyzed. Almost certainly collapses (its *success* is a found factor = hatch 1, its *shape* is
    magnitude = slice (v)), **but the collapse is unproven and the decisive test is cheap.** Highest-value
-   probe.
+   probe. **[Assigned to a worker, round 7.]**
 2. **C3 — quantized topological/spectral defects (Dedekind sums, η/signature defect of the lens space
-   `L(N,a)`, Alexander/Iwasawa order-of-vanishing).** The concrete, **poly-computable, non-multiplicative,
-   quantized** realization of `semiprime-aks.md` §6's own open crack (a non-product pass set) and
-   `round3.md`'s "fourth invariant shape." The best-shaped candidate: an integer **index** that could equal
-   ω without ever isolating a coordinate.
+   `L(N,a)`, Alexander/Iwasawa order-of-vanishing).** ~~The best-shaped candidate.~~ **COLLAPSED (§C-settle):
+   Dedekind reciprocity makes `s(a,N)` = magnitude + `f(N mod a)` = hatch 2 + slice (v).** The concrete,
+   **poly-computable, non-multiplicative, quantized** realization of `semiprime-aks.md` §6's open crack and
+   `round3.md`'s "fourth invariant shape" — but the quantization is laundered congruence data.
 3. **C2 — the real-quadratic regulator / Pell period of `ℚ(√N)`.** A genuinely different field object from
-   the **imaginary** `Cl(−4N)` that `classgroup.md` closed. Partly collapses (the poly-accessible part is
-   magnitude; the full regulator has exponential period), but the real-field invariant is untouched.
+   the **imaginary** `Cl(−4N)` that `classgroup.md` closed. **COLLAPSED (§C-settle): the poly-accessible
+   pieces are magnitude** (the first `poly(n)` partial quotients are a function of the real `√N`; period length
+   tracks nearness-to-square, not ω); the ω-relevant regulator/`h` is not poly-computable (exp period,
+   subexp/GRH), and the one poly genus condition (negative-Pell solvability) is `classgroup` 2-rank, closed.
 
 The six that collapse: **C4** elliptic/Frobenius point-count mod `N` (= hatch 1, the ECM split);
 **C5** binary-carry / digit-automaton statistics (= hatch 2 congruence, or slice (v) magnitude);
@@ -138,7 +146,7 @@ hours of LLL, and it is the unique non-generic poly primitive the program has no
 
 ---
 
-## C2 — Real-quadratic regulator / continued-fraction period of `ℚ(√N)`  ·  **SURVIVES (rank 3, partial)**
+## C2 — Real-quadratic regulator / continued-fraction period of `ℚ(√N)`  ·  **→ COLLAPSED (§C-settle)**
 
 ### The primitive
 The continued-fraction expansion of `√N`: partial quotients `[a_0; a_1, a_2, …]`, convergents `p_i/q_i`
@@ -176,12 +184,13 @@ For matched pairs, compute (a) the first `T = poly(n)` partial quotients of `√
 - If a **poly-accessible** CF statistic separates ω → investigate hard (would be a breach).
 
 ### Verdict
-**SURVIVES (partial).** The poly part most likely collapses to magnitude, but the real-quadratic invariant
-is genuinely untouched and the exact-oracle probe cheaply tells us whether any ω-signal exists at all.
+**→ COLLAPSED (§C-settle).** The PI check confirms the poly-accessible pieces are magnitude; the ω-relevant
+regulator/class number is not poly-computable. The section body above is kept as the rationale for why it was
+worth checking.
 
 ---
 
-## C3 — Quantized topological / spectral defects: Dedekind sums & the η/signature index  ·  **SURVIVES (rank 2)**
+## C3 — Quantized topological / spectral defects: Dedekind sums & the η/signature index  ·  **→ COLLAPSED (§C-settle)**
 
 ### The primitive
 The **Dedekind sum** `s(a,N) = Σ_{k=1}^{N−1} ((k/N))((ak/N))` (double sawtooth), poly-computable via the
@@ -229,10 +238,10 @@ Massey-product** content (triple linking, `round3.md` C7) is unclosed, and compu
    symbols = split. Confirm the collapse or find the crack.
 
 ### Verdict
-**SURVIVES.** Best-*shaped* candidate (a quantized index that could equal ω without a coordinate), with a
-concrete poly-computable handle (Dedekind sums) that directly attacks `semiprime-aks` §6's own stated open
-crack. Likely collapses to hatch 2 or `classgroup`, but the non-multiplicative/quantized combination is the
-one thing the pass-rate dichotomy does not reach.
+**→ COLLAPSED (§C-settle).** Dedekind reciprocity makes the poly handle `s(a,N)` = magnitude + `f(N mod a)`,
+so the "quantization" is laundered hatch-2 congruence data; the Alexander/linking route is `classgroup`
+(mod 2) or needs symbols (a split). The section body is kept as the rationale. It was the best-*shaped*
+candidate, which is exactly why it was worth settling rather than asserting.
 
 ---
 
@@ -300,13 +309,67 @@ of it is a **pass-rate** `∏_p dens_p` and falls under `semiprime-aks.md` Theor
 
 ---
 
+## §C-settle — PI pushback on C3 and C2, settled numerically
+
+The PI (coordinator) challenged the two "survivors" that lean on continued-fraction / real-quadratic
+structure. Both challenges are correct; **C3 and C2 are downgraded to collapsed**, leaving **C1 as the sole
+strong survivor.** Checks in `ideas/round7-hatch4-settle.py` (`sympy`; ground truth used only to label).
+
+### C3 — Dedekind sums are hatch 2 + magnitude (confirmed)
+
+The PI's argument: Dedekind **reciprocity** `s(a,N) + s(N,a) = −¼ + (a/N + N/a + 1/(aN))/12` rearranges to
+> `s(a,N) = [−¼ + (a/N + N/a + 1/(aN))/12]  −  s(N,a)`,
+
+where the bracket is an **explicit rational in `a` and `N`** (pure magnitude / known-`a` arithmetic, slice
+(v)) and `s(N,a)` is a Dedekind sum of **modulus `a`**, hence a **function of `N mod a`** (hatch 2). So the
+one poly-computable handle of C3 is magnitude + congruence — the "quantization" is laundered hatch-2 data.
+Verified:
+
+```
+ reciprocity exact (gcd(a,N)=1):  N=10403 True,  N=47053 True   (N=1155, a|N, is the non-coprime case)
+ s(N,a) with a=12 for N, N+a, N+2a (same N mod a):  all equal = True   => s(N,a) = f(N mod a)
+```
+
+The `η`-invariant of the lens space `L(N,a)` **is** this Dedekind sum (up to normalization), so it dies with
+it; the Alexander/Iwasawa route's mod-2 content is the Rédei matrix = `classgroup.md` (closed) and its
+integral/Massey content needs the symbols `(p_i|p_j)` = a split. **C3 is dead across all three realizations.**
+
+### C2 — the poly-accessible pieces of `ℚ(√N)` are magnitude (confirmed)
+
+The PI's point: the CF **period of `√N` is `Θ(√N)` — exponential in `n`** — and the regulator `R_N` is known
+only subexponentially (or under GRH / quantum), so the ω-relevant depth is unreachable in poly time. The
+poly-computable pieces are (i) `⌊√N⌋` and the first `poly(n)` partial quotients — a function of the real
+`√N` to `O(poly(n))` bits = **magnitude (slice (v))**; (ii) the negative-Pell / genus solvability condition =
+the `classgroup` 2-rank (closed, prime-symmetric-or-split). There is **no poly-time piece that is neither
+magnitude nor congruence nor classgroup.** Verified (full period, small `N`):
+
+```
+ N=10403    ω=2  period=2        (near a square: magnitude artifact, not ω)
+ N=99141593 ω=2  period=715      (generic: ~√N scale)
+ N=30030    ω=6  period=4
+ N=9998000099 ω=2 period=2
+```
+
+Period length tracks **nearness-to-a-square (magnitude)**, not ω: ω=2 gives both period 2 and period 715. The
+deep invariant `R_N`/`h` is not poly-computable, so even if it carried ω-signal it would be the regulator
+analogue of the pass-rate trap (real but unsamplable). **C2 is dead in poly time.**
+
+### Net
+
+C1 stands; C3 and C2 fall. The round's honest constructive residue is **one** untested primitive — LLL
+lattice-shape — plus the sharpened negative map: *every* CF/Diophantine/real-quadratic/topological-defect
+handle the coordinator's brief named reduces to magnitude, congruence, `classgroup`, or a split, **except**
+lattice reduction, whose non-generic power is the one thing still unpriced.
+
+---
+
 ## Summary table
 
 | id | candidate | claimed-outside via | verdict | decisive test |
 |---|---|---|---|---|
-| **C1** | **Coppersmith / LLL lattice shape** | non-generic; bit⊕magnitude entangled | **SURVIVES — rank 1** | GS profile / `λ_i` AUC on matched pairs, det-controlled; breach = AUC>½ with no factor |
-| **C3** | **Dedekind sums / η-defect / Alexander** | non-multiplicative, quantized index | **SURVIVES — rank 2** | Dedekind-sum family AUC; integral linking vanishing-order = ω? |
-| **C2** | **real-quadratic regulator / Pell CF period** | real field ≠ closed imaginary `Cl(−4N)` | **SURVIVES — rank 3 (partial)** | exact `R_N`/`h⁺` AUC (signal present?) + poly CF-stat AUC |
+| **C1** | **Coppersmith / LLL lattice shape** | non-generic; bit⊕magnitude entangled | **SURVIVES — rank 1 (assigned)** | GS profile / `λ_i` AUC on matched pairs, det-controlled; breach = AUC>½ with no factor |
+| ~~C3~~ | ~~Dedekind sums / η-defect / Alexander~~ | — | **COLLAPSED (§C-settle) → hatch 2 + (v)** | reciprocity: `s(a,N)` = magnitude + `f(N mod a)` |
+| ~~C2~~ | ~~real-quadratic regulator / Pell CF period~~ | — | **COLLAPSED (§C-settle) → (v) / classgroup** | poly pieces = magnitude; `R`/`h` not poly; neg-Pell = 2-rank |
 | C4 | point-count mod `N` (Schoof analogue) | — | collapses → hatch 1 (split) | ℓ-torsion over `ℤ/N` splits |
 | C5 | binary-carry / digit automata | — | collapses → hatch 2 / (v) | digit-entropy AUC → ½ |
 | C6 | iterated reciprocity, growing conductor | — | collapses → hatch 2 (comp-closed) | `f(N mod lcm D_i)` |
@@ -314,27 +377,28 @@ of it is a **pass-rate** `∏_p dens_p` and falls under `semiprime-aks.md` Theor
 | C8 | LLL subset-sum on prime-logs | — | collapses → (v) / factoring | dictionary exp; = subset-sum |
 | C9 | Igusa / local-zeta Poincaré series | — | collapses → pass-rate dichotomy | multiplicative ⇒ `∏_p dens_p` |
 
-**The one-sentence state of play.** Every candidate that treats `N` as a *modulus* (C4, C9) is split-or-
-pass-rate; every candidate that treats `N` as a *number via its digits or size* (C5, C8, and the magnitude
-part of C1/C2) is congruence-or-magnitude; the only genuinely new place to stand is where `N` is treated as
-a **real/geometric object through lattice reduction (C1) or a quantized continuation-defect (C3/C2)** — the
-exact operations the barrier's "representation boundary" never priced. Those three are the round-7
-constructive output; C1 first.
+**The one-sentence state of play (post-§C-settle).** Every candidate that treats `N` as a *modulus* (C4, C9)
+is split-or-pass-rate; every candidate that treats `N` as a *number via its digits or size* (C5, C8, and the
+magnitude parts of C1/C2) is congruence-or-magnitude; the **continuation-defect** route (C3) is laundered
+hatch-2 by Dedekind reciprocity and the **real-quadratic** route (C2) is magnitude-or-`classgroup`; so the
+**only** genuinely new place to stand is where `N` is treated as a **geometric object through lattice
+reduction (C1)** — the one operation the barrier's "representation boundary" never priced. That is the round-7
+constructive output, now narrowed to a single primitive.
 
 ## Recommended next workers (constructive)
 
-1. **LLL-shape probe (C1)** — highest value; cheapest to run; the one non-generic P-primitive left
-   unexamined. One worker, one PR: `work/lattice-shape/`.
-2. **Dedekind/η-defect probe (C3)** — directly resolves `semiprime-aks.md` §6's open crack (a
-   non-multiplicative test). One worker: `work/quantized-defect/`.
-3. **Real-quadratic invariant probe (C2)** — companion closure to `classgroup.md` for the real field; cheap
-   exact-oracle screen first. One worker: `work/real-quadratic/`.
+1. **LLL-shape probe (C1) — the one live probe.** Highest value; cheapest to run; the one non-generic
+   P-primitive left unexamined. One worker, one PR: `work/lattice-shape/`. **[Assigned, round 7.]**
+2. ~~Dedekind/η-defect probe (C3)~~ — **not needed**: settled dead in §C-settle (reciprocity ⇒ hatch 2 +
+   magnitude). Record the negative in `known.md` rather than spending a worker.
+3. ~~Real-quadratic invariant probe (C2)~~ — **not needed**: settled dead in §C-settle (poly pieces =
+   magnitude; `R`/`h` not poly; neg-Pell = `classgroup`). Record the negative.
 
-A clean **negative** on all three would let `unified-barrier.md` upgrade its guard-rail from "no hatch-4
-primitive is *known*" to "the three most-cited candidate families (lattice reduction, Diophantine/CF
-approximation, quantized topological defects) are *also* accounted for" — i.e. the representation boundary
-covers every known poly-time integer primitive, not just the generic/congruence/magnitude ones. A **positive**
-on any is the project's first breach.
+A clean **negative** on **C1** (together with the §C-settle negatives on C2/C3) would let `unified-barrier.md`
+upgrade its guard-rail from "no hatch-4 primitive is *known*" to "the candidate families the brief named —
+lattice reduction, Diophantine/CF approximation, quantized topological defects — are *also* accounted for,"
+i.e. the representation boundary covers every known poly-time integer primitive, not just the
+generic/congruence/magnitude ones. A **positive** on C1 is the project's first breach.
 
 ---
 
