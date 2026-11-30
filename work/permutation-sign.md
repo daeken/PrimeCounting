@@ -437,6 +437,12 @@ analogies, not reductions [heuristic]. This is the one place in the sign picture
 information grows with the number of queries, which makes it worth a separate look. A positive answer
 would make this sign family factoring-hard; a negative one would separate it from φ.
 
+*Update 2026-11-30 ([`work/dickson-signs.md`](dickson-signs.md)).* The sign of D_k(x, a) on ℤ/N is
+((a/N)·|T_a(ℤ/N)| / k) for every odd N, with T_a the conic x² + ay² = 1, so a = −1 gives (φ(N)/k) for every
+N. A single fixed a still gives only the hidden quadratic field ℚ(√|T_a(ℤ/N)|), and recovering it, hence
+factoring, remains open. Two values of a decide quadratic residuosity mod N, so the two-parameter signs
+are at least as hard as QR, and as an oracle they decide ω and squarefree SEMIPRIME.
+
 ---
 
 ## 7. Prior art

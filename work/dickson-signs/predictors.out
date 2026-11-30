@@ -1,0 +1,4 @@
+40000 (N, k) pairs, 200 balanced 64-bit semiprimes, 200 primes k in (N, 2N] each
+  oracle (phi(N)/k): agreement with (N+1/k) 0.4957, (N-1/k) 0.5034, (N/k) 0.4984, (N+1-2r/k) 0.4989, (N+1+2r/k) 0.5025
+  oracle (|C(Z/N)|/k): agreement with (N+1/k) 0.4979, (N-1/k) 0.5002, (N/k) 0.5002, (N+1-2r/k) 0.5003, (N+1+2r/k) 0.4983
+  (one standard deviation at 1/2: 0.0025)

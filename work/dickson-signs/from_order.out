@@ -1,0 +1,10 @@
+M1: complete factorization from the torus order |T_a(Z/N)| (a in {1, -1, random})
+  pq         (2 primes of 20 bits): complete factorization 120/120
+  pqr        (3 primes of 20 bits): complete factorization 120/120
+  pqrs       (4 primes of 20 bits): complete factorization 120/120
+  p^2 q      (2 primes of 20 bits): complete factorization 120/120
+  p^3 q^2 r  (3 primes of 20 bits): complete factorization 120/120
+M2: balanced semiprimes, 64-bit N, p < q < 2p: factors from N and sqf(Psi) alone
+  a = -1, Psi = phi(N): factored 200/200; largest number of candidates tested for one N: 2
+  a = 1,  Psi = |C(Z/N)|: factored 200/200; largest number of candidates tested for one N: 2
+done in 0s

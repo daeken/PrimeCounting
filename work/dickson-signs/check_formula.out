@@ -1,0 +1,9 @@
+failures by test: {}
+T1                       38336 cases
+T2                        7370 cases
+T3                       15690 cases
+T3 (a/N) != (a/rad N)      578 cases
+T3 non-squarefree         2605 cases
+T4                         341 cases
+T5                         799 cases
+failures: 0   time 19.4s
