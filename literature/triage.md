@@ -287,5 +287,98 @@ calibration — but they are not novelty.
 
 ---
 
+## 6. Round 2–3: the barrier notes (generic-ring unification, Theorem G)
+
+The round-2/3 threads turned from idea generation to *proving barriers*. Verdicts
+below; all are rigorous and honest, and each already self-classifies well. The
+common bottom line: **these are barrier-confirmations and clean lemmas, not novel
+algorithmic openings.** The one piece of genuinely new intellectual content is the
+*unification framing* plus the *OCC* conditional (both in `unified-barrier.md`); the
+rest re-derive known obstructions in new avatars. Every thread converges on the same
+open frontier: the **counting-oracle separation / OCC adaptive-schedule gap**.
+
+### 6.1 Theorem G (`work/unified-barrier.md`) — verdict: KNOWN TECHNIQUE / COROLLARY
+
+**Claim.** In a generic-ring model over ℤ/N (`𝒪_gen`), no poly-step *split-free*
+program computes ω/Ω or recognizes SEMIPRIME; equivalently, any generic program that
+does must produce a zero-divisor (= a factor).
+
+**Verdict: this is the standard generic-ring-model lower bound applied to a new
+target — a corollary of known machinery, not a new proof technique.** The engine —
+"a straight-line/generic algorithm over ℤ/N is either independent of the
+factorization or it produces a zero-divisor, and a zero-divisor factors N" — is
+exactly the **Aggarwal–Maurer** and **Jager–Schwenk** generic-ring argument, itself
+in the lineage of **Shoup**'s generic groups and the **Boneh–Venkatesan** SLP
+obstruction:
+
+- **V. Shoup**, *Lower bounds for discrete logarithms and related problems*,
+  EUROCRYPT 1997 — the generic-group simulator/zero-test technique.
+- **D. Boneh & R. Venkatesan**, *Breaking RSA may not be equivalent to factoring*,
+  EUROCRYPT 1998, LNCS 1403, 59–71 — straight-line/algebraic-reduction obstruction;
+  the reason generic results need not transfer to the real world.
+- **D. Aggarwal & U. Maurer**, *Breaking RSA generically is equivalent to factoring*,
+  EUROCRYPT 2009, LNCS 5479, 36–53 — in the generic ring model, any algorithm that
+  does something factorization-dependent produces a zero-divisor ⇒ factors N.
+- **T. Jager & J. Schwenk**, *On the analysis of cryptographic assumptions in the
+  generic ring model*, ASIACRYPT 2009; J. Cryptology 26(2):225–245 (2013) —
+  **computing the Jacobi symbol in the generic ring model is equivalent to
+  factoring.** This is the decisive caveat (next paragraph).
+
+Applying this template to ω/Ω/SEMIPRIME instead of RSA-roots or Jacobi is a direct,
+essentially immediate corollary: the counting functions are factorization-dependent,
+so the same dichotomy applies. The document's own §9 says as much ("Not novel
+(repackaged): the generic-ring simulator principle (Aggarwal–Maurer; Jager–Schwenk
+caveat)") — **confirmed.**
+
+**The caveat that bounds Theorem G's force (critical, and correctly flagged in the
+note).** Jager–Schwenk prove the *Jacobi symbol* is factoring-equivalent **in the
+generic ring model** — yet the Jacobi symbol is computable in P via reciprocity,
+precisely because reciprocity reads the *integer representation* of N (outside the
+generic model). So the generic ring model **over-states hardness**: a generic lower
+bound for ω says nothing unconditional about real algorithms, because P ⊆ `𝒪_rep`
+and the one cheap factor-sensitive primitive (Jacobi) already escapes `𝒪_gen`. Theorem
+G is therefore *in-model only*, exactly as the note states (§4). It is a correct,
+useful organizing theorem, **not** evidence that ω ∉ P.
+
+**What is genuinely new in `unified-barrier.md`:** (i) the **two-tier model 𝒪**
+(`𝒪_gen ⊆ 𝒪_rep` with the split primitive as the single accounted escape) and the
+observation that all ten project barriers instantiate one split-or-blind dichotomy
+(§0 table) — a real *framing/organizational* contribution; (ii) **OCC / Theorem R**,
+reducing the representation-aware barrier to one named hypothesis whose only gap is
+adaptive N-dependent moduli. OCC is conditional and generalizes the project's own GCC
+(`oracle-separation.md`) and generic-coprimality heuristic (`hardness.md`); its hard
+case *is* the open frontier. **Verdict: framing NEW; the unconditional theorem KNOWN;
+the conditional theorem OPEN at exactly the known gap.**
+
+### 6.2 Verdict table — round 2/3 files
+
+| file | core result | verdict | prior art / matches |
+|---|---|---|---|
+| **unified-barrier.md** Thm G | generic split-or-blind for ω/Ω/SEMIPRIME | **KNOWN technique / corollary** | Aggarwal–Maurer '09, Jager–Schwenk '09, Boneh–Venkatesan '98, Shoup '97 |
+| **unified-barrier.md** model 𝒪 + Thm R/OCC | unification + conditional rep-aware bound | **NEW framing; OPEN conditional** | generalizes project's GCC + hardness heuristic |
+| **oracle-separation.md** | bare count-oracle ⇒ factor stays open; GCC; generic-ring §5 | **KNOWN barrier + OPEN (GCC)** | generic-ring (Aggarwal–Maurer/Jager–Schwenk §5); known.md §3.3; §3 here |
+| **classgroup.md** | class-group 2-rank = ω−1+correction; same 2^ω wall | **KNOWN avatar** | Gauss genus theory; Rédei–Reichardt '34; Shanks SQUFOF; Hafner–McCurley '89; Cohen–Lenstra '84 |
+| **average-case.md** | no multiplicative random self-reduction for ω; NP∩coNP; SZK survey | **KNOWN, cleanly assembled** | Feigenbaum–Fortnow; Lipton '91; Ajtai '96; Bach '88 / Kalai '03; GMR CCS'98; Camenisch–Michels EC'99 |
+| **compressed-sensing.md** | sparsity prior fails (3-way: real / 𝔽₂ / Archimedean) | **KNOWN tools, new application** | CS/RIP/coherence; Berlekamp–McEliece–van Tilborg '78 (syndrome decoding NP-hard); LPN |
+| **real-arith.md** | every factor-free poly(log N) scalar is magnitude / trial-division / density-N⁻¹ | **KNOWN; strong empirical confirmation** | Monier '80 (strong-liar count); Dickman; known.md §5 analytic dead-ends |
+
+### 6.3 Net for the solver threads
+
+- **Theorem G does not move the "ω ∉ P" question.** It is a generic-model statement;
+  the Jacobi-in-generic-ring = factoring result (Jager–Schwenk) shows the model
+  over-declares hardness, so no unconditional real-world bound follows. Cite it as the
+  *unifying frame* for the project's `[F]`/`[C]` verdicts, not as hardness evidence.
+- **The entire unconditional question is now isolated to one hypothesis.** OCC (= the
+  representation-aware lift of GCC); its sole gap is adaptive N-dependent coprime
+  moduli. This is the project's single most valuable hardness target and is shared by
+  `unified-barrier.md`, `oracle-separation.md`, and `hardness.md`.
+- **No round-2/3 file is a novel opening.** They are PARTIAL/KNOWN barrier-closures.
+  The rank program (frobenius over ℤ/N; classgroup/Rédei outside ℤ/N) is now closed on
+  both sides; the analytic/Fourier/log door is shut (real-arith); CS doesn't rescue
+  sparsity (compressed-sensing); no multiplicative self-reduction (average-case). The
+  one live, RSA-relevant opening remains the **count ⇒ factor** separation.
+
+---
+
 *Living document. As solver threads report, update the verdict rows and promote
 any idea that defeats its listed wall from PARTIAL/NOVEL(asp) to a tracked lead.*

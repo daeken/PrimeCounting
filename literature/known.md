@@ -268,6 +268,21 @@ the sharpest "this won't be easy" evidence.
 - **Squarefreeness is not detectable by bounded-depth circuits** (via
   Linial–Mansour–Nisan Fourier concentration) and **primality is not in
   $\mathrm{AC}^0$** — both cited within Green's paper as companion facts.
+- **Generic-ring model (algebraic/straight-line algorithms over $\mathbb{Z}/N$).**
+  Any generic-ring algorithm that does something factorization-dependent must
+  produce a **zero-divisor**, which factors $N$ — so, *in-model*, computing
+  $\omega,\Omega$ or recognizing semiprimes is "split-or-blind" (cf.
+  `work/unified-barrier.md` Thm G). Lineage: Shoup (generic groups, EUROCRYPT
+  1997); Boneh–Venkatesan, *Breaking RSA may not be equivalent to factoring*
+  (EUROCRYPT 1998); Aggarwal–Maurer, *Breaking RSA generically is equivalent to
+  factoring* ([EUROCRYPT 2009](https://www.iacr.org/archive/eurocrypt2009/54790037/54790037.pdf)); Jager–Schwenk, *On the analysis of cryptographic assumptions
+  in the generic ring model* ([J. Cryptology 2013](https://link.springer.com/content/pdf/10.1007/s00145-012-9120-y.pdf)).
+  **Crucial caveat:** Jager–Schwenk prove the **Jacobi symbol is factoring-
+  equivalent *in the generic ring model*** — yet Jacobi is in P via reciprocity,
+  which reads the integer representation of $N$. So the generic ring model
+  **over-states hardness**; a generic lower bound for $\omega$ is *not* evidence
+  that $\omega\notin\mathrm{P}$ (since $\mathrm{P}$ uses representation-aware
+  primitives the model forbids).
 
 **For the classifier:** any idea that amounts to a constant-depth / low-degree /
 "local" computation of $\mu,\lambda$, parity of $\omega/\Omega$, or
@@ -367,6 +382,7 @@ No $\mathrm{poly}(\log N)$ algorithm — unconditional or under GRH — is known
 - **Oracle factoring (structure factors, counts don't — §3.3):** Morain–Renault–Smith 2018 ([arXiv](https://arxiv.org/abs/1802.08444)) · Dąbrowski–Pomykała–Shparlinski 2019 ([arXiv](https://arxiv.org/abs/1912.00345)) · Maurer, Comput. Complexity 5 (1996) 237–247.
 - **Quantum:** Shor 1997 · Li–Peng–Du 2012 squarefree decomposition ([arXiv](https://arxiv.org/pdf/1108.5848)) · Jacobi Factoring Circuit 2024 ([arXiv](https://arxiv.org/html/2412.12558v3)).
 - **Lower bounds / randomness:** Green 2012 Möbius–$\mathrm{AC}^0$ ([arXiv](https://arxiv.org/abs/1103.4991)) · Sarnak 2011 Möbius randomness · Chowla conjecture.
+- **Generic-ring model (in-model, over-states hardness):** Shoup 1997 · Boneh–Venkatesan 1998 · Aggarwal–Maurer 2009 ([PDF](https://www.iacr.org/archive/eurocrypt2009/54790037/54790037.pdf)) · Jager–Schwenk, J. Cryptology 2013 ([PDF](https://link.springer.com/content/pdf/10.1007/s00145-012-9120-y.pdf)) — Jacobi ≡ factoring *generically* though Jacobi ∈ P.
 - **Analytic statistics:** Hardy–Ramanujan 1917 · Erdős–Kac 1940 · Landau 1900 · Selberg–Delange method.
 - **Squarefree status:** Booker–Hiary–Keating 2015 ([arXiv](https://arxiv.org/pdf/1304.6937)).
 
