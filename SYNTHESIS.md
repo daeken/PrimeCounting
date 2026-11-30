@@ -3,7 +3,7 @@
 *Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47), the
 permutation-sign work (PR #49), the geometry and dynamics rerun (`ideas/rerun-geometry.md`, PR #50),
 the survey of representations of multiplication (PR #51) and the complexity-lens rerun
-(`ideas/rerun-complexity.md`, PR #NN). This version replaces the synthesis at `e75ea97`.*
+(`ideas/rerun-complexity.md`, PR #53). This version replaces the synthesis at `e75ea97`.*
 
 > **Status.** An external review and an independent audit
 > ([`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md)) found that the previous
@@ -56,7 +56,7 @@ the survey of representations of multiplication (PR #51) and the complexity-lens
 > adds a design specification, two small results (fixed families over ℚ see only thin sets; explicit
 > N-units factor N), four experiments, one ledger correction and the Bach–Charles statement (§6.6).
 >
-> **Complexity-lens rerun (PR #NN, [`ideas/rerun-complexity.md`](ideas/rerun-complexity.md)).** Twelve
+> **Complexity-lens rerun (PR #53, [`ideas/rerun-complexity.md`](ideas/rerun-complexity.md)).** Twelve
 > ideas from derandomization, SZK, proof complexity, algebraic circuits and dequantization, written
 > before reading the repo; seven were already here. New: a torus liar lemma, by which the norm-1 torus
 > Korselt test accepts no integer with Ω = 2 except twin-prime products q(q + 2), so that with the
@@ -808,7 +808,7 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 `ideas/rerun-wildcard.md` (PR #46) and `ideas/rerun-analytic.md` (PR #47), merged in
 [`ideas/rerun-merged.md`](ideas/rerun-merged.md); `work/permutation-sign.md` (PR #49);
 `ideas/rerun-geometry.md` (PR #50); `work/multiplication-representations.md` (PR #51); and
-`ideas/rerun-complexity.md` (PR #NN).*
+`ideas/rerun-complexity.md` (PR #53).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate
