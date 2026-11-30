@@ -150,6 +150,15 @@ to, and the short vector exhibiting it **is** that divisor. Therefore
 No factor ⇒ GSA baseline ⇒ magnitude. This is the formal content of the measured dichotomy, and it places
 lattice reduction inside **hatch 1 ∪ slice (v) ∪ hatch 2**, never hatch 4.
 
+> **[Referee note, round-7 audit].** The "⟺" chain (shape-deviation ⟺ short vector ⟺ small root ⟺ divisor)
+> is a **heuristic/structural argument, not a theorem**: the reverse direction — that *any* ω-dependent
+> shape deviation must come from a divisor in the tuned window — is asserted, not proved. It is honestly
+> placed under "the theoretical argument" and not tagged `[proved]`, and it is well-supported by the
+> held-out-null experiment (§2) and the exemplary L1b negative control. Read "The general principle" and
+> §5's "closed … with a mechanism" as *empirically-backed heuristic*, not a proof. (The verdict itself —
+> C1 is not hatch 4 — stands on the experiment; the "barrier tight at ω" top-line it feeds carries the
+> round-5 caveat: "tight" is relative to the *named* hatches.)
+
 **(e) The other families degenerate.** The `(N, N², …, N^{d-1})` integer-relation lattice has minimal
 polynomial `x − N` as its short vector (trivial, magnitude-scaled); the approximate-gcd lattice needs a
 *second* near-multiple of a secret divisor to be non-degenerate — i.e. side information encoding a factor
