@@ -139,7 +139,7 @@ for Dirichlet L-functions stands, K1b and K1d hold unconditionally.
 *Check:* 18,810 rough odd non-square N < 2·10⁵: rank = ω for all, the algorithm returns min(ω, 3),
 at most 175 queries.
 
-**K1c. QR is blind to multiplicity. [proved, elementary]** The joint law of (Jacobi(a), QR(a)) for
+**K1c. QR is blind to multiplicity. [proved, elementary]** *[squarefree-qr 2026-11-30: the law statement stands. As worded, "no algorithm that uses QR only through independent samples (a, Jacobi(a), QR(a)) can detect a square factor" would imply SQUAREFREE ∉ BPP, because such an algorithm sees a and N and may ignore the samples (A.6, C17). What holds is elimination: exact for the pairs (Jacobi(a), QR(a)), and under QRA when a is visible. The open arrow is settled in the generic group model and open in the real model; see [`work/squarefree-qr.md`](../work/squarefree-qr.md) §5 and §8.]* The joint law of (Jacobi(a), QR(a)) for
 a uniform unit depends only on ω and on whether some exponent is odd. For N = pq and N = p²q it is
 (+, square) 1/4, (+, non-square) 1/4, (−, non-square) 1/2 in both cases. So no algorithm that uses
 QR only through independent samples (a, Jacobi(a), QR(a)) can detect a square factor, and
