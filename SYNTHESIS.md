@@ -1,7 +1,8 @@
 # Counting the prime factors of N: a synthesis
 
 *Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47) and for the
-permutation-sign work (PR #49). This version replaces the synthesis at `e75ea97`.*
+permutation-sign work (PR #49) and the geometry and dynamics rerun (`ideas/rerun-geometry.md`). This
+version replaces the synthesis at `e75ea97`.*
 
 > **Status.** An external review and an independent audit
 > ([`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md)) found that the previous
@@ -35,6 +36,15 @@ permutation-sign work (PR #49). This version replaces the synthesis at `e75ea97`
 > for power-map signs, and proving one of these signs hard would separate UP ∩ coUP from ZPP. A sign
 > decides SEMIPRIME under the promise Ω ∈ {2, 3}; bounded sign families cannot decide it without one
 > (§6.1, §6.3).
+>
+> **Geometry and dynamics rerun ([`ideas/rerun-geometry.md`](ideas/rerun-geometry.md)).** Twelve ideas
+> from elliptic curves mod N, isogeny graphs, modular curves, maps on ℤ/N and cohomology, written before
+> reading the repo. Nine land in existing hubs. New and small: multiplication by m on E(ℤ/N) has sign
+> (m / #E(ℤ/N)) when every #E(𝔽_p) is odd, a second family of Jacobi symbols of hidden integers (§3.4);
+> a permutation family defined by one Presburger formula has an eventually periodic sign, so it can
+> never give μ or λ (§6.3); isogeny-graph statistics over ℤ/N are CRT products and reduce to census
+> counts or class numbers. The queued search for a Euclid-type recursion for Σ_{0<a<x} (a/D) mod 8 was
+> run and is null on the forms tested (§6.4).
 
 ## Executive summary
 
@@ -292,6 +302,7 @@ progress until someone computes one efficiently: none is known to be computable 
 | root number of E_{jN}: y² = x³ + x² − jN, with j small and 27jN − 4 prime | (−1)^{ω(N)} up to computable factors | [empirical] (`rerun-fourier.md` F13) | local root numbers need the factors; an approximate functional equation costs ≳ √rad(N) (A10, sketch) |
 | the quaternion algebra over ℚ ramified exactly at the p ∣ N | definite iff ω(N) is odd | [known] (`rerun-algebraic.md` C4, `rerun-wildcard.md` W10) | realizing it needs a total non-residue, which is a quadratic-residuosity problem |
 | sgn(D_k on ℤ/N), D_k the Dickson polynomial, prime k > N + 1 | (Ψ(N)/k) for odd squarefree N, Ψ(N) = ∏_{p∣N}(p − (−1/p)); for N = pq with p ≡ q ≡ 1 (mod 4) this is (φ(N)/k) | [proved, elementary] (`work/permutation-sign.md` Thm 4.3) | a Jacobi symbol of a hidden integer; it depends on k, so an oracle for it returns many bits, and whether such an oracle factors N is open (`permutation-sign.md` Question 6.5) |
+| sgn(P ↦ [m]P on E(ℤ/N)), N squarefree and coprime to 6·disc(E), #E(𝔽_p) odd for every p ∣ N, gcd(m, #E(ℤ/N)) = 1 | (m / #E(ℤ/N)) | [proved, elementary; lemma classical, prior-art check pending] (`ideas/rerun-geometry.md` D.1, check C2) | a Jacobi symbol of the hidden group order; computing #E(ℤ/N) is factoring-equivalent (Kunihiro–Koyama, to verify); the curve can vary, and whether a sign oracle over (E, m) factors N is open |
 | 1 + min_m [v₂(h(−Nm)) − ω(m)] over small m | ω(N) | [empirical] (`rerun-fourier.md` F4; `semiprime-round.md` S3 for the ω = 2 test) | exact h factors N; h mod 2^k is open (§6.4) |
 | the mean over a of \|K(a, 1; N)\|⁴/N² | about 2^{ω(N)} | [empirical; heuristic variance] (`semiprime-round.md` S1) | no fast Kloosterman evaluation at composite modulus is known |
 | D(N) − D(N − 1) | d(N), which is 2^ω for squarefree N | [proved, elementary] (§3.1) | the best known exact D takes about x^{1/3} steps, and a size-windowed version would factor N |
@@ -299,8 +310,8 @@ progress until someone computes one efficiently: none is known to be computable 
 | the coefficient of N^{−s} in ½(P(s)² + P(2s)), P the prime zeta function | 1 if Ω(N) = 2, else 0 | [proved, elementary] (`rerun-analytic.md` A5) | the series is cheap to evaluate; linear extraction of one coefficient is blocked (A1, sketch) |
 | the virtual cohomological dimension of SL₂(ℤ[1/N]) | 1 + ω(N) | [known] (Borel–Serre); the generating set ⟨S, T, diag(N, N^{−1})⟩ is a [sketch] (`rerun-algebraic.md` C5) | every known computation goes through the local Bruhat–Tits trees |
 
-The first five rows are faces of μ(N), λ(N) or ω(N) mod 2, and the sixth is a Jacobi symbol of the
-hidden integer Ψ(N). Whether any of them can be computed efficiently is the subject of §6.3.
+The first five rows are faces of μ(N), λ(N) or ω(N) mod 2. The sixth and seventh are Jacobi symbols of
+hidden integers, Ψ(N) and the group order #E(ℤ/N). Whether any of them can be computed efficiently is the subject of §6.3.
 
 ---
 
@@ -423,7 +434,11 @@ What a candidate has to handle, from §1, §3 and the checklist:
   absorbs p: (X + a)^N = (X^p + a)^m in 𝔽_p[X], with m = N/p. An identity that holds exactly for
   semiprimes has to decide "m is prime" in characteristic p, where m enters only as an
   exponent. Nothing information-theoretic forbids this, and no such test is known. Four of the
-  five idea lists reached this framing independently (`rerun-merged.md` §2.2).
+  five idea lists reached this framing independently (`rerun-merged.md` §2.2). In Hasse-type
+  objects the cofactor survives differently: for H_n(λ) = Σ_k C((n − 1)/2, k)²λ^k, Lucas's theorem
+  gives H_N(λ) ≡ H_p(λ)·H_m(λ) (mod p), so the cofactor is a truncation index, and for N = pq with p ≠ q,
+  H_N ≡ H_p·H_q mod N (**[proved, elementary]**, `rerun-geometry.md` D.5). No fast way to compute H_N(λ) mod N
+  is known; this is a structure a growing-shape model should be able to express, not a lead.
 - **Fixed shape is closed** (§3.2; `semiprime-identity.md` Thm 1, **[proved, model: fixed-shape
   programs]**). No program of fixed shape separates Ω = k from Ω = k + 1 for any k ≥ 2, and a
   pure identity that holds for all large semiprimes amounts to trial division (Cor 1). AKS,
@@ -527,6 +542,14 @@ precise point: the power-map sign is a character of conductor 4 in k, so the k s
 descend on, and no law P(k, N)·P(N, k) = R(N mod m, k mod m) can hold, because the swapped sign
 P(N, k) of x ↦ x^N on ℤ/k is identically +1.
 
+The congruence case has a mechanism (`ideas/rerun-geometry.md` D.2, **[proved, given Woods 2015]**). A
+permutation family of [0, N) defined by one fixed Presburger formula has an inversion count that is
+eventually a quasi-polynomial in N, so its sign is eventually periodic, and it can never equal μ(N) or
+λ(N) up to a periodic factor. Jacobi symbols escape Presburger through the product a·x with both a and
+N growing, and the Euclid descent computes them; power maps escape through x·x, and no descent is
+known. The geometric analogue of the Dickson family is multiplication by m on E(ℤ/N), whose sign is
+(m / #E(ℤ/N)) (§3.4); its oracle question sits beside Question 6.5.
+
 Two cautions travel with it:
 
 - **It only makes sense in a model.** With arbitrary poly-time post-processing,
@@ -574,8 +597,14 @@ mod 4 to the half-factorial ((p − 1)/2)! mod p for primes p ≡ 3 (mod 4). For
 semiprimes N < 3000, the Gauss half-factorial of N is a square root of ±1 mod N, and a
 non-trivial one (so a gcd factors N) in 487 of 587 cases **[empirical]**. If h mod 4 determines
 that square root, then h mod 4 is factoring-hard and the hub closes with a theorem. If not,
-h(D) mod 8 becomes the cleanest single target in the project. A search for a Euclid-type
-recursion for Σ_{0<a<x} (a/D) mod 8, the analogue of Dedekind reciprocity, can run alongside.
+h(D) mod 8 becomes the cleanest single target in the project. A first search for a Euclid-type
+recursion for H(x, D) = Σ_{0<a<x} (a/D) mod 8, the analogue of Dedekind reciprocity, has been run
+(`ideas/rerun-geometry.md` C3). With odd D ≤ 2001, neither a one-step descent (x, D) → (D mod x, x)
+carrying congruence data and the next sums, nor any function of the continued-fraction digits of D/x
+mod 4 or 8, determines H(x, D) mod 8: in well-populated groups at least 1.88 of 2 bits (D prime) and
+2.91 of 3 bits (D composite) stay undetermined, while the same test recovers the Jacobi symbol
+exactly. **[empirical, scoped to those forms]** The next form to test is a vector-state descent that
+carries several auxiliary sums and the full partial quotients, as the floor-sum recursion does.
 
 ### 6.5 Representatives, lifts and lattices
 
@@ -603,12 +632,13 @@ The merged ranking, with the reasons for each position, is in
 1. **Non-character local factors (R1, §6.3).** The permutation-sign search is done
    (`work/permutation-sign.md`): every sign family examined is a congruence function or equivalent
    to μ, λ or a hidden Jacobi symbol. Next: the remaining searches predicted null, Question 6.5 on
-   Dickson-sign oracles, then the closure lemma in a rewriting-system model of descent, with the
+   Dickson-sign oracles and its elliptic analogue (`ideas/rerun-geometry.md` D.1), then the closure lemma in a rewriting-system model of descent, with the
    congruence criterion as its base case. A proof would be a restricted theorem showing that, inside
    the model, the Jacobi symbol is computable and μ is not. A counterexample would be the result the
    project is looking for.
 2. **Class numbers mod 2^k (R3, §6.4).** The composite Mordell congruence: does h(−Nm) mod 4
-   determine a non-trivial square root of 1 mod N?
+   determine a non-trivial square root of 1 mod N? The side search for a one-step Euclid recursion
+   mod 8 is done and null on the forms tested; a vector-state version is the remaining variant.
 3. **Twisted second moments at composite modulus (R4, §6.2).** Redo Young's or Bettin's
    off-diagonal analysis with a Möbius decomposition over d₁, d₂ ∣ N and classify every divisor
    term as size-like or count-like; compute M(h, N) exactly for N ≈ 10³–10⁴ as a check.
@@ -643,7 +673,8 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 `ideas/rerun-fourier.md` (PR #42), `ideas/semiprime-round.md` (PR #43),
 `ideas/rerun-algebraic.md` (PR #44), `work/semiprime-identity.md` (PR #45),
 `ideas/rerun-wildcard.md` (PR #46) and `ideas/rerun-analytic.md` (PR #47), merged in
-[`ideas/rerun-merged.md`](ideas/rerun-merged.md); and `work/permutation-sign.md` (PR #49).*
+[`ideas/rerun-merged.md`](ideas/rerun-merged.md); `work/permutation-sign.md` (PR #49); and
+`ideas/rerun-geometry.md`.*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate
