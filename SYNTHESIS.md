@@ -2,7 +2,7 @@
 
 *Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47), the
 permutation-sign work (PR #49), the geometry and dynamics rerun (`ideas/rerun-geometry.md`, PR #50) and
-the survey of representations of multiplication (PR #NN). This version replaces the synthesis at
+the survey of representations of multiplication (PR #51). This version replaces the synthesis at
 `e75ea97`.*
 
 > **Status.** An external review and an independent audit
@@ -47,7 +47,7 @@ the survey of representations of multiplication (PR #NN). This version replaces 
 > counts or class numbers. The queued search for a Euclid-type recursion for Σ_{0<a<x} (a/D) mod 8 was
 > run and is null on the forms tested (§6.4).
 >
-> **Representations of multiplication (PR #NN,
+> **Representations of multiplication (PR #51,
 > [`work/multiplication-representations.md`](work/multiplication-representations.md)).** Twenty-six ways of
 > writing multiplication (digits, logarithms, composition, operators, quaternions, lens spaces, dynamics,
 > units, modular forms and others) were examined for a framing in which Ω, SEMIPRIME or factoring falls out.
@@ -311,7 +311,7 @@ pairs (a 63-bit Ω = 2 and a 468-bit Ω = 3) agree on 37/37 outputs, and an elli
 11/11. The idea lists' scripts (`ideas/rerun-*/`, `work/semiprime-round/`) verify the identities
 of §3.4 on small N. They check algebra; they are not evidence about the complexity of ω.
 
-**Representations of multiplication (PR #NN).** `work/multiplication-representations.md` ran four
+**Representations of multiplication (PR #51).** `work/multiplication-representations.md` ran four
 small experiments. Digit polynomials of balanced semiprimes (20–36 bits) split almost only in degree 2,
 at bases from about 1.5·N^{1/3} upward, which is Lehman's search (E1). Two quaternions of norm N share
 their kernel mod p at the uniform rate 1/(p + 1) for each of three sampling families (observed/expected
@@ -378,7 +378,7 @@ tested mechanically.
 
 The rerun round (PRs #42–#47) refuted one conjectured lemma and found six over-broad statements
 in older notes. The permutation-sign work (PR #49) corrected two classifications in the wildcard
-list, and the multiplication survey (PR #NN) corrected one entry of the wildcard list's faintness
+list, and the multiplication survey (PR #51) corrected one entry of the wildcard list's faintness
 ledger. Each location now carries a dated note; the sources are listed in
 [`ideas/rerun-merged.md`](ideas/rerun-merged.md) §7,
 [`work/permutation-sign.md`](work/permutation-sign.md) §5 and
@@ -749,7 +749,7 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 `ideas/rerun-algebraic.md` (PR #44), `work/semiprime-identity.md` (PR #45),
 `ideas/rerun-wildcard.md` (PR #46) and `ideas/rerun-analytic.md` (PR #47), merged in
 [`ideas/rerun-merged.md`](ideas/rerun-merged.md); `work/permutation-sign.md` (PR #49);
-`ideas/rerun-geometry.md` (PR #50); and `work/multiplication-representations.md` (PR #NN).*
+`ideas/rerun-geometry.md` (PR #50); and `work/multiplication-representations.md` (PR #51).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate
