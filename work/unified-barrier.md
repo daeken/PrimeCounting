@@ -178,6 +178,16 @@ run, every zero-test of `A` agrees with the **formal** zero-test of `S`. Hence `
 its output, equals `S`'s — a function of the `N`-independent data alone, with no dependence on the primes of
 `N`. 
 
+> **[Referee note, PR #24].** The label `[proved, unconditional]` is sound in *conclusion* (this is the
+> project's restatement of the established generic-ring barrier, Aggarwal–Maurer EUROCRYPT 2009; cf.
+> `known.md` §6), but the argument above is a **sketch**: (i) the formal-vs-actual zero-test agreement is a
+> Schwartz–Zippel/DeMillo–Lipton statement that needs the Aggarwal–Maurer degree analysis — a length-`t`
+> SLP reaches degree `2^{poly(n)}`, exceeding the primes of `N`, so the naive degree bound is vacuous and
+> the real bound is delegated (silently) to that lineage; (ii) the bracketed "`e ≡ 0 (mod N)`, formal
+> `v ≠ 0`" divergence is exactly the **IDZ** hatch of `jacobi-escape.md` — empty in `𝒪_gen` (an
+> `N`-dependent divisibility is not an `𝒪_gen` primitive) but asserted, not proved, here. Read Theorem G as
+> `[proved, via the standard generic-ring degree analysis]`.
+
 Now the advantage bound. Fix the coins. `S`'s output `o` is a fixed integer/bit independent of `N`. Draw two
 hard-core inputs `N, N'` of the same scale with `ω(N) ≠ ω(N')` (abundant: e.g. a random `2`-prime vs a
 random `3`-prime of `n` bits). On both, the split-free run outputs the same `o`, so `A` is wrong on at least

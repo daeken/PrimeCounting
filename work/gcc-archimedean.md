@@ -155,6 +155,14 @@ This is already a real statement: **unconditionally, the Archimedean leak is at 
 a *constant*, not growing with `N`, against a signal (the full factorization has `\log\log N` bits of
 `ω`-entropy) that grows. The *fraction* of the transcript's entropy that can see `b` → 0.
 
+> **[Referee note, PR #24].** As an **unconditional mutual-information** cap this overclaims: Theorem A
+> gives only **mean-blindness** (`E[ω_mid|b]` constant up to `o(1)`), and a constant conditional mean does
+> **not** bound `I(ω_mid; b)` — `b` could move higher moments while fixing the mean, and `ω_mid ~
+> Poisson(loglog z)` has entropy `→ ∞`. What is unconditional is (i) **mean-blindness** (no threshold/linear
+> statistic beats `½ + o(1)`, Thm A) and (ii) `H(ω_big) ≤ \log(4d+1) = O(1)` (Prop 4.1). The full
+> `I(ω_{>y}; b | \log N) = o(1)` requires the CRT model or GRH (Thm B / Cor 4.3). The numerics measure
+> correlation/AUC — the mean/linear channel — consistent with (i), not with an MI cap.
+
 **Corollary 4.3 (full blindness under GRH).** Under GRH, each large-prime bit `[\,N ≡ ρ_r (\bmod r)\,]`,
 `z < r ≤ √{f(N)}`, satisfies `P(N≡ρ_r\mid b) = P(N≡ρ_r) + O(N^{-δ})` (effective equidistribution of primes
 in APs to modulus `r ≤ N^{1/2−ε}`, applied to the `p`- and `q`-marginals in their sub-bands). Hence

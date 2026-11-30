@@ -99,6 +99,18 @@ universally (Dirichlet: `p ≡ 1 (mod t)` has density `1/φ(t) < 1`). The only e
 function of `N`* to be a universal multiple of all `p−1` — that is `d = λ(N) | N−1` (Fermat/Carmichael),
 giving case 1, `dens_p ≡ 1`. ∎
 
+> **[Referee note, PR #24].** The Dirichlet step above **does not cover `t = 2`**: `2 | (p−1)` holds for
+> *every* odd prime, so the obstruction does not fire, and there genuinely is a multiplicative test with
+> constant density exactly `½` at every odd prime — **quadratic residuosity** (pass set = the squares, a
+> subgroup, satisfying the hypothesis), with `passrate = 2^{−ω}`, which *does* grade ω. QR is therefore a
+> counterexample to this theorem's *conclusion as argued*. The theorem's *statement* survives only because
+> the real reason QR is barred is that it is **not poly-computable** in `𝒪⁺` (testing QR at every `p|N` is
+> the quadratic-residuosity problem = factoring-hard) — the `2^ω`/QR wall of §3 — **not** the density
+> argument here. The honest dichotomy is: poly-computable multiplicative test ⇒ `dens_p ≡ 1` or
+> `p^{−Ω(1)}`, the sole constant-density test (power-residuosity) excluded by poly-incomputability (§3).
+> Theorem 5.1 case (b) inherits this caveat. (`aks_probe.py` Part B only tests the Fermat-subgroup and
+> fixed-large-`d` shapes; the constant-`½` case lives in Part C and is defeated there by sparsity.)
+
 **The samplability corollary.** Case 1 is blind. Case 2 with `dens_p` bounded below by a constant does not
 occur for a fixed poly relation; so any test whose density is `< 1` has `passrate = 2^{−Ω(n)}`, and
 estimating a `2^{−Ω(n)}` pass-rate needs `2^{Ω(n)}` samples. **Either way sampling the pass-rate reveals

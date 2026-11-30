@@ -95,6 +95,12 @@ earlier answer as `ω_{≤y}` (an `𝒮`‑measurable function of `N`'s *small* 
 and, crucially, the **large‑prime divisibility events themselves lie in `𝒢`**. Collect: `L ∈ σ(𝒮 ∪ 𝒢)`,
 and the sub‑vector of large counts is `𝒢`‑measurable after conditioning on `𝒮`. ∎
 
+> **[Referee note, PR #24].** The headline "`L` is `𝒢`‑measurable, however the queries are chosen" is
+> slightly stronger than the proof yields — the proof's own conclusion is `L ∈ σ(𝒮∪𝒢)` (`L` also depends
+> on `N`'s small residues through the adaptive coefficients). Theorem 1 is unaffected: after conditioning
+> on `N mod y!` (fixing `𝒮`) the residual dependence is `𝒢`‑measurable and, in the model, `𝒢 ⊥ (p mod m)`.
+> Read it as "`σ(𝒮∪𝒢)`‑measurable; `𝒢`‑measurable given the small residues."
+
 **Reading.** Adaptivity lets `A` pick *any* polynomial of `N` it likes — but a polynomial of `N`,
 evaluated and reduced mod a large prime `r`, still only exposes `N mod r`. The adversary **cannot
 manufacture a query whose large‑prime factorization depends on which way `N` splits**, because splitting

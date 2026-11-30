@@ -1,0 +1,264 @@
+# Referee report — the strongest claims so far
+
+**Thread role:** adversarial referee (not a contributor). Audited, on `main` at `b1a7f41`:
+`work/unified-barrier.md`, `work/jacobi-escape.md`, `work/semiprime-aks.md`, `work/gcc.md`,
+`work/gcc-archimedean.md`, `work/oracle-separation.md`. For each claimed theorem I checked: is the
+statement precise, is the proof complete, are the hypotheses (GRH / BV level / model restriction)
+stated, are `[proved]`/`[heuristic]`/`[model]` labels honest, are there counterexamples (numerically
+where possible), and is it known prior art (`literature/known.md`, `triage.md`).
+
+**Headline verdict.** These are, on the whole, careful and unusually honest documents — they tag
+claims, name their gaps, and cite prior art (Aggarwal–Maurer, Jager–Schwenk, Shoup, Erdős–Kac, BV)
+accurately. The split-or-blind frame and the two-coordinate (modular ⊕ Archimedean) decomposition are
+real, reusable contributions. **No result is outright false.** But three specific claims are
+**over-labeled**: a `[proved]` that is a proof *sketch* leaning on uncited generic-ring machinery, a
+`[proved, unconditional]` mutual-information cap that only the **mean** channel supports, and a
+`[proved]` dichotomy whose written proof has a hole at exactly the one interesting case (and is rescued
+only by a *different*, unstated argument). All three survive as conclusions; none is established by the
+argument as written. A fourth, pervasive issue is **emphasis**: top-line words like "closed", "tight",
+"fully blind" run ahead of the (correct, hedged) body text, because almost everything unconditional
+here is much weaker than the headlines (mean-blindness; `O(1)`-entropy confinement; generic-ring
+simulability), with the strong forms resting on a stack of CRT-model / GRH / BV-for-semiprimes /
+Erdős–Kac-in-sub-bands / OCC / the open §5 reduction.
+
+Verdict codes: **SOUND** (statement precise, proof complete at its stated level, labels honest),
+**GAP** (true-or-plausible statement, but the proof as written does not establish it / a label
+overclaims), **WRONG** (statement false), **KNOWN** (essentially prior art; novelty is the framing).
+
+---
+
+## 1. `work/unified-barrier.md`
+
+### Theorem G (generic-core lower bound) — labeled `[proved, unconditional]` → **GAP (sound conclusion, sketch proof; relabel)**
+Statement: no split-free `𝒪_gen` program computes ω/Ω/SEMIPRIME on the hard core with `1/poly`
+advantage. The conclusion is almost certainly **correct** — it is the project's restatement of the
+established generic-ring barrier (Aggarwal–Maurer, EUROCRYPT 2009; Shoup), and `known.md` §6 cites the
+lineage. But the *written* proof (§3, the "generic simulator") is a sketch with two genuine soft spots
+that `[proved, unconditional]` papers over:
+
+1. **Lift/degree quantification is implicit.** Random "seeds" are elements of `ℤ/N`, not integers; the
+   simulator's "`0` as an integer once seeds are fixed" needs a choice of lift, and the agreement of the
+   formal and actual zero-tests is a Schwartz–Zippel/DeMillo–Lipton statement. A length-`t` straight-line
+   program can form a polynomial of degree `2^t = 2^{poly(n)}`, which **exceeds** the primes `p ~ N^{Ω(1)}`
+   of `N`, so the naive "nonzero poly vanishes with probability `≤ deg/p`" bound is vacuous. Getting a real
+   bound is exactly the technical core of the Aggarwal–Maurer-style results; the proof here delegates it to
+   the lineage without saying so.
+2. **The bracketed divergence case is the IDZ hatch.** The proof excludes the event "`e ≡ 0 (mod N)` but
+   its formal integer value `v ≠ 0`" as "degenerate / `N | d` / excluded from the hard core." That event is
+   precisely `jacobi-escape.md`'s **IDZ** primitive (`N | v`), which that note treats as a *real* escape.
+   Within strict `𝒪_gen` it cannot be *exploited* (computing an `N`-dependent divisibility needs reading
+   `N`, which is not an `𝒪_gen` primitive), so the exclusion is defensible — but it is asserted, not proved,
+   and the two notes should agree in one place that this case is empty in `𝒪_gen` and live only in `𝒪⁺`.
+
+The 4000-SLP numeric (0/4000 split-free transcripts diverge) is evidence for *small random* programs, not
+a proof for adversarial ones. **Recommendation:** relabel to `[proved, via the standard generic-ring
+degree analysis]` (or `[proved, following Aggarwal–Maurer]`) and cross-reference the IDZ exclusion.
+
+### Theorem R / OCC (conditional lower bound) — labeled `[conditional]` → **SOUND (honest)**
+Correctly stated as conditional on OCC with the adaptive-schedule gap named. No objection. OCC is a
+conjecture, labeled as one.
+
+### Model `𝒪` and the §0 unification table → **SOUND / KNOWN framing**
+The two-tier model and the "ten barriers are one" table are a genuine, useful organizing contribution.
+Individual rows are prior results, cited. Fine.
+
+---
+
+## 2. `work/jacobi-escape.md`
+
+### Theorem 3.2 (a single divisibility bit is prime-symmetric) — `[proved]` → **SOUND**
+`[N | v] ⟺ ∀ p^a‖N : p^a | v` is just CRT; "flips as a whole, never grades ω≥2" is correct for one bit.
+Clean.
+
+### Theorem 2.2 (RED is ω-blind), Theorem 4.1 (the `𝒪⁺` decision) — `[proved non-adaptive; OCC-conditional]` → **SOUND (honest)**
+The non-adaptive/algebraic cases are genuine; the adaptive case is correctly deferred to the *same* OCC
+gap, not a new one. The "three-hatch" structure is a fair reading of Theorem G's two bracketed cases
+(and matches finding 1.2 above — hatch 3 *is* Theorem G's bracket). No overclaim. The §6 pre-emption of
+`log N` (magnitude) and Fourier-over-`ℤ/N` (CRT-blind) as non-hatch-4 is consistent with the sibling
+notes.
+
+One wording nit: the one-line result calls the barrier "**tight** at ω." "Tight" is justified only
+*relative to the three named hatches* (no hatch-4 primitive is known); it is not a two-sided tightness
+theorem. Keep the body's honest phrasing; avoid "tight" unqualified.
+
+---
+
+## 3. `work/semiprime-aks.md`
+
+### Theorem 2.1 (density dichotomy) — `[proved]` → **GAP: proof is wrong at the decisive case; conclusion salvageable via §3**
+This is the claim the coordinator flagged, and the worry is justified.
+
+**Statement:** no poly-time multiplicative test has uniform constant per-prime density `c ∈ (0,1)`;
+it is either `dens_p ≡ 1` (blind) or `p^{-Ω(1)}` (unsamplable).
+
+**The hole.** The proof computes `dens_p` as `gcd(d,p−1)/(p−1)` — the density of the **order-`gcd(d,p−1)`
+subgroup** `{a : a^d = 1}` (the *Fermat/liar* shape) — and then runs a Dirichlet argument: constant
+`dens_p = s/t` would force `t | (p−1)` for all `p`, which fails with density `1/φ(t)`. **This argument is
+false for the one case that matters, `t = 2`:** `2 | (p−1)` holds for *every* odd prime, so the Dirichlet
+obstruction does not fire. And there genuinely *is* a multiplicative test with constant density exactly
+`1/2` at every odd prime — **quadratic residuosity** (the pass set is the subgroup of squares, a union of
+one coset, satisfying the theorem's hypothesis), giving `passrate = 2^{−ω}`, which *does* grade ω. So QR
+is a direct counterexample to the stated conclusion of Theorem 2.1.
+
+The theorem's *statement* is nonetheless true, because QR is **not poly-time computable** inside `𝒪⁺`
+(testing "QR at every `p|N`" is the quadratic-residuosity problem = factoring-hard), and that
+poly-computability hypothesis is what actually excludes it. But **the proof of 2.1 never invokes
+poly-computability** — it tries to rule out constant density by Dirichlet, and that is the wrong
+mechanism. The note's own §3 supplies the correct reason (QR = `2^ω`-sparse / factoring-hard), and
+`aks_probe.py` confirms the split: Part B only ever tests the Fermat-subgroup shape and a *fixed large*
+`d`; the constant-`½` case is quarantined to Part C and defeated there by sparsity, not by Part B's
+dichotomy. The density formula in the code comment (lines 301–312) likewise silently assumes the
+order-`gcd(d,p−1)` subgroup shape.
+
+**Recommendation:** restate Theorem 2.1 so the dichotomy is "poly-computable multiplicative test ⇒
+`dens_p ≡ 1` or `p^{−Ω(1)}`, **the sole constant-density test being power-residuosity, which is excluded
+because it is not poly-computable (§3, the `2^ω`/QR wall)**," and delete or correct the Dirichlet step,
+which does not cover `t = 2`. Theorem 5.1 (the family-level strengthening) *depends on* 2.1 for its case
+(b), so it inherits the same caveat and should cite §3 for the constant-density sub-case.
+
+### §1.1 pass-rate identity; §3.1 (`2^ω` floor in the Fermat liar fraction) — `[proved]`/`[empirical]` → **SOUND**
+`log passrate = Σ_p log dens_p` (CRT) is correct; identifying the real-but-unsamplable ω-signal of the
+exact Fermat liar fraction with the `2^ω = #√1` floor is a nice, honest observation (explicitly labeled
+unsamplable). AUC 0.75–0.83 is correctly framed as "needs the factorization to compute, so not a
+poly-time ω-test." No objection.
+
+### Theorem 5.1 — **SOUND modulo the 2.1 caveat** (relabel case (b) as above).
+
+---
+
+## 4. `work/gcc.md`
+
+### Proposition 1.3 / Theorem 1 (modular blindness) — `[proved, model]` with conditional upgrades → **SOUND in the model; one wording imprecision**
+Theorem 1 (conditional-MI form, `I(L; p mod m | N mod y!) = 0`) holds in the uniform-prime/CRT model,
+and the BV-mean / GRH-full-law upgrades are correctly tabulated in §2.1. Honest.
+
+**Imprecision (not a gap):** the Prop 1.3 headline "L is **𝒢-measurable**, however the queries are
+chosen" overstates — the proof's own last line concludes `L ∈ σ(𝒮 ∪ 𝒢)` (it also depends on `N`'s
+*small* residues through the adaptive coefficients). Theorem 1 still goes through because, *after
+conditioning on `N mod y!`*, the residual dependence is `𝒢`-measurable and `𝒢 ⊥ (p mod m)` in the model.
+Recommend the headline read "`σ(𝒮∪𝒢)`-measurable; `𝒢`-measurable given the small residues," to match
+the proof.
+
+### §4 (statistical-GCC-given-`N` is vacuous ⇒ the operative GCC is computational/GGM) → **SOUND, valuable**
+Correct and clarifying: conditioning on `N` fixes `(p,q)`, so the information form is degenerate, and the
+real statement is computational indistinguishability. Good catch by that worker.
+
+### §5 Theorem 2 (restricted computational GCC) — `[proved, modulo §2.1 input]` → **SOUND (honest)**; the consistency⇒gcd reduction is correctly left as `[conjecture]`.
+
+---
+
+## 5. `work/gcc-archimedean.md`
+
+### Proposition 4.1 (`ω_big ≤ 4d`) — `[proved, deterministic]` → **SOUND**
+The pigeonhole (`z^k < ∏ r_i ≤ |f(N)| ≤ C·N^d ⇒ k < 4d`) is correct and deterministic; numerics show
+`≤ 3` for `d=1`, consistent. The coordinator's worry about "the ≤4 large-prime-bits pigeonhole" is
+**unfounded for the bound itself** — the pigeonhole is fine. The problem is what is built on top of it:
+
+### Corollary 4.2 ("unconditional `I(ω_{>y}; b | log N) = O(1)` bits") — `[proved, unconditional]` → **GAP: overclaims; only the mean channel is unconditional**
+Theorem A establishes **mean-blindness**: `E[ω_mid | b] = E[ω_mid] + o(1)`. **Mean-blindness does not
+bound mutual information.** `b` could leave the conditional mean of `ω_mid` fixed while shifting its
+higher moments (variance/tails), and `I(ω_mid; b | log N)` would then be nonzero; `ω_mid ~ Poisson(log
+log z)` has entropy `→ ∞`, so nothing in Theorem A caps `I(ω_mid; b)` by `O(1)`. The chain-rule bound
+`I(ω_{>y}; b) ≤ I(ω_mid; b) + H(ω_big)` gives `H(ω_big) ≤ log(4d+1) = O(1)` **unconditionally** (that part
+is fine, via Prop 4.1), but the `ω_mid` term is controlled only *in the mean*, and the full
+`I(ω_mid; b) = o(1)` is exactly what needs the CRT model or GRH (Theorem B / Cor 4.3). The numerics
+measure only correlation/AUC — the mean/linear channel — consistent with Theorem A, **not** with an MI
+cap.
+
+**Recommendation:** change the summary bullet and Cor 4.2 from "unconditionally the Archimedean leak is
+`O(1)` bits of mutual information" to the two honest unconditional facts: (i) **mean-blindness** (Thm A:
+no threshold/linear statistic beats `1/2 + o(1)`), and (ii) the Archimedean-sensitive part is confined to
+`≤ 4d` bits, so `H(ω_big) = O(1)`. The `O(1)`-bit *mutual-information* cap belongs under GRH/model (Thm B),
+not under "[proved, unconditional]."
+
+### Theorem A (mean-blindness of the bulk) — `[proved, unconditional modulo BV]` → **SOUND (as a mean statement)**
+The convolution + BV-in-long-sub-bands argument supports the **mean** claim and the "BV for primes only"
+sharpening over `gcc.md`'s "BV-for-semiprimes." Fine *as long as it is read as a mean statement* — see
+Cor 4.2 above for the over-extension.
+
+### Theorem B / Cor 4.3 (full-law blindness) — `[proved, GRH (+ model/EK-in-sub-bands)]` → **SOUND (honest)**
+Correctly conditional; §7 is admirably explicit that the single-large-modulus obstruction is genuine
+GRH territory that MR / log-Chowla do **not** remove. Good.
+
+### Framing "the Archimedean coordinate is **closed**" → **labeling**
+"Closed" is accurate only at the GRH+EK level; unconditionally the honest word is "mean-blind, with the
+residual confined to `O(1)` entropy." The body says this; the headline/§9 "closed … fully blind" should
+inherit the hedge.
+
+---
+
+## 6. `work/oracle-separation.md`
+
+### §2 Dichotomy (Lemma 2.1, Cor 2.2) — `[proved]` → **SOUND / KNOWN**
+`p|N ⇒ f(N) ≡ f(0) (mod p)` is textbook (the note says so); the dichotomy "free factor or coprime
+query" is correct and the right first move. Fine.
+
+### §3 Observation 3.1 (ω is a fixed function, not a settable oracle) — `[proved]` → **SOUND**
+This is the claim that was correctly **narrowed in PR #10**, and the current text is honest: it rules out
+only the "vary ω adversarially" (BGS) template and explicitly says it does **not** forbid relativized
+models — one of which §5 then uses. Good; no residual overclaim.
+
+### §5 Theorem 5.1 (generic-ring count oracle is simulable) — `[proved, representation-oblivious caveat]` → **SOUND**
+Same lineage and same honest caveat as unified-barrier Theorem G (and inherits the same
+sketch-vs-complete nuance of finding 1 — it is the count-oracle instance of that argument). The caveat
+is stated plainly. Fine.
+
+### §6 (converse: SEMIPRIME vs ω∈P) — `[proved implications + honest non-implications]` → **SOUND**
+Forward implications correct; backward correctly stated as open with a structural reason. Honest.
+
+---
+
+## 7. Cross-cutting observations
+
+- **The dependency stack.** `unified-barrier` (OCC) → `jacobi-escape` (3 hatches) → `gcc` (modular) →
+  `gcc-archimedean` (Archimedean) → "only gate left = §5 consistency⇒gcd." Each link is individually
+  honest in its body, but the *compounded* top-line claim ("bare ω-oracle ⇏ FACTOR, modulo one algebraic
+  reduction") is true only under **CRT-model ∨ (GRH + BV-for-semiprimes + Erdős–Kac-in-sub-bands)** *and*
+  OCC's adaptive clause *and* the still-open §5 reduction. A reader skimming summaries could mistake the
+  program for nearly complete. The strongest **unconditional** statements across all six docs are: the §2
+  coprimality dichotomy; generic-ring simulability (§5 / Thm G, modulo the degree analysis); mean-blindness
+  of the modular and Archimedean bulks (BV); and the deterministic `≤4d`-bit / `O(1)`-entropy confinement.
+  Everything stronger is model- or GRH- or OCC-conditional. Recommend the memory/triage top-line say
+  exactly that.
+
+- **"mean-blind" is being used where "blind" is claimed.** Findings 3 and 5 are the same species of error:
+  a mean/linear-channel result (Theorem A; the AUC probes) is promoted to an information-theoretic one.
+  The numerics throughout measure correlation and AUC — they test the *mean/linear* channel and cannot
+  certify mutual-information blindness. This is worth a standing caveat for future rounds: AUC ≈ 0.5 is
+  evidence against a *linear* leak, not a proof of independence.
+
+- **Prior art is handled well.** Aggarwal–Maurer, Jager–Schwenk, Shoup, Boneh–Venkatesan, Erdős–Kac,
+  Bombieri–Vinogradov, Goldwasser–Micali, Bach, Adleman–McCurley are cited where used, and the novel
+  content is correctly scoped to the *framing* (the model `𝒪`, the two-coordinate decomposition, the
+  three-hatch reading). `known.md` §3.3's "bare count ⇒ factoring is open" is the correct anchor and the
+  docs respect it.
+
+- **No counterexample found to any *stated* theorem** (QR is a counterexample to Theorem 2.1's stated
+  *conclusion* read without its poly-computability hypothesis, and to its *proof*, but not to the fully
+  hypothesized statement). The numerics I inspected are honest: ground-truth factorization is used only to
+  build/label inputs, size-leak controls are in place, and positive controls fire.
+
+---
+
+## 8. Recommended label fixes (made in this PR)
+
+Minimal, clearly-tagged `[Referee note, PR …]` inserts — not rewrites — so author provenance is kept:
+
+1. `unified-barrier.md` Theorem G: note that the proof follows the Aggarwal–Maurer generic-ring analysis
+   (degree/Schwartz–Zippel quantification) and that the bracketed `N|v` divergence is the `𝒪⁺` IDZ hatch,
+   empty in `𝒪_gen`.
+2. `semiprime-aks.md` Theorem 2.1: note that the Dirichlet step does not cover the `t=2`/power-residue
+   case; the constant-`½` test (quadratic residuosity) is excluded by poly-incomputability (§3), not by
+   the density argument.
+3. `gcc-archimedean.md` Corollary 4.2: note that the unconditional content is mean-blindness (Thm A) plus
+   `H(ω_big)=O(1)`; the `O(1)`-bit *mutual-information* cap requires the model/GRH (Thm B).
+4. `gcc.md` Prop 1.3: note that `L` is `σ(𝒮∪𝒢)`-measurable (the proof's own conclusion); the headline
+   `𝒢`-measurability holds after conditioning on the small residues.
+
+These do not change any theorem's mathematics; they align the labels with what the proofs establish.
+
+---
+
+*Audited at `main` = `b1a7f41`. Numerics inspected: `work/semiprime-aks/aks_probe.py`,
+`work/gcc-archimedean/archimedean_probe.py`, `work/unified-barrier/split_or_blind.py` (Parts 1–2 as
+described). Cross-refs: `literature/known.md` §§2,3.3,6,8; `literature/triage.md`.*
