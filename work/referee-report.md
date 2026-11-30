@@ -262,3 +262,98 @@ These do not change any theorem's mathematics; they align the labels with what t
 *Audited at `main` = `b1a7f41`. Numerics inspected: `work/semiprime-aks/aks_probe.py`,
 `work/gcc-archimedean/archimedean_probe.py`, `work/unified-barrier/split_or_blind.py` (Parts 1–2 as
 described). Cross-refs: `literature/known.md` §§2,3.3,6,8; `literature/triage.md`.*
+
+---
+
+# Addendum (round 6) — `work/consistency-gate.md` (PR #25)
+
+Audited at `main` = `4d90d9b`. Probe `work/consistency-gate/refine_probe.py` re-run (400 samples);
+claims (1)–(4) reproduced exactly. This doc claims to close the one gate my main report named as
+load-bearing (the §5 consistency⇒gcd reduction). **It is the most honest doc in the set** — it tags every
+import, carries the hypothesis ledger explicitly, and *cites this referee report* where it declines to lean
+on `unified-barrier` Thm G or the `gcc-archimedean` Cor 4.2 MI cap. My verdict is largely positive, with
+one scope finding.
+
+### Theorem 1 (Consistency Gate) — `[proved, unconditional]` → **SOUND**
+The insight is correct and clean: over a coprime base `B` with incidence matrix `M`, the true large
+transcript is `M·(ω(b))` and the base simulator outputs `M·(ω̂(b))`; every multiplicative-consistency
+relation a distinguisher can derive is a linear functional annihilating `colspace(M)`, so **both** vectors
+satisfy it identically, for *any* per-atom values. Consistency is thus an algebraic invariant of `M`, not a
+distribution to be matched, and `M`/`B` cost one `gcd`-only factor refinement (Bach–Driscoll–Shallit /
+Bernstein) — **no hard integer is factored**. Probe (2)–(3) confirm: base simulator respects
+`ω(N²−1)=ω(N−1)+ω(N+1)` 400/400, naive per-query simulator fails 322/400. The online-splitting lemma
+(Poisson thinning preserves the committed sum under adaptive refinement) is correct **for consistency**,
+since thinning preserves sums by construction regardless of the marginal law. No objection.
+
+### §0 correction of `gcc.md` §5 — **SOUND and sharp**
+The doc catches a real error in the prior program: `gcc.md` §5 claimed a forced large-prime coincidence
+between two coprime-to-`N` queries "is a `gcd` witness," i.e. factors `N`. It does not — the shared prime
+`r` divides `gcd(f_i(N),f_j(N))` but is **coprime to `N`** (both queries are coprime to `N` by the §2
+dichotomy), so `gcd(·,N)=1`: the coincidence factors *the queries*, which is factoring-irrelevant for `N`.
+The correct closure is the dual: the coincidence is never *secret* (gcd on explicit integers exposes it),
+which is all the simulator needs. Probe (1): 1995/1995 forced coincidences coprime to `N`, 0 witnesses for
+`N`. This is a correct, well-isolated fix to a genuine miscalibration — good adversarial self-correction by
+the program.
+
+### Corollary 2 (genericity WLOG) — `[proved, modulo imports]` → **SOUND modulo the imported faithfulness**
+The coprime base is pairwise coprime, so trivially multiplicatively generic; the reduction `general ⟶
+generic` is `v_true = M·(ω(b))`, `v_sim = M·(ω̂(b))`, with `(ω(b)) ≈_c (ω̂(b))` imported from `gcc.md`
+Thm 2 / `gcc-arch.md` Thm C and `M` an efficient post-processing. In the CRT model the per-atom `(ω(b))`
+really are jointly independent (each prime `r` divides at most one atom, and `N mod r` is independent across
+`r`), so importing "independent fresh samples are faithful" is legitimate. Sound at the model/analytic
+level of its dependencies.
+
+### Theorem 3 (assembled, bare ω-oracle ⇏ factoring) — `[assembled, conditional]` → **SOUND labeling; see H0 finding**
+The hypothesis ledger (H0 polynomial-query model; H1 GRH; H2 BV; H3 EK-in-sub-bands) and the proof-map
+table are honest, and the §4 disclaimer correctly states the unconditional residue is **mean-blindness +
+`≤4d`-bit confinement, not a mutual-information cap** (adopting my Cor 4.2 finding, with the nonlinear
+distinguisher on the `≤4d` bits explicitly not ruled out). Correctly labeled.
+
+### **Finding — H0 is constitutive, not one of four co-equal hypotheses; §5 overclaims the complement**
+The coordinator asked whether H0 carries more weight than stated. **It does.** H0 (every query is a
+polynomial `f_i(N)`) is not an auxiliary analytic input like H1–H3 — it *defines the entire object* the
+rest reasons about. The whole machine (residue-measurability, `gcc.md` Lemma 1.2 / Prop 1.3, "atoms are
+residue-defined," the coprime-base argument) is **vacuous** without it: it all rests on `r | f_i(N) ⟺
+N mod r ∈ Roots(f_i mod r)`, which holds only for polynomial `f_i`. Listing H0 flat alongside H1–H3 and
+calling the conditionality "entirely inherited" understates that H0 is where the model's reach is set.
+
+More pointedly, §5's claim that the **non-polynomial complement** is "handled separately and is **not**
+re-opened by this document" does not hold up as written. The full oracle model (`oracle-separation.md` §0)
+lets the adversary write **any** explicit `poly(n)`-bit integer `Q` — including integers formed by
+digit/representation access (`RED`), not just polynomial images of `N`. §5 defers these to the
+`jacobi-escape.md` hatch analysis — but that analysis answers a *different* question: "can `RED`/`IDZ`
+primitives **compute** ω?" (no — congruence / prime-symmetric only). It does **not** address "can an
+adversary **holding an ω-oracle** issue non-polynomial (`RED`-formed) integer queries and factor?" A
+non-polynomial query is not residue-measurable, so neither the blindness machinery (needs H0) nor the hatch
+analysis (about computing ω, not about oracle queries) covers it. So the complement of H0 is **not** closed
+by this document or its cited dependencies in the oracle setting.
+
+The top-line "Net" (§7) is correctly hedged to "**polynomial-query adversaries**," and Theorem 3's
+statement includes H0 — so nothing is literally false. The overclaim is §5's framing that the only
+remaining door is a hypothetical hatch-4: in fact the *general-integer-query* adversary of
+`oracle-separation.md` §0 remains outside the result, and bridging that is a separate open problem, not the
+same thing the hatch analysis settled. **Recommendation:** restate §5's complement bullet so it says the
+non-polynomial-query case is *open in the oracle setting*, not "handled / not re-opened"; and flag H0 as
+the model-defining hypothesis, distinct in kind from H1–H3.
+
+### Minor — the EK marginal proxy is mis-parametrized (flagged, worth sharpening)
+The base simulator draws `ω̂(b) ~ Poisson(loglog b − loglog y)`. Because `ω` is **additive** over coprime
+products while `loglog` is **not** (`loglog(b₁b₂) ≠ loglog b₁ + loglog b₂`), this proxy is internally
+inconsistent with the very additivity Theorem 1 relies on; the correct parameter is the **additive
+prime-range measure** `Σ_{y<r≤·} 1/r`, not `loglog` of the integer value. Probe (4) shows the symptom: true
+atom `ω` is **mean 1.500, sd 0.570** (sub-Poisson), proxy is **mean 1.315, sd 1.087** (over-dispersed) —
+off in both moments. This does **not** touch Theorem 1 (consistency needs only exact sum-preservation,
+which thinning gives), but it means "the standard EK proxy" is not yet a faithful marginal; faithfulness is
+anyway imported as H3. The doc flags it as "proxy crudeness"; recommend naming the fix (additive measure).
+
+### Verdict on PR #25
+Theorem 1 and the §5 correction are **sound and are real progress** — the last *algebraic* gate is
+genuinely discharged for polynomial queries, and a prior miscalibration is fixed. The doc's honesty
+(importing caveats, adopting the referee's MI finding) is a model for the others. The one correction: H0 is
+constitutive and the non-polynomial-query complement is **open in the oracle setting**, not closed — §5
+should say so. With that relabel, "bare ω-oracle ⇏ factoring" stands precisely as: *proved for
+polynomial-query adversaries, modulo {GRH, BV, EK-in-sub-bands}; open for general-integer-query
+adversaries.*
+
+*Addendum audited at `main` = `4d90d9b`; probe `work/consistency-gate/refine_probe.py` re-run (400
+samples, reproduced).*

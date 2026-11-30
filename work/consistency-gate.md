@@ -170,6 +170,13 @@ After Theorem 1, the base simulator's **only** remaining obligation is that the 
   (Lemmas 1.2–1.3); their `ω`-law is Erdős–Kac for divisors of `f(N)`. **[conditional: `gcc-archimedean.md`
   Thm B's EK-in-sub-bands input.]** The base simulator draws `\hatω(b) ~ \mathrm{Poisson}(\log\log b -
   \log\log y)` (Mertens mean of the `>y` part), the standard EK proxy.
+  > **[Referee note, PR #27].** This proxy is mis-parametrized: omega is **additive** over coprime products
+  > but loglog is **not** (loglog(b1*b2) != loglog b1 + loglog b2), so Poisson(loglog b - loglog y) is
+  > inconsistent with the additivity Theorem 1 relies on. The faithful parameter is the **additive
+  > prime-range measure** `Σ_{y<r≤·} 1/r`, not loglog of the integer value. §6 (4) shows the symptom (true
+  > atom omega: mean 1.50, sd 0.57; proxy: mean 1.32, sd 1.09 — off in both moments). It does **not** affect
+  > Theorem 1 (consistency needs only exact sum-preservation, which thinning gives); the marginal
+  > faithfulness is anyway imported as H3.
 - **(joint)** the `(\hatω(b))` are jointly faithful. The atoms are **pairwise coprime**, so for each
   modulus `r` their divisibility events are **mutually exclusive** (disjoint `E_b(r)`), and across `r` the
   residues `N \bmod r` are CRT-quasi-independent. This is **exactly** the multiplicatively-generic
@@ -305,6 +312,20 @@ So the honest headline is: **within the algebraic model, the bare-`ω`-oracle se
 the analytic inputs H1–H3** (the Consistency Gate was the last *algebraic* gap); passage to the full
 representation model rests on the separately-established blindness of the `O_rep` primitives, whose only
 open door is a hypothetical hatch-4 that no known method provides.
+
+> **[Referee note, PR #27].** Two corrections to this section's framing. (1) **H0 is constitutive, not an
+> auxiliary input.** Unlike H1–H3, H0 *defines the object* the whole analysis reasons about: residue-
+> measurability (`gcc.md` Lemma 1.2 / Prop 1.3) and the coprime-base argument are **vacuous** for a
+> non-polynomial query. Listing H0 flat with H1–H3 and calling Theorem 3's conditionality "entirely
+> inherited" understates this. (2) The **non-polynomial complement is open in the oracle setting, not
+> "handled / not re-opened."** The full model (`oracle-separation.md` §0) lets the adversary write *any*
+> explicit integer `Q`, including `RED`/digit-formed integers. The `jacobi-escape.md` hatch analysis cited
+> here answers "can `RED`/`IDZ` **compute** ω?" (no) — a *different* question from "can an adversary
+> **holding an ω-oracle** query ω of non-polynomial integers and factor?" A non-polynomial query is not
+> residue-measurable, so neither the blindness machinery (needs H0) nor the hatch analysis covers it. The
+> honest status: Theorem 3 is proved for **polynomial-query** adversaries modulo {H1,H2,H3}; the
+> general-integer-query adversary remains **open**, and bridging it is a separate problem, not the one the
+> hatch analysis settled. (The §7 "Net" already hedges correctly to "polynomial-query adversaries.")
 
 ---
 
