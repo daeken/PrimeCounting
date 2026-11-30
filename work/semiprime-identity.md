@@ -43,7 +43,11 @@ REVIEW_CHECKLIST.md: [proved], [proved, restricted model: …], [conditional on 
   reciprocity descents for complete sums). §6 states the precise target an identity would have to hit.
 - This settles `ideas/semiprime-round.md` **S6** inside the fixed-shape model and answers S6's audit
   flag. Miller–Rabin separates Ω = 1 from Ω ≥ 2 without zero divisors because of the isolated zero,
-  and that mechanism provably stops at Ω = 1.
+  and that mechanism provably stops at Ω = 1. It is also the fixed-size case of the "generic-exponent
+  lower bound" that `ideas/rerun-algebraic.md` C2(a) asks for. It extends the known-exponent wall of
+  `ideas/rerun-fourier.md` F10 (identities α^{E(N)} = σ(α) for all α) to arbitrary fixed-shape tests
+  with fixed constants, Jacobi outputs and Boolean combinations. Both idea files landed on main while
+  this work was running.
 
 **What Theorem 1 does not say (C15).** The fixed-shape model computes primality and N mod M but not
 the top bit of N, and the fooling pairs differ enormously in size. The theorem is about the reach of
@@ -365,8 +369,10 @@ Semiprimes passing several bases include 721801 = 601·1201 (4 bases). By Korsel
 number pq would need p − 1 | q − 1 and q − 1 | p − 1, so p = q. The *growing* family therefore
 accepts only primes and numbers with Ω ≥ 3. This is checklist C14 in action. A conjunction whose
 length grows with N can carry count information that Theorem 1 rules out for any fixed conjunction.
-Two things keep this from being an algorithm: the family has exponential length, and its
-one-sidedness points the wrong way (it rejects all semiprimes but also almost all 3-almost-primes).
+This is not an algorithm for SEMIPRIME. Testing the Korselt condition is easy: it says a subgroup
+is everything, so random bases decide it with one-sided error (`ideas/rerun-algebraic.md` C16). But
+its one-sidedness points the wrong way. It rejects every semiprime, and it also rejects almost every
+3-almost-prime, because it holds only on a sparse set.
 
 ## 6. Escape routes: what an AKS-style semiprime identity would have to do
 
@@ -378,9 +384,16 @@ one-sidedness points the wrong way (it rejects all semiprimes but also almost al
    is visible only as an exponent, i.e. through m mod (p^d − 1) and Frobenius twists. Once d ≥ 2 and
    the factors are balanced, m < p^d − 1, so nothing is lost information-theoretically. What's
    missing is any known algebraic test of "m is prime" phrased in characteristic p. [heuristic
-   framing, not a barrier]
-2. **Growing conjunctions (Korselt).** §5.4. The open problem is a poly-size family with Korselt-type
-   one-sidedness in the useful direction: accept every semiprime and reject every Ω ≥ 3. I have no
+   framing, not a barrier] This is the cross-characteristic primality problem (XCP) of
+   `ideas/rerun-algebraic.md` F2/C2; the introspection form of the local verdict is `frobenius.md`
+   Thm 3. Guess-indexed families, which try every twist m mod r or every pair (p mod r, q mod r), are
+   growing-shape. By `ideas/rerun-algebraic.md` F3, a passing set that depends on p mod r leaks
+   residues and factors N, so a useful family needs a guess-independent passing set.
+2. **Growing conjunctions (Korselt).** §5.4. Subgroup-fullness conditions like Korselt are
+   Lagrange-testable, but they hold only on sparse sets (`ideas/rerun-algebraic.md` C16, which calls
+   this the coverage problem). Its probe P9 shows that mixed tori accept twin-prime semiprimes, so the
+   one-sidedness has to be proved family by family. The open problem is a family with one-sidedness
+   in the useful direction: accept every semiprime and reject a dense set of Ω ≥ 3. I have no
    candidate.
 3. **Non-algebraic primitives.** Integer representatives (e.g. 2^{(3^N mod N)}), reciprocity
    descents, size and lattices. The live versions are `ideas/semiprime-round.md` S1 (complete sums;
@@ -388,12 +401,10 @@ one-sidedness points the wrong way (it rejects all semiprimes but also almost al
    theory), S5 (lattices) and S9 (Euclid-computable functions). Theorem 1 doesn't constrain any of
    them.
 4. **Random bases.** Pass rates over random a ∈ Z/N are products of local densities; see the
-   restricted density dichotomy in `semiprime-aks.md`. One small fact for the record: the Fermat liar
-   group {a : a^{N−1} = 1} of a squarefree semiprime pq is isomorphic to (Z/g)² with
-   g = gcd(p − 1, q − 1), because gcd(pq − 1, p − 1) = gcd(q − 1, p − 1). So its order is always a
-   perfect square, while for three primes it is ∏ gcd(N − 1, pᵢ − 1), which is typically not a
-   square. That is information, not computation: liars have density g²/φ(N), which is negligible
-   for balanced N.
+   restricted density dichotomy in `semiprime-aks.md`. The Fermat liar group of a squarefree
+   semiprime pq is (Z/g)² with g = gcd(p − 1, q − 1), so the liar count is always a perfect square
+   (`ideas/rerun-algebraic.md` C12). That is information, not computation: liars have density
+   g²/φ(N), which is negligible for balanced N.
 5. **Elliptic curves and abelian varieties.** §4: conditional fooling pairs, plus the unconditional
    single-point Proposition 2. Multi-point EC programs and higher-dimensional abelian varieties are
    not covered.
@@ -420,6 +431,14 @@ one-sidedness points the wrong way (it rejects all semiprimes but also almost al
     only for fixed shape.
   - `semiprime-aks.md` Thm 2.1 (restricted to multiplicative pass-rate tests) is about random-base
     pass rates. Theorem 1 is about deterministic fixed constants.
+  - `ideas/rerun-fourier.md` F10 proves that an identity α^{E(N)} = σ(α) for *all* α holding on
+    every semiprime gives a computable multiple of λ and hence factoring. That is the universally
+    quantified case (Remark 2.3). Theorem 1 covers fixed constants instead, and adds Jacobi outputs
+    and Boolean combinations.
+  - `ideas/rerun-algebraic.md` F4 (a group order that is a fixed polynomial in N must be a monomial)
+    uses the same "fix p, vary the cofactor over primes" move as Corollary 1. C2(a) there asks for
+    exactly this kind of in-model lower bound, with the same C15 caveat. Theorem 1 gives it for
+    fixed-size programs; the poly-size version is §6.1.
   - `jacobi-escape.md`'s hatch 3 ("IDZ reads only prime-symmetric predicates") was withdrawn as
     stated (C14). Theorem 1 is a correct restricted version of the same intuition: a fixed-shape zero
     test sees the cofactor only through its residue class, apart from the finite part of the zero set.
