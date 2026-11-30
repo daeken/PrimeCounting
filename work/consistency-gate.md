@@ -170,7 +170,7 @@ After Theorem 1, the base simulator's **only** remaining obligation is that the 
   (Lemmas 1.2–1.3); their `ω`-law is Erdős–Kac for divisors of `f(N)`. **[conditional: `gcc-archimedean.md`
   Thm B's EK-in-sub-bands input.]** The base simulator draws `\hatω(b) ~ \mathrm{Poisson}(\log\log b -
   \log\log y)` (Mertens mean of the `>y` part), the standard EK proxy.
-  > **[Referee note, PR #26].** This proxy is mis-parametrized: omega is **additive** over coprime products
+  > **[Referee note, PR #27].** This proxy is mis-parametrized: omega is **additive** over coprime products
   > but loglog is **not** (loglog(b1*b2) != loglog b1 + loglog b2), so Poisson(loglog b - loglog y) is
   > inconsistent with the additivity Theorem 1 relies on. The faithful parameter is the **additive
   > prime-range measure** `Σ_{y<r≤·} 1/r`, not loglog of the integer value. §6 (4) shows the symptom (true
@@ -313,7 +313,7 @@ the analytic inputs H1–H3** (the Consistency Gate was the last *algebraic* gap
 representation model rests on the separately-established blindness of the `O_rep` primitives, whose only
 open door is a hypothetical hatch-4 that no known method provides.
 
-> **[Referee note, PR #26].** Two corrections to this section's framing. (1) **H0 is constitutive, not an
+> **[Referee note, PR #27].** Two corrections to this section's framing. (1) **H0 is constitutive, not an
 > auxiliary input.** Unlike H1–H3, H0 *defines the object* the whole analysis reasons about: residue-
 > measurability (`gcc.md` Lemma 1.2 / Prop 1.3) and the coprime-base argument are **vacuous** for a
 > non-polynomial query. Listing H0 flat with H1–H3 and calling Theorem 3's conditionality "entirely
