@@ -4,7 +4,7 @@
 permutation-sign work (PR #49), the geometry and dynamics rerun (`ideas/rerun-geometry.md`, PR #50),
 the survey of representations of multiplication (PR #51), the growing-shape identity work (PR #52),
 the complexity-lens rerun (`ideas/rerun-complexity.md`, PR #53) and the Dickson-sign work (PR #54), and
-corrected by an independent referee of PRs #49 and #51–#54 (`audit/referee-2026-11-30b.md`, PR #REF).
+corrected by an independent referee of PRs #49 and #51–#54 (`audit/referee-2026-11-30b.md`, PR #55).
 This version replaces the synthesis at `e75ea97`.*
 
 > **Status.** An external review and an independent audit
@@ -101,7 +101,7 @@ This version replaces the synthesis at `e75ea97`.*
 > the signs is a hidden-quadratic-field problem with no known classical method. Whether the oracle factors
 > N, and whether it detects square factors, stay open (§1, §3.4, §6.3).
 >
-> **Referee round (PR #REF, [`audit/referee-2026-11-30b.md`](audit/referee-2026-11-30b.md)).** An
+> **Referee round (PR #55, [`audit/referee-2026-11-30b.md`](audit/referee-2026-11-30b.md)).** An
 > independent referee re-derived the proofs of PRs #49 and #51–#54 and checked them with 31 new numerical
 > tests. Every theorem with a complete proof stands, except that Dickson Cor 3.3(c) needed a caveat.
 > Several summary sentences did not stand, and are corrected here and in the notes. Balanced moduli can
@@ -988,7 +988,7 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 `ideas/rerun-geometry.md` (PR #50); `work/multiplication-representations.md` (PR #51);
 `work/growing-identity.md` (PR #52); `ideas/rerun-complexity.md` (PR #53);
 `work/dickson-signs.md` (PR #54); and the referee report on PRs #49 and #51–#54,
-[`audit/referee-2026-11-30b.md`](audit/referee-2026-11-30b.md) (PR #REF).*
+[`audit/referee-2026-11-30b.md`](audit/referee-2026-11-30b.md) (PR #55).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate
