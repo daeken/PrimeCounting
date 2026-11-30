@@ -297,17 +297,33 @@ The structural results boxing it in:
     unconditional]** (numerics: 400 semiprimes, 1995 forced coincidences, 100% coprime to
     $N$, 0 factors).
 
-> **Theorem (bare $\omega$-oracle $\not\Rightarrow$ FACTOR).** Over the algebraic query
-> model, a bare $\omega$-oracle does not yield poly-time factoring — equivalently,
-> $\omega\in\mathrm P\Rightarrow$ FACTOR$\in\mathrm P$ **fails** in that model. The
-> algebraic rows (dichotomy, consistency gate, factor refinement, genericity) are
-> **unconditional**; the two blindness coordinates carry the conditionality.
-> **[conditional on the stack: (H0) algebraic/polynomial model; (H1) GRH for a single large
-> modulus; (H2) Bombieri–Vinogradov; (H3) Erdős–Kac for $f(pq)$ in sub-bands].**
+> **Theorem (bare $\omega$-oracle $\not\Rightarrow$ FACTOR, for polynomial-query
+> adversaries).** Against an adversary whose every oracle query is a polynomial $f_i(N)$, a
+> bare $\omega$-oracle does not yield poly-time factoring: $\omega\in\mathrm P\Rightarrow$
+> FACTOR$\in\mathrm P$ **fails** in that model. The algebraic rows (dichotomy, consistency
+> gate, factor refinement, genericity) are **unconditional**; the two blindness coordinates
+> carry the conditionality.
+> **[conditional on {(H1) GRH for a single large modulus; (H2) Bombieri–Vinogradov;
+> (H3) Erdős–Kac for $f(pq)$ in sub-bands}].**
+>
+> **(H0) is constitutive, not a peer hypothesis** (referee addendum, PR #27). The
+> restriction "every query is a polynomial $f_i(N)$" *defines the object the argument
+> reasons about* — residue-measurability and the whole coprime-base argument are **vacuous**
+> for a non-polynomial query — so it stands apart from the analytic hypotheses H1–H3 rather
+> than alongside them. **The general-integer-query case is open** in the oracle setting:
+> `oracle-separation.md` §0's full model permits arbitrary explicit-integer (digit-/RED-formed)
+> queries, which are not residue-measurable and are covered by neither the blindness
+> machinery nor the three-hatch analysis. (The hatch analysis answers "can RED/IDZ *compute*
+> $\omega$?" — a *different* question from "can an adversary *holding* an $\omega$-oracle
+> issue non-polynomial integer queries and factor?") So the honest statement is: **proved
+> for polynomial-query adversaries modulo {GRH, BV, EK-in-sub-bands}; open for
+> general-integer-query adversaries.**
 
 **Honest reading of the stack — the referee's most important correction.** The compounded
-top-line ("bare $\omega$-oracle $\not\Rightarrow$ FACTOR") is true only under
-**CRT-model $\lor$ (GRH + BV + Erdős–Kac-in-sub-bands)**. The strongest *unconditional*
+top-line ("bare $\omega$-oracle $\not\Rightarrow$ FACTOR") is true only for
+**polynomial-query adversaries** (H0 defines that class; the general-integer-query case is
+open — §4.3) and only under **CRT-model $\lor$ (GRH + BV + Erdős–Kac-in-sub-bands)**. The
+strongest *unconditional*
 statements are weaker and must not be inflated:
 - the coprimality dichotomy and consistency gate (algebraic, unconditional);
 - generic-ring simulability of a count oracle (modulo the degree analysis);
@@ -366,7 +382,10 @@ be both real and RSA-safe.
    short-interval result removes — and to **make (H3) Erdős–Kac-in-sub-bands rigorous**. A
    clean *no* (counts are strictly weaker than factoring) would place the project's target
    *below* factoring and strongly support "$\omega\in\mathrm P$ is plausible and
-   RSA-safe." *(Highest value; the algebraic half is done.)*
+   RSA-safe." The separation is currently established only for **polynomial-query
+   adversaries**; **extending it to the full general-integer-query model** (digit-/RED-formed
+   queries, not residue-measurable) is itself open and is the prerequisite step. *(Highest
+   value; the algebraic half is done.)*
 
 2. **Discharge the OCC adaptive-schedule clause.** The sole remaining gap in the
    $\mathcal O_{\mathrm{rep}}$ barrier (and in the $\mathcal O^+$ adaptive decision) is
@@ -411,9 +430,9 @@ that it hasn't. What it has produced is:
   log-scale, rank/spectral, class-group, sparsity, proof-complexity — fails, each reduced
   to either factoring or $\omega$-blindness, with prior art correctly credited;
 - one genuinely new conditional structural result — **a bare $\omega$-oracle does not factor
-  $N$** over an algebraic model, now with an unconditional algebraic spine and a named
-  analytic hypothesis stack (GRH + BV + EK-in-sub-bands) — which, if completed, places the
-  target *below* factoring;
+  $N$ against polynomial-query adversaries**, with an unconditional algebraic spine and a
+  named analytic hypothesis stack (GRH + BV + EK-in-sub-bands); the general-integer-query
+  case is open — which, if completed both ways, places the target *below* factoring;
 - a precise guard-rail: **any winning algorithm must either factor (hence break RSA, if
   unconditional) or use a primitive no one has exhibited.**
 
