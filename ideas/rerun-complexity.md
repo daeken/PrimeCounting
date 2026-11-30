@@ -1,5 +1,7 @@
 # Rerun ideation, complexity lens: SEMIPRIME and almost-primality
 
+> **Referee 2026-11-30b** ([referee report](../audit/referee-2026-11-30b.md) §4). K1a's identity, K1c, K2, K3's kernel sizes and K6 stand (checked). **"ω ≤ QR" is withdrawn as stated:** the algorithms of K1a and K1b decide [ω ≤ k] with 2^{O(k)}·poly(n) queries, and reading ω itself takes about 2^ω samples, superpolynomial when ω ≫ log n. For SEMIPRIME nothing changes: [ω = 2] takes O(1) queries, and SEMIPRIME ≤ QR + SQUAREFREE stands. **K1d is vacuous as worded:** every N with gcd(N, φ(N)) = 1 is squarefree. What it proves is that NR decides membership in that slice (given Bach), a one-sided squarefreeness certificate that misses pq with q ∣ p − 1. SEMIPRIME ∈ SZK remains a sketch with likely prior art.
+
 *Idea generator, 2026-11-30. Lens: complexity theory (derandomization, SZK and interactive proofs,
 proof complexity and feasible interpolation, algebraic circuits and identity testing,
 quantum-to-classical dequantization). Part A was written before reading `ideas/`, `SYNTHESIS.md`
@@ -118,7 +120,7 @@ All arrows are polynomial-time reductions to oracles, so they are upper bounds. 
 oracle "is a a square mod N?", with no square roots returned. NR is "is a an N-th power mod N?". It
 is known that QR reduces to factoring and that the converse is open (checklist C18).
 
-**K1a. ω ≤_BPP QR. [proved, elementary; implicit in W4 and W11; probably folklore]** For odd N that
+**K1a. ω ≤_BPP QR. [proved, elementary; implicit in W4 and W11; probably folklore]** *[Referee 2026-11-30b: proved for [ω ≤ k] with 2^{O(k)} queries; the function ω needs about 2^ω queries this way.]* For odd N that
 is not a perfect square, the Legendre vector (a/p₁, …, a/p_ω) of a uniform unit is uniform on
 {±1}^ω, QR(a) means all entries are +1, and Jacobi(a/N) = ∏(a/pᵢ)^{eᵢ} is a non-trivial character
 of that vector. So P(QR | Jacobi = +1) = 2^{1−ω} exactly. Sampling Jacobi-(+1) units and querying
@@ -126,7 +128,7 @@ QR distinguishes ω = 2 (rate 1/2) from ω ≥ 3 (rate ≤ 1/4) with O(1) querie
 rate 2^{−ω}; a square test comes first.)
 
 **K1b. ω ≤_P QR, given GRH for Dirichlet L-functions modulo N. [proved given Bach 1990; in
-range]** Bach: every proper subgroup of (ℤ/N)^× misses a prime below 2 ln²N. So the primes ℓ ≤
+range]** *[Referee 2026-11-30b: proved for [ω ≥ k] with 2^k·O(log²N) queries; the full rank costs 2^ω per prime.]* Bach: every proper subgroup of (ℤ/N)^× misses a prime below 2 ln²N. So the primes ℓ ≤
 2 ln²N coprime to N span (ℤ/N)^×/squares ≅ 𝔽₂^ω. Learn the rank incrementally: keep independent
 representatives S; a new ℓ is dependent iff ℓ·∏_{s∈T} s is a square for some T ⊆ S, which costs
 2^{|S|} QR queries. To decide ω ≥ 3, stop at |S| = 3, so at most 4 queries per prime and
@@ -146,7 +148,7 @@ without a new idea. *Open arrow:* does SQUAREFREE reduce to QR when QR may be qu
 ring expressions? The blindness lemma does not cover that. *Check:* 31 (pq, p²q) pairs, exact laws
 equal.
 
-**K1d. SQUAREFREE ≤_P NR on the slice gcd(N, φ(N)) = 1. [proved given Bach]** If gcd(N, φ(N)) = 1
+**K1d. SQUAREFREE ≤_P NR on the slice gcd(N, φ(N)) = 1. [proved given Bach]** *[Referee 2026-11-30b: vacuous as worded, since the slice consists of squarefree N; the content is that NR decides slice membership. Under the promise of the "Consequence" below, NR is never needed.]* If gcd(N, φ(N)) = 1
 then x ↦ x^N permutes (ℤ/N)^× and every unit is an N-th power. Otherwise the N-th powers form a
 proper subgroup and Bach gives a small prime outside it. So "every prime ℓ ≤ 2 ln²N coprime to N is
 an N-th power residue" holds iff gcd(N, φ(N)) = 1, which implies squarefree. The slice misses the

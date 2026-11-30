@@ -1,5 +1,7 @@
 # Growing-shape identities for SEMIPRIME
 
+> **Referee 2026-11-30b** ([referee report](../audit/referee-2026-11-30b.md) §5). Prop 0, Lemma L, Cor 1′, Thm A, Thm B, B′, Cor B1–B3, Lemma C, Thm C and Prop K were re-derived and checked; they stand, with Thm A and Thm C restricted to their models as labelled. Thm A also rests on PR #45's (F2) and (F3), not re-audited. The census's K1 column (7, 12, 23, 47, 84, 172 up to 10⁹) and its Ω = 2 counts (8,168 and 15,153 up to 10¹²) were recounted independently and match. Two scope notes. "Every Korselt-type certificate is a factorization" means kernel tests on a uniformly samplable group containing the constants, or a full norm-one torus, with pass rate ≥ 1/poly(n). And Cor B3 answers SYNTHESIS §6.1 step (c) only for uniformly sampled kernels: the step named AKS-type subgroups ⟨X + a⟩, which Thm C covers at size-fixed shapes and which stay open under AKS's own shape rule (§9). Prop 0(b)'s program Ĉ moves constants between rings, so it lies in the read-out model M4, not among the pure programs of §1.
+
 *Work note, 2026-11-30. It continues [`semiprime-identity.md`](semiprime-identity.md) (PR #45), which
 closed AKS-style identities of fixed shape, and takes up R2 of
 [`../ideas/rerun-merged.md`](../ideas/rerun-merged.md) §3.4 and C2 and C16 of

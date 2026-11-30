@@ -198,7 +198,7 @@ Two cautions travel with it:
 `work/permutation-sign.md`. The prime case is Wang–Wu 2019 (Thm 1.2); the composite μ form was not found in
 the sources read. Every family examined (Rédei, Dickson, étale algebras, ±1 quotients) has a closed-form
 composite sign, and every closed form needs the factors. Theorem 5.1 there is the congruence-level case of
-the closure lemma.]*
+the closure lemma.]* *[Referee 2026-11-30b: "needs the factors" holds for the closed forms that are not congruence functions, in the sense that they are μ, λ or Jacobi symbols of hidden integers; it is not a proved lower bound, and Theorem 4.2 at even degree gives the computable (D/N) (`audit/referee-2026-11-30b.md` §2).]*
 
 **Why first.** Reciprocity is the project's only precedent for computing factor-sensitive data without
 factoring, all five lists converged here, the searches are cheap, and both outcomes are useful. A proof is
