@@ -1,5 +1,7 @@
 # Permutation signs: μ(N), λ(N), and how far reciprocity reaches
 
+> **Referee 2026-11-30b** ([referee report](../audit/referee-2026-11-30b.md) §2). Every theorem below was re-derived and checked numerically (Lemma 1.2, Thms 2.1–4.2, Prop 4.4, Thm 5.1 witnesses, Prop 6.3), with no failures; they stand. One wording is withdrawn: "every one of those closed forms needs the factors". Theorem 4.2 at even degree n gives the computable sign (D/N), and "needs" is unproved for every family, since μ ∈ P is open. What holds is the note's own dichotomy: each closed form that is not a congruence function is μ(N), λ(N) or the Jacobi symbol of a hidden integer such as φ(N), none known to be computable without the factors. Prop 6.3 excludes laws with a correction term R(N mod m, k mod m) for fixed m, which is what it proves.
+
 Thread "Prove the permutation-sign formula for μ(N)", 2026-11-30. Scripts and outputs are in
 [`work/permutation-sign/`](permutation-sign/). Labels follow `SYNTHESIS.md` §0. Before labeling
 anything `[proved]`, `python3 audit/counterexamples.py` was run (14/14) and each claim was checked
@@ -17,6 +19,8 @@ against `REVIEW_CHECKLIST.md`.
 > No route to a fast algorithm appears. Proving that none exists would separate P from UP ∩ coUP,
 > so it is out of reach. For SEMIPRIME: under the promise Ω(N) ∈ {2, 3} it is exactly one sign,
 > and without a promise a bounded set of sign families cannot decide it (Proposition 6.4).
+>
+> *[Referee 2026-11-30b: "every one of those closed forms needs the factors" is withdrawn as worded; see the banner above.]*
 
 ## Notation
 
@@ -184,6 +188,7 @@ identities and the exact μ and λ signs on all 1,249 odd N < 2,500.
 
 `rerun-merged.md` R1, step 2, asked whether any family with non-character local signs has a
 closed-form composite sign. Each family below has one, and each closed form needs the factors.
+*[Referee 2026-11-30b: except Theorem 4.2 at even n, whose sign (D/N) is a Jacobi symbol; and "needs" means "is expressed through μ, λ or a hidden integer", not a proved lower bound.]*
 
 **Theorem 4.1 (Rédei functions)** [proved]. Let a ≠ 0, let N be odd squarefree with gcd(N, a) = 1,
 and let k be odd with gcd(k, p − (a/p)) = 1 for all p ∣ N (any prime k > N + 1 works). Define

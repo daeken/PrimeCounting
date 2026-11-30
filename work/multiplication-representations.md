@@ -1,5 +1,7 @@
 # Alternative representations of multiplication
 
+> **Referee 2026-11-30b** ([referee report](../audit/referee-2026-11-30b.md) §6). T1 (restricted, as labelled), T2 and the E4 identity stand; T2 and E4 were re-checked numerically. One wording is withdrawn: lens-space homotopy is not "quadratic residuosity mod N" in general. It reduces to QR, equals QR when −1 is a square mod N, and for Blum semiprimes (p ≡ q ≡ 3 mod 4) one Jacobi symbol decides it, because ±(squares) is then the Jacobi-(+1) class. The Bach–Charles statement was not re-checked.
+
 *2026-11-30. Sera asked: "look for alternative representations for multiplication itself. It may come to
 nothing, but there may be some way of framing multiplication such that prime counting, semiprime
 determination, or even factoring just fall out naturally." This note collects 26 representations, asks of
@@ -93,7 +95,7 @@ appears as the reason the design spec fails over ℤ.
 | 3 | exponential search | a search over unknown digits, bases or traces | digit polynomials (M1), Hensel lifting (M4), Fermat traces (M9, M11), OBDDs (M21) | trial division in disguise |
 | 4 | birthday collision mod p | a factor appears only when two random objects agree mod p | quaternion kernels (M10, E2) | below sampling resolution |
 | 5 | witness-borne signal | an average carries the factor signal only through events that are themselves factor witnesses | Euclid averages (M16, E4), SL₂ fixed points (M19) | below sampling resolution |
-| 6 | outside classical P | a quantum model, or a problem not known to be in P | Shor (M25), Jones polynomial (M17), lens-space homotopy = quadratic residuosity (M17) | — |
+| 6 | outside classical P | a quantum model, or a problem not known to be in P | Shor (M25), Jones polynomial (M17), lens-space homotopy ≤ quadratic residuosity, with equality when −1 is a square mod N (M17; referee) | — |
 
 Location 5 is the one most easily mistaken for progress, because the average genuinely depends on the
 factorization. E4 is a clean example: the dependence is exact and computable, and it lives entirely on the
@@ -124,7 +126,7 @@ mechanism labels R1–R13 of `rerun-merged.md`). "Cost" refers to the locations 
 | M14 | binomial coefficients | the least prime factor is min{k ≥ 1 : N ∤ C(N, k)}; fast factorials give Pollard–Strassen, Õ(N^{1/4}) | 3 | [elementary; known algorithm] |
 | M15 | 1/N in base b | the period is ord_N(b), and multiplicative orders factor N (Miller) | 2 (6 for Shor) | [known] |
 | M16 | Euclid's algorithm and continued fractions of a/N | the unit average has no divisor term; the all-a average has one, carried by non-units; CF of √N gives SQUFOF and CFRAC | 5 | E4 (corrects W4) |
-| M17 | knots and lens spaces | L(N, q) up to homeomorphism is easy (q′ ≡ ±q^{±1}); up to homotopy it is quadratic residuosity mod N, with 2^ω or 2^{ω−1} types; Jones values are BQP-complete to approximate | 6 | [known]; F3 |
+| M17 | knots and lens spaces | L(N, q) up to homeomorphism is easy (q′ ≡ ±q^{±1}); up to homotopy it is at most quadratic residuosity mod N (equal when −1 is a square mod N, a Jacobi symbol for Blum semiprimes; referee), with 2^ω or 2^{ω−1} types; Jones values are BQP-complete to approximate | 6 | [known]; F3 |
 | M18 | symbolic dynamics | full N-shift ≅ full p-shift × full q-shift; entropy, zeta function and measure-theoretic class are blind; the dimension group ℤ[1/N] has positive units of rank ω | 1 or 2 | [known] |
 | M19 | SL₂(ℤ/N) on (ℤ/N)² | d(N) orbits = mean of ∣Fix(g)∣ (Burnside); for squarefree N all of it beyond about 2, the value at a prime, sits on g with 1 < gcd(2 − tr g, N) < N | 5 | [known]; F4 |
 | M20 | the N-unit monoid; genus | rank ω(N), but every explicit independent element factors N; the genus 2-rank needs quadratic-residuosity access | 1 | T2 |
@@ -264,7 +266,7 @@ They are homotopy equivalent iff qq′ ≡ ±x² (mod N) for some x (Whitehead 1
 types are the cosets of ±(squares) in (ℤ/N)^×, and there are 2^{ω(N)} of them when −1 is a square mod N and
 2^{ω(N)−1} otherwise (F3). The number of types carries ω, but deciding whether two given lens spaces are
 homotopy equivalent is quadratic residuosity mod N, which is not known to be in P and is not known to be as
-hard as factoring. Here the coarser invariant is the one that sees ω, and it is the harder one to decide. The
+hard as factoring. *[Referee 2026-11-30b: it is at most QR, and equal to QR when −1 is a square mod N. For Blum semiprimes N = pq, p ≡ q ≡ 3 (mod 4), ±(squares) is the kernel of the Jacobi symbol, so (qq′/N) decides homotopy equivalence in polynomial time.]* Here the coarser invariant is the one that sees ω, and it is the harder one to decide. The
 η-invariant of L(N, a) is a Dedekind sum (`round7-hatch4.md` C3), computable by reciprocity and blind to ω.
 Additive approximation of the Jones polynomial at roots of unity is BQP-complete (Freedman–Larsen–Wang 2002;
 Aharonov–Jones–Landau 2006; Aharonov–Arad 2011), so a knot whose Jones values factor N would amount to

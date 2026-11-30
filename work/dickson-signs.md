@@ -1,5 +1,7 @@
 # Dickson signs: what they compute, what an oracle for them decides, and what it does not give
 
+> **Referee 2026-11-30b** ([referee report](../audit/referee-2026-11-30b.md) §3). Theorems 1.1–1.3, 3.1, Lemma 3.2, Cor 3.3(a), (b), Cor 3.4, Thm 4.1 and Prop 4.2 were re-derived and checked; they stand as stated. Four sentences do not. (1) **Balanced inputs can be Pell-exceptional once ω ≥ 4.** Lemma 3.2 is about pairs: for S = {13, 17, 19, 29}, ∏(p² − 1) = 120960², so at N = 13·17·19·29 the QR test calls a total non-residue a square and the ω count reads 3. "Never occur when the prime factors are within a factor 3.6" holds only for ω ≤ 3. (2) The SEMIPRIME conclusion survives anyway: the exceptional subsets form a binary linear code, and if no *pair* is exceptional its minimum weight is 4, so by the Singleton bound the false-square rate is at most 1/8 and [ω ≤ 2] is decided correctly on every squarefree N without an exceptional pair (referee Prop R). (3) **Cor 3.3(c) needs the caveat "unless S(−1) is exceptional"**: N = 3·7·19·31 has every prime ≡ 3 (mod 4), yet the test says −1 is a square ((8)(48)(360)(960) = 11520²); the smallest such product of four primes within a factor 3.6 is 67·71·199·239. (4) "Harder than the project's target" is withdrawn as framing: Cor 3.4 proves "at least as hard as QR", and QR is not known to be harder than SEMIPRIME. "Pell-sparse" is unproved: every N divisible once each by 3 and 17 is exceptional.
+
 Thread "Test whether Dickson signs factor N", 2026-11-30. This note answers Question 6.5 of
 [`work/permutation-sign.md`](permutation-sign.md) as far as it can be answered. Scripts and outputs are in
 [`work/dickson-signs/`](dickson-signs/). Labels follow `SYNTHESIS.md` §0. Before labeling anything
@@ -15,9 +17,10 @@ Thread "Test whether Dickson signs factor N", 2026-11-30. This note answers Ques
 > two hidden fields is easy even when finding them is not). Counting residues then gives ω(N), so the
 > two-parameter oracle decides SEMIPRIME on squarefree inputs. Its only failures come from Pell-equation
 > coincidences, which never occur when the prime factors are within a factor 3.6 of each other.
+> *[Referee 2026-11-30b: true for ω ≤ 3 only; 13·17·19·29 is a balanced exceptional modulus. The SEMIPRIME decision on squarefree inputs holds on every N with no exceptional pair, by the coding bound in the banner.]*
 > Consequently, computing these signs in polynomial time, even for most k, would put quadratic
 > residuosity in BPP. The route is at least as hard as quadratic residuosity, a standard cryptographic
-> assumption, and so harder than the project's target. On the original question: the hidden group order
+> assumption, and so harder than the project's target *[referee: withdrawn as framing; "at least as hard as QR" is what is proved]*. On the original question: the hidden group order
 > would factor N completely, and its squarefree kernel alone would factor balanced semiprimes, but
 > extracting either from the signs is a hidden-quadratic-field problem with no known classical
 > polynomial-time method. Whether the oracle factors N stays **open**; whether it detects square factors
@@ -54,7 +57,7 @@ Thread "Test whether Dickson signs factor N", 2026-11-30. This note answers Ques
 | 2.1 | At primes k > N + 1, O_a is the quadratic character of ℚ(√((a/N)·\|T_a(ℤ/N)\|)); it determines exactly that square class | [proved; information only] |
 | 3.1 | QR test: x is a square mod N iff O(−x, k)·O(−1, k) = +1 at random primes k; one-sided, error ≤ (1/2 + o(1))^m unless S(x) is exceptional | [proved; unconditional with O(n²)-bit primes k, O(n)-bit under GRH] |
 | 3.2 | Pell gap: if p < q and (p² − 1)(q² − 1) is a square, then q > 3.6p | [proved] |
-| 3.3 | With O, ω(N) is computable in time poly(n)·2^{O(ω(N))} for Pell-free N. So O decides [ω(N) ≤ 2], hence SEMIPRIME on squarefree Pell-free N, including every N whose primes lie within a factor 3.6 of each other with ω(N) ≤ 3. O(±1, ·) alone decides whether every p ∣ N is ≡ 1 (mod 4) | [proved; oracle result] |
+| 3.3 | With O, ω(N) is computable in time poly(n)·2^{O(ω(N))} for Pell-free N. So O decides [ω(N) ≤ 2], hence SEMIPRIME on squarefree Pell-free N, including every N whose primes lie within a factor 3.6 of each other with ω(N) ≤ 3 (and, by the referee's coding bound, [ω ≤ 2] on every squarefree N with no exceptional pair). O(±1, ·) alone decides whether every p ∣ N is ≡ 1 (mod 4), unless S(−1) is exceptional (referee) | [proved; oracle result] |
 | 3.4 | Computing O, even correctly on 15/16 of the primes k for each (N, a), is at least as hard as quadratic residuosity mod N (randomized reduction) | [proved] |
 | 3.5 | The twist argument gives the same QR reduction for the elliptic signs (m / #E(ℤ/N)) of `rerun-geometry.md` D.1 | [sketch] |
 | 4.1 | Any multiple of the exponent of T_a(ℤ/N), for example \|T_a(ℤ/N)\|, gives the complete factorization of N in ZPP | [proved; Miller's argument] |
@@ -217,6 +220,8 @@ that is, whether every p ∣ N is ≡ 1 (mod 4), and so whether a squarefree N i
 the congruence-weighted problem of `SYNTHESIS.md` §6.4 with g = 1[p ≡ 1 (mod 4)]. So PR #49's oracle
 together with the (φ(N)/k) oracle already decides it.
 
+*[Referee 2026-11-30b: (c) holds unless S(−1) = {p ∣ N : p ≡ 3 (mod 4)} is exceptional. N = 3·7·19·31 has every prime ≡ 3 (mod 4) and (3² − 1)(7² − 1)(19² − 1)(31² − 1) = 11520², so the comparison reports −1 as a square; 67·71·199·239 is the smallest example with four primes within a factor 3.6.]*
+
 **Corollary 3.4 (hardness of computing the signs)** [proved]. Suppose a randomized poly-time algorithm
 returns sgn(D_k(·, a) on ℤ/N) correctly, for every (N, a), on all but a 1/16 fraction of the primes k in
 (X, 2X], with X as in Theorem 3.1. Then quadratic residuosity modulo Pell-free N, in particular modulo
@@ -228,6 +233,8 @@ So the two-parameter Dickson route to ω is at least as hard as quadratic residu
 Goldwasser–Micali assumption. Since ω ∈ P is not known to imply QR ∈ P, this route is harder than the
 project's target, not a path to it. This is a statement about this route only. It says nothing against
 ω ∈ P.
+
+*[Referee 2026-11-30b: "harder than the target" does not follow. Not knowing a reduction from QR to ω is not a separation, and a poly-time algorithm for O would decide SEMIPRIME on squarefree inputs, so it is a path. What is proved: a route through these signs must also decide QR on Pell-free N.]*
 
 **Remark 3.5 (elliptic analogue)** [sketch]. `rerun-geometry.md` D.1 gives sgn(P ↦ [m]P on E(ℤ/N)) =
 (m / #E(ℤ/N)) when every #E(𝔽_p) is odd. Twisting by x leaves the oddness condition unchanged, gives an
@@ -341,7 +348,7 @@ to QR is open in both directions.
    shows only that kernel, as a hidden quadratic field, and extracting it is Problem 5.1, which is
    **open**. As a hidden-period problem it is easy only for a quantum computer, which is moot.
 3. *Does it decide SEMIPRIME?* The two-parameter oracle does on squarefree inputs, outside a Pell-sparse
-   set that contains no balanced instance (Corollary 3.3). It computes ω, not Ω; detecting p²q is open.
+   set that contains no balanced instance (Corollary 3.3). *[Referee 2026-11-30b: the exceptional set does contain balanced instances with ω ≥ 4 and has positive density, but the SEMIPRIME decision is still correct on every squarefree N with no exceptional pair, which includes every balanced N.]* It computes ω, not Ω; detecting p²q is open.
    For one fixed a no method is known.
 
 Checklist: A.1, the oracle, the query distribution and the error are stated in the Notation and in
@@ -394,7 +401,7 @@ imports `../permutation-sign/psign.py`.
 
 - **Proved:** the closed form for every Dickson family D_k(x, a) on every odd N, with the conic order
   |T_a(ℤ/N)| as the hidden integer (φ(N) at a = −1); the QR reduction from two parameters, with its
-  exceptional set pinned to Pell coincidences that balanced inputs avoid; the resulting ω and squarefree
+  exceptional set pinned to Pell coincidences that balanced inputs avoid when ω ≤ 3 *[referee: not when ω ≥ 4]*; the resulting ω and squarefree
   SEMIPRIME decisions relative to the oracle; QR-hardness of computing the signs; factorization from the
   order, and from its kernel for balanced semiprimes.
 - **Open:** whether O_a, or O, factors N (Problem 5.1); whether O detects square factors; where a single

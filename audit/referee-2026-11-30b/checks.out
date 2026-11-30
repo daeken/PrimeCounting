@@ -1,0 +1,49 @@
+
+== permutation-sign.md ==
+[CHECK PASS] Lemma 1.2 (Lerch): 16511 pairs (m <= 200), 0 failures
+[CHECK PASS] Thm 2.1 / Cor 2.2 (x^k, -x^k on odd squarefree N): 3395 (N, k) pairs, N < 1200; sign = (-1)^(w1(k-1)/2) and -x^k gives mu(N); 0 failures
+[CHECK PASS] Thm 3.1 / Cor 3.2 (layered sigma_k, involution, every odd N): 2396 (N, k) pairs, all odd N < 1200: Fix = d(N^2), sign = lambda(N)(-1/N), -sigma_k gives lambda(N); 0 failures
+[CHECK PASS] Thm 4.1 (Redei R_k(x, a)): 815 (N, a, k) cases: sign = mu(N)(-a/N); 0 failures
+[CHECK PASS] Thm 4.2 (power maps on (Z/N)[x]/(f)): 76 (f, N) cases, rings up to 9261 elements: sign = (D/N)(mu(N)(-1/N))^n; 0 failures
+[CHECK PASS] Prop 4.4 (power map modulo +-1): 968 (N, k) cases, N < 600; 0 failures
+[CHECK PASS] Thm 5.1 witnesses: x^7: sign(983) = 1, sign(11*13) = -1, 983 = 143 mod 840; D_5(x,1): sign(13) = -1, sign(3*7*13) = 1, 273 = 13 mod 20
+[CHECK PASS] Prop 6.3 (swapped sign of x^N on Z/k is +1): 121 cases; 0 failures
+
+== dickson-signs.md ==
+[CHECK PASS] Thm 1.3 (sign of D_k(., a) = ((a/N)|T_a(Z/N)| / k), |T_a| by enumeration): 2703 (N, a, k) cases, odd N < 260 (414 non-squarefree, 107 that separate (a/N) from (a/rad N)); 0 failures
+[CHECK PASS] Lemma 3.2 (Pell gap): 6 exceptional pairs of primes < 3000, all with q > 3.6p (smallest ratio 5.67)
+[COUNTEREXAMPLE PASS] Dickson QR test on a balanced omega = 4 modulus: N = 13*17*19*29 = 121771 (primes within a factor 2.23), x = 21491 is a non-residue mod every p, prod(p^2-1) = 120960^2; O(-x,k)O(-1,k) = +1 at 2 primes k by direct cycle counting (2 s) and at 300/300 random primes by the closed form, so the test calls x a square. Control x' with S = {13,17}: r = -1 at 156/300
+[CHECK PASS] census of exceptional balanced 4-sets: primes in [10, 36]: 1 of 35 4-sets; primes in [100, 360]: 19 of 178365 4-sets (rare, but not absent)
+[CHECK PASS] [omega <= 2] decision on balanced squarefree N (coding bound): 210 squarefree N with 3 <= omega <= 6 and primes in [11, 39] within a factor 3.6: 11 are not Pell-free, yet dim K <= omega - 3 in every case, so the square rate is <= 1/8 < 1/4
+[COUNTEREXAMPLE PASS] Dickson test 'every p | N is 1 mod 4' (Cor 3.3(c)): N = 3*7*19*31 = 12369: every prime is 3 mod 4, yet O(1,k)O(-1,k) = +1 at 2 primes by cycle counting and 300/300 by the closed form; (9-1)(49-1)(361-1)(961-1) = 11520^2. Smallest example with four primes = 3 mod 4 within a factor 3.6: 67*71*199*239. Non-squarefree, three primes: N = 7^2*11*19 = 10241, +1 at 2 primes by cycle counting, 48*120*360 = 1440^2
+[CHECK PASS] non-squarefree exceptional 3-set: N = 7^2*11*19 (omega = 3): fraction of units judged square = 0.270, the rate of omega = 2 (true rate 1/8); outside the squarefree promise, as the note says
+[CHECK PASS] Thm 4.1 (torus order factors N): 80/80 40-bit semiprimes split from |T_a| (a = +-1)
+
+== rerun-complexity.md ==
+[CHECK PASS] K1a (P(QR | Jacobi = +1) = 2^(1-omega)): 731 odd non-square N < 1500; 0 failures
+[CHECK PASS] K1d (small primes are N-th powers <=> gcd(N, phi(N)) = 1): 5509 rough odd N < 40000; 0 failures
+[CHECK PASS] K2 (torus liars = C_h x C_h): 254 (pq, D) cases, pq <= 700, brute force; 0 failures
+[CHECK PASS] K3 (kernel of x -> x^N on (Z/N)^x and (Z/N^2)^x): 64 odd N < 130; 0 failures
+[SCOPE PASS] K1a/K1b scope: the algorithms return min(omega, c) with 2^O(c) poly(n) queries; to read omega itself the rate 2^(1-omega) must be resolved, which takes about 2^omega samples (superpolynomial when omega >> log n). No polynomial-time reduction of the function omega to QR is given
+
+== growing-identity.md ==
+[CHECK PASS] Prop K item 2 (tori), brute-force groups: 158 (pq, d) cases, pq <= 1200; 0 failures
+[CHECK PASS] Prop K items 1-3 by exponents: 328564 odd pq < 2e6; 0 failures
+[CHECK PASS] Lemma L (g^(pm) = sigma_p(g)^m mod p): 60 random (p, r, m, g); 0 failures
+[CHECK PASS] Prop 0(b) (one Phi_r zero test reads [N = c mod r]): 40 random (N, r, c); 0 failures
+[CHECK PASS] Lemma C (window bound): (101,7,|A|=1): 3 in [1,60000]; (103,7,|A|=1): 3 in [1,60000]; (109,13,|A|=1): 4 in [1,60000]; (131,3,|A|=1): 308 in [1,60000]; (101,7,|A|=2): 3 in [1,60000]; (131,3,|A|=2): 154 in [1,60000]; (109,13,|A|=3): 3 in [1,60000]; 0 window violations
+[CHECK PASS] Thm B (Carmichael certificates split N): 22/22 Carmichael numbers < 2e5 split from N - 1
+[CHECK PASS] Sec 7.1 census, K1 column recounted: three-prime Carmichael numbers <= 10^4..10^9: [7, 12, 23, 47, 84, 172] (note: [7, 12, 23, 47, 84, 172])
+[CHECK PASS] Sec 7.1 census, Omega = 2 columns recounted: twin products p(p+2), p >= 5, <= 10^12: 8168 (note: 8,168 for T(-3)); odd p(2p-1) and p(3p-2) <= 10^12: 15153 (note: 15,153 for D3)
+
+== multiplication-representations.md ==
+[CHECK PASS] E4 identity (all-a mean = units means of n/d): n < 400; 0 failures
+[CHECK PASS] E4 (no divisor term in the unit mean): n=3q: unit -0.0011, all-a -0.3097 (divisor term -0.3088); n=5q: unit -0.0008, all-a -0.2726 (divisor term -0.2715); n=7q: unit -0.0014, all-a -0.2357 (divisor term -0.2346)
+[COUNTEREXAMPLE PASS] M17 (lens-space homotopy vs QR): for Blum N = pq (p = q = 3 mod 4) the class of +-squares is exactly the Jacobi-(+1) class, so homotopy equivalence of L(N, q), L(N, q') is decided by (qq'/N) in polynomial time; it is QR only when -1 is a square mod N
+[CHECK PASS] T2 (N-unit lemma): 300 random N-units; 0 failures
+
+== elliptic sign (rerun-geometry D.1) and its twist (dickson-signs Remark 3.5) ==
+[CHECK PASS] D.1 local sign (m / #E(F_p)) for odd #E: 265 (p, E, m) cases; 0 failures
+[CHECK PASS] Remark 3.5 twist test (numerical): 52 (N, E, t) cases on 25 small pq: square t gave identical sign streams in 10 cases; every non-square t with non-square D changed the stream (0 exceptional D skipped); 0 failures. Still a sketch: an algorithm cannot check that every #E(F_p) is odd
+
+31/31 checks passed; 3 counterexamples confirmed; 47 s
