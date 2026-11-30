@@ -1,0 +1,433 @@
+# Counting the prime factors of $N$ in polynomial time: a synthesis
+
+*A consolidated, honestly-labeled account of the PrimeCounting project to date.*
+
+**What this is.** A paper-style synthesis of everything the project's threads have
+produced so far, on the conjecture that $\omega(N)$ (the number of distinct prime
+factors of $N$) or $\Omega(N)$ (with multiplicity) can be computed in time
+$\operatorname{poly}(\log N)$. It consolidates `literature/known.md`,
+`literature/triage.md`, every note in `work/`, and the idea dumps in `ideas/`.
+
+**Labeling conventions.** Every claim below carries one of:
+**[proved]** (unconditional theorem, proof complete at its stated level);
+**[proved, model]** (theorem inside a restricted model — generic ring, bounded-degree
+proof system — which the project has itself shown *over-states* real hardness);
+**[conditional: X]** (true modulo hypothesis X — GRH, BV level, Erdős–Kac-in-sub-bands,
+or the OCC conjecture); **[heuristic]**; **[empirical]** (numerical evidence at stated
+sizes, not a proof); **[known]** (established prior art — the project's contribution is
+framing, not the result). Where the adversarial referee (`work/referee-report.md`,
+audited at `main=b1a7f41`) found a label over-claimed, **the referee's verdict governs
+here**, and I flag it explicitly. Novel-vs-known follows `literature/triage.md`.
+
+**One-paragraph state of the project.** No thread has found a $\operatorname{poly}(\log
+N)$ algorithm, and none has proved one impossible — both would be major results and
+neither is claimed. What the project *has* built is a largely complete **map of why the
+natural approaches fail**, organized around a single dichotomy ("split-or-blind"), plus
+one genuinely new conditional structural result: that a **bare counting oracle for
+$\omega$ does not, by itself, factor $N$** — over an algebraic query model and modulo a
+named analytic hypothesis stack. The project's central discovered fact is an
+**asymmetry**: every oracle known to break factoring reveals *multiplicative structure*
+($\varphi,\sigma,\lambda$, orders, point counts), whereas a bare *count* names none of
+it, and the count$\Rightarrow$factor arrow is open and, on the project's evidence,
+plausibly false.
+
+---
+
+## 1. The problem and why it matters
+
+For $N=\prod_i p_i^{a_i}$:
+
+| symbol | meaning |
+|---|---|
+| $\omega(N)=\#\{p_i\}$ | number of **distinct** primes (primary target) |
+| $\Omega(N)=\sum_i a_i$ | number of primes **with multiplicity** (secondary target) |
+| $\mu(N)$ | Möbius: $0$ if non-squarefree, else $(-1)^{\omega(N)}$ |
+| $\lambda(N)=(-1)^{\Omega(N)}$ | Liouville ($=\Omega\bmod 2$) |
+| SEMIPRIME | the predicate $\omega(N)=2$ (equivalently $N=pq$) |
+
+**Three reasons the problem matters.**
+
+1. **It is a recognized open problem with no known answer either way.** No algorithm
+   computes $\omega$, $\Omega$, squarefreeness, or SEMIPRIME in $\operatorname{poly}(\log
+   N)$ without in effect factoring; and it is *not known* that doing so would be any
+   easier than factoring, nor that it would imply a factoring algorithm (Bach, CRYPTO
+   '88; Adleman–McCurley, ANTS-I 1994). **[known]**
+
+2. **The relationship to factoring runs one way only.** FACTOR $\in\mathrm P \Rightarrow
+   \{\omega,\Omega,\mu,\lambda,\varphi,\sigma,d,\text{squarefree}\}\in\mathrm P$ trivially.
+   The downward arrows are the open content. Critically, $\varphi\in\mathrm P\iff$
+   FACTOR$\in\mathrm P$ (Miller 1976) and $\sigma\in\mathrm P\iff$ FACTOR$\in\mathrm P$
+   (Bach–Miller–Shallit 1986), so **any approach that routes $\omega$ through $\varphi$ or
+   $\sigma$ has silently taken on full factoring difficulty**. But $\omega,\Omega$
+   *directly* have **no reduction known in either direction** vs factoring (`known.md`
+   §3.2–§8). **[known]**
+
+3. **The alarming case is small, which is why the conjecture is not absurd.** Deciding
+   $\omega(N)=1$ (prime power) is already in P, via AKS primality + Bernstein perfect-power
+   detection. The *first* open case is $\omega=2$ — SEMIPRIME — i.e. recognizing RSA
+   moduli. So even a partial counter separating $\omega=1$ / $\omega=2$ / $\omega\ge3$
+   would be striking. And because FACTOR $\in\mathrm{NP}\cap\mathrm{coNP}\cap\mathrm{BQP}$,
+   $\Omega$ is not expected to be NP-hard, so "$\Omega\in\mathrm P$" is not a priori
+   impossible. **[known]**
+
+A standing structural remark that recurs throughout: $\Omega$ is **completely additive**
+($\Omega(mN)=\Omega(m)+\Omega(N)$, $\Omega(N^k)=k\Omega(N)$), hence strictly *blinder* to
+algebraic manipulation than $\omega$. Every attack below attaches to $\omega$; this is
+independent evidence that the project's "$\Omega\in\mathrm P$" conjecture is, if anything,
+*safer* against a "this would break RSA" objection than "$\omega\in\mathrm P$." **[proved]**
+
+---
+
+## 2. The known landscape
+
+**In P already (the settled shelf).** GCD, modular exponentiation, the **Jacobi symbol**
+(via reciprocity, no factoring); **AKS** primality ($\omega=1$ vs prime); **Bernstein**
+perfect-power detection; hence prime-power detection ($\omega=1$) outright. Polynomial
+squarefree factorization over $\mathbb F_q$ is in P via $\gcd(f,f')$ — **and the integer
+analogue is exactly what is not known**, which is the whole problem. **[known]**
+
+**Not known in P.** Integer squarefree testing (best unconditional
+$N^{1/6+o(1)}$, Booker–Hiary–Keating 2015; conditional subexponential under GRH, still
+super-polynomial); $\omega$; $\Omega$; $\mu$; $\lambda$; SEMIPRIME; and $\varphi,\sigma,d$
+(these last three factoring-equivalent). **[known]**
+
+**Quantum.** Shor puts all of these in BQP; the entire problem is open *only classically*.
+A quantum "count" proposal is subsumed by Shor unless it beats Shor's cost or changes
+model. **[known]**
+
+**The analytic / Fourier / log family** (the lens Sera flagged as of special interest) is
+rich but every classical result in it describes **averages/distributions**, not pointwise
+values:
+- Hardy–Ramanujan: normal order of $\omega(n)$ is $\log\log n$. Erdős–Kac: $\omega$ is
+  asymptotically Gaussian. **Dead-end:** for a *specific* $N$ these give only
+  $\approx\log\log N$ with $\sqrt{\log\log N}$ fluctuations, while the truth ranges from
+  $1$ to $\sim\log N/\log\log N$. "$\omega(N)\approx\log\log N$" is not an answer.
+- Dirichlet series $\sum 2^{\omega(n)}n^{-s}=\zeta(s)^2/\zeta(2s)$ etc. have clean Euler
+  products, but recovering the single $N$-th coefficient needs a Perron/Mellin inversion —
+  a contour integral over a *range* near $N$, not local $\operatorname{poly}(\log N)$
+  evaluation. No way to read that coefficient without, in effect, factoring is known.
+- **Möbius-randomness barrier.** $\mu,\lambda$ (hence $\omega\bmod2$, $\Omega\bmod2$) are
+  conjecturally pseudorandom (Sarnak, Chowla), with a **proven** $\mathrm{AC}^0$ lower
+  bound: $\mathbb E_{x<N}\,\mu(x)F(x)=o(1)$ for any constant-depth $F$ (Green 2012;
+  Bourgain removed the depth restriction). Squarefreeness and primality are likewise not in
+  $\mathrm{AC}^0$. **[known]**
+
+**The oracle-factoring boundary — the single most useful fact.** Every oracle known to
+enable poly-time factoring reveals **multiplicative structure**: $\varphi$ (Miller),
+$\sigma$ (Bach–Miller–Shallit), Carmichael $\lambda$, a multiplicative order
+(Morain–Renault–Smith 2018), an elliptic-curve point count
+(Dąbrowski–Pomykała–Shparlinski 2019). **No such result exists for $\omega$, $\Omega$, or
+$d$.** A bare count ("$N$ has two prime factors") names none of these and is
+information-theoretically far weaker. So "count oracle $\Rightarrow$ factoring" is open and
+essentially untouched — and this asymmetry is the project's central structural fact and
+richest opening. **[known]** (This is the anchor for §4.3's new result.)
+
+---
+
+## 3. The barrier map: one dichotomy, many avatars
+
+Round 1 found, and rounds 2–6 formalized, a single organizing principle. Everything a
+$\operatorname{poly}(\log N)$ method can cheaply do to $N$ either:
+
+> **(blind)** is uniform across the primes of $N$ by CRT, hence carries no information
+> about *how many* there are; or **(split)** forms a zero-divisor / nontrivial gcd — which
+> *is* a factor of $N$.
+
+Call this **split-or-blind**. The difficulty is that $\omega$ lives in an
+$\omega$-dimensional space (the $\mathbb F_2$-space $V(N)=\{x:x^2\equiv1\bmod N\}$ of
+dimension $\omega$, equivalently the 2-torsion of $(\mathbb Z/N)^\times$) **whose basis is
+the list of primes**: reading one coordinate means naming one prime. Every cheap operation
+touches only an $O(1)$- or small-prime-dimensional slice.
+
+### 3.1 The unified model $\mathcal O$ and the generic lower bound
+
+`work/unified-barrier.md` (PR #13) organizes all ten project barriers under one model with
+two tiers:
+- $\mathcal O_{\mathrm{gen}}$ — the **generic ring** over $\mathbb Z/N$: ring ops,
+  zero-tests, randomness, and the accounted **split** primitive $\gcd(d,N)$. ($N$ is only a
+  modulus.)
+- $\mathcal O_{\mathrm{rep}}$ — adds the three primitives that read $N$ *as a number*:
+  (D) digits / $N\bmod m$, (J) reciprocity, (A) real $\log N$. **$\mathrm P\subseteq
+  \mathcal O_{\mathrm{rep}}$**; every real method lives here.
+
+**Theorem G.** No split-free poly program in $\mathcal O_{\mathrm{gen}}$ computes
+$\omega/\Omega/$SEMIPRIME on the hard core with $1/\operatorname{poly}$ advantage; any that
+does must produce a zero-divisor (a factor). — **[proved, model]**, but with a label
+caveat the referee insists on: the *written* proof is a **sketch** that delegates its
+technical core (the Schwartz–Zippel / degree quantification, where a length-$t$ program can
+reach degree $2^t$ exceeding the primes of $N$) to the standard **Aggarwal–Maurer /
+Jager–Schwenk / Shoup / Boneh–Venkatesan** generic-ring machinery. The conclusion is
+almost certainly correct; it should be read as *"following the standard generic-ring degree
+analysis,"* not as a self-contained new proof. **[known technique / corollary]** per
+triage §6.1.
+
+**Why Theorem G does *not* show $\omega\notin\mathrm P$ — the decisive caveat.**
+Jager–Schwenk proved the **Jacobi symbol is factoring-equivalent in the generic ring
+model**, yet Jacobi is in P by reciprocity (which reads $N$'s integer representation,
+outside the model). So the generic model **over-states hardness**. A generic lower bound
+for $\omega$ is a statement *in-model only*. This caveat is load-bearing for the whole
+project and the threads handle it honestly. **[known]**
+
+**OCC / Theorem R.** In $\mathcal O_{\mathrm{rep}}$ the barrier holds iff the **Oblivious
+Coprimality Conjecture** — that a split-free view $(\{N\bmod m_i:\gcd=1\},\log N)$ is
+simulable without factoring. Fragments are proved; the **sole gap is adaptive,
+$N$-dependent moduli**. Under OCC, $\omega\in\mathrm P\Rightarrow$ FACTOR$\in\mathrm P$.
+**[conditional: OCC]** — the framing is **novel**; the conditional theorem is open at
+exactly the known gap.
+
+### 3.2 Closed approach-families (the map)
+
+Each row is a family of ideas, the result that closes it, and its honest status. "Closed"
+means "shown to be split-or-blind," i.e. reduces to factoring or is $\omega$-blind — **not**
+"proved $\notin\mathrm P$."
+
+| family | the note | result that closes it | status |
+|---|---|---|---|
+| **In-$\mathbb Z/N$ character / Fourier sums** | `reciprocity.md`, `hardness.md` §1 | cheap quadratic characters span $\operatorname{rank}\le1$ of the $\omega$-dim 2-torsion (all-ones = Jacobi); additive-character sums over $\mathbb Z/N$ are CRT-blind or a divisor-index (= split) | **[proved, model]** (unconditional *within* the oblivious model; standard gcd caveat) |
+| **2$^\omega$ / $\sqrt1$-count, idempotents, Gauss sums** | `ramanujan-fourier.md`, triage cluster 1 | the count is a divisor sum; a *witness* $\sqrt1\ne\pm1$ factors; the bare count is $N^{o(1)}$ — too small to sample ($N^{1-o(1)}$ samples), too structured for a cheap exact sum | **[proved]** (sampling no-go) + **[known]** collapse |
+| **Ramanujan–Fourier expansion of $\omega$** | `ramanujan-fourier.md` | exact expansion $\omega(N)=\sum_p\frac1p(1+c_p(N))$ is supported **exactly on primes** ($a_p=1/p$); any truncation = trial division; rigorous indistinguishability of $N$ with all factors $>Q$ kills reweighting | **[proved]** |
+| **Dirichlet/Mellin/Perron pointwise, $\log N$, integer-relation (LLL)** | `real-arith.md` | every factor-free $\operatorname{poly}(\log N)$ *scalar* of $N$ is magnitude ($=F(\log N)$, $\omega$-blind at fixed size), trial division, or a density-$N^{-1}$ statistic; 14 invariants + best CV classifier at 192/240 bits all AUC $\approx0.5$; the "theta signal" (AUC 0.78) was pure size-leak, collapsing to 0.51 under size control | **[proved]** (Lemma 0) + **[empirical]** |
+| **Rank / spectral read of $\mathbb Z/N$ — Frobenius fixed space (AKS-generalized)** | `frobenius.md`, `integer-rank.md` | any $\mathbb Z/N$ nullity is CRT-uniform (= $\min_p\nu_p$, blind to the *count*) or hits a zero-divisor (= split); char-poly *is* division-free computable (Faddeev–LeVerrier) but returns the wrong quantity | **[proved]** (uniform-or-split, Prop 4; $z(N)=\min_p\nu_p$ verified 200/200) |
+| **Rank outside $\mathbb Z/N$ — class-group 2-rank, Rédei matrix** | `classgroup.md` | $r_2(\mathrm{Cl}(-4N))=\omega-1+[N\bmod8\in\{0,1,5\}]$ exactly; but 2-torsion elements (ambiguous forms) *are* factorizations (SQUFOF), $h$ costs $\ge N^{1/4}$ and $v_2(h)\ne r_2$, and the Rédei matrix is **indexed by the primes** | **[proved]** identity (classical genus theory) — see §4.1 |
+| **Multiplicative pass-rate tests ($a^d$, residuosity)** | `semiprime-aks.md` | $\log(\text{passrate})=\sum_p\log\mathrm{dens}_p$ (CRT); a poly-computable multiplicative test is density-$1$ (blind) or $p^{-\Omega(1)}$ (unsamplable) | **[proved] with a referee GAP:** the stated dichotomy's Dirichlet step fails at $t=2$ — quadratic residuosity *is* a constant-density-$\frac12$ test, so the true exclusion is QR's poly-incomputability (§3, the $2^\omega$/factoring wall), not the density argument |
+| **Sparsity prior / compressed sensing of the exponent vector** | `compressed-sensing.md` | three-way obstruction (real / $\mathbb F_2$ / Archimedean); syndrome-decoding NP-hardness; no RIP | **[known tools, new application]** |
+| **Average-case / random self-reduction** | `average-case.md` | no multiplicative random self-reduction for $\omega$; $\mathrm{NP}\cap\mathrm{coNP}$ placement | **[known, cleanly assembled]** |
+| **Boolean / Walsh spectrum of $\omega\bmod2$** | `hardness.md` §3 | statistically identical to white noise (no low-degree weight, noise sensitivity $\to$ random profile); the measured shadow of Green's proved $\mathrm{AC}^0$ bound | **[empirical, matches proved $\mathrm{AC}^0$ bound]** |
+| **SOS / Lasserre degree of non-semiprimality** | `sos-degree.md` | degree grows $4\to6$ — but **identically for in-P primality and for semiprimality**; no degree gap, so growth is *not* hardness evidence (same over-statement trap as the generic model) | **[empirical]**; headline "growth = hardness" **withdrawn** by the note's own control |
+
+**The rank program is closed on all four of its forms** (character-rank, class-group
+2-rank, Frobenius-over-$\mathbb Z/N$, integer-lift/division-free), by a clean pincer:
+*over* $\mathbb Z/N$, uniform-or-split; *outside* $\mathbb Z/N$, any rank invariant is
+indexed by the primes (you cannot write one row without naming a prime). There is no
+fourth case. **[proved]** (modulo the in-model caveat of 3.1 for the $\mathbb Z/N$ side).
+
+---
+
+## 4. The main new results, with honest labels
+
+Three pieces are the project's genuine new intellectual content. None is a
+$\operatorname{poly}(\log N)$ algorithm or an unconditional lower bound.
+
+### 4.1 The class-group 2-rank identity *(known mathematics; project's clean statement)*
+
+> $r_2\big(\mathrm{Cl}(-4N)\big)=\omega(N)-1+[N\bmod8\in\{0,1,5\}]$, verified with 0
+> mismatches on $N\in[2,8000)$. Since $N\bmod8$ is free, **$r_2$ and $\omega(N)$ are
+> poly-time inter-reducible.** **[proved]**
+
+This is classical genus theory (Gauss; Rédei–Reichardt; Cohen–Lenstra). Its value to the
+project is (a) the clean exact equivalence, and (b) showing that "go *outside* $\mathbb
+Z/N$" — the natural response to the in-$\mathbb Z/N$ barriers — relocates the $2^\omega$
+wall faithfully rather than breaching it: the 2-torsion elements are factorizations
+(SQUFOF/CFRAC), the class number costs $\ge N^{1/4}$ to evaluate *and* $v_2(h)\ne r_2$ when
+a 4-rank is present, and the Rédei matrix (a reciprocity-governed rank invariant — the one
+shape triage §3.1 flagged as where novelty could live) is **indexed by the primes**. It
+supplies the outside-$\mathbb Z/N$ half of the rank-program pincer. **Novelty: framing/
+avatar, not the identity** (triage: "KNOWN avatar").
+
+### 4.2 The three-hatch characterization of the generic barrier *(novel)*
+
+`work/jacobi-escape.md` (round 4) answers the sharpest skeptical question — *if the generic
+model wrongly calls Jacobi hard, why trust it on $\omega$?* — by pinning down **exactly
+which non-generic primitives** the P-algorithms exploit. Theorem G's proof brackets out two
+divergence cases; this note identifies them as named primitives and matches each to a real
+algorithm:
+
+| hatch | primitive | real algorithm | what it reads of $N$ | reaches $\omega$? |
+|---|---|---|---|---|
+| **1. split** | $\gcd(e,N)\in(1,N)$ | ECM, Pollard, SQUFOF | a **factor** | yes — *by factoring* |
+| **2. RED** | $N\mapsto N\bmod a$ (reducible modulus) | reciprocity, trial division | **congruence functions** $f(N\bmod m)$ | no (Dirichlet) |
+| **3. IDZ** | $N\mid v$, $v\ne0$ formally | AKS, Bernstein perfect-power | **prime-symmetric predicates** ($\omega=1$ shell) | no (prime-symmetric) |
+
+Formalizing $\mathcal O^+:=\mathcal O_{\mathrm{gen}}+\{\mathrm{RED},\mathrm{IDZ}\}$ (which
+captures *every* representation-aware primitive P-algorithms use):
+
+> **Decision.** In $\mathcal O^+$, Jacobi and primality are **easy**, yet
+> $\omega,\Omega,$ SEMIPRIME on the hard core are **hard** — unconditional for
+> non-adaptive / algebraic use of RED and IDZ, and **[conditional: OCC]** for adaptive use
+> (the *same* gap as the whole model, not a new one). **[proved non-adaptive;
+> conditional adaptive]**
+
+The upshot: the Jager–Schwenk / AKS loophole is **real but bounded** — the generic model
+over-states hardness *exactly* on congruence functions and prime-symmetric predicates, and
+$\omega$ is in neither class. A referee nit, respected here: the one-line claim that the
+barrier is "tight at $\omega$" is justified only *relative to the three named hatches* (no
+hatch-4 primitive is known); it is not a two-sided tightness theorem. **Novelty: the
+three-hatch structure, the $\mathcal O^+$ model, and the decision are new** (built on
+cited pieces: Jager–Schwenk, AKS, Bernstein).
+
+### 4.3 The conditional "bare $\omega$-oracle does not factor" theorem *(novel framing; the project's headline opening)*
+
+This is the project's most valuable line, assembled across `oracle-separation.md` (GCC),
+`hardness.md`, `gcc.md`, `gcc-archimedean.md`, and closed by `consistency-gate.md` (PR #25).
+The target is `known.md` §3.3's open arrow: **does a bare count oracle for $\omega$ (or
+$\Omega$, $d$, $2^\omega$), answerable on arbitrary integer queries, imply
+$\operatorname{poly}(\log N)$ factoring?**
+
+The structural results boxing it in:
+- **Dichotomy (every useful query is coprime to $N$).** For any algebraically-$N$-derived
+  query $Q=f(N)$, either $\gcd(f(0),N)$ is already a nontrivial factor (the free-gcd hatch
+  — the machine factored *without* the oracle), or $Q$ is coprime to $N$ and $\omega(Q)$
+  counts only primes disjoint from those of $N$. This collapses the whole
+  additive-multiplicative query family ($N\pm k$, $N^2-1$, $a^t-1$, …) to one wall.
+  **[proved]**
+- **$\omega$ cannot be the varying oracle of a BGS-style adversary argument** ($\omega$ is
+  a fixed total function, not a settable oracle), so a separation must be *distributional*
+  over $N$ or relativize the machine's *other* resources. **[proved]** (narrowed correctly
+  in PR #10: this does *not* forbid the relativized model §5 then uses.)
+- **The Generic/Oblivious Coprimality Conjecture (GCC/OCC)** is the exact distributional
+  statement that would close it: $\operatorname{poly}$-many $\operatorname{poly}(\log
+  N)$-size count queries derived from $N$ (without an intervening factor-finding gcd) are
+  w.h.p. jointly coprime to the large primes of $N$, hence simulable without the
+  factorization. Its two coordinates were then closed:
+  - **Modular coordinate** (`gcc.md`): $L$ is $\mathcal G$-measurable after conditioning on
+    small residues; conditional-MI vanishes in the uniform-prime/CRT model, with BV-mean and
+    GRH-full-law upgrades. **[proved, model]** + **[conditional: BV / GRH]**. *(Referee
+    imprecision, respected: the headline should read "$\sigma(\mathcal S\cup\mathcal
+    G)$-measurable; $\mathcal G$-measurable given the small residues.")*
+  - **Archimedean coordinate** (`gcc-archimedean.md`): the balance $b(N)=|\log p-\log q|$;
+    the bulk is **mean-blind** to $b$ (Thm A, unconditional modulo BV for primes in long
+    sub-bands), the Archimedean-sensitive part is confined to $\le4d$ bits (Prop 4.1,
+    deterministic), and the full conditional law is $b$-free under GRH + Erdős–Kac-in-
+    sub-bands. **[proved]** (mean + confinement) + **[conditional: GRH + EK]**.
+  - **Consistency gate** (`consistency-gate.md`, PR #25 — the last algebraic gate): a prime
+    shared by two coprime-to-$N$ queries is *itself* coprime to $N$, so exposing it via gcd
+    is **not** a witness for $N$. Factor refinement (coprime base, Bach–Driscoll–Shallit /
+    Bernstein) discharges every cross-query consistency relation in poly time with no
+    factoring; genericity is WLOG. **No algebraic gate remains.** **[proved,
+    unconditional]** (numerics: 400 semiprimes, 1995 forced coincidences, 100% coprime to
+    $N$, 0 factors).
+
+> **Theorem (bare $\omega$-oracle $\not\Rightarrow$ FACTOR).** Over the algebraic query
+> model, a bare $\omega$-oracle does not yield poly-time factoring — equivalently,
+> $\omega\in\mathrm P\Rightarrow$ FACTOR$\in\mathrm P$ **fails** in that model. The
+> algebraic rows (dichotomy, consistency gate, factor refinement, genericity) are
+> **unconditional**; the two blindness coordinates carry the conditionality.
+> **[conditional on the stack: (H0) algebraic/polynomial model; (H1) GRH for a single large
+> modulus; (H2) Bombieri–Vinogradov; (H3) Erdős–Kac for $f(pq)$ in sub-bands].**
+
+**Honest reading of the stack — the referee's most important correction.** The compounded
+top-line ("bare $\omega$-oracle $\not\Rightarrow$ FACTOR") is true only under
+**CRT-model $\lor$ (GRH + BV + Erdős–Kac-in-sub-bands)**. The strongest *unconditional*
+statements are weaker and must not be inflated:
+- the coprimality dichotomy and consistency gate (algebraic, unconditional);
+- generic-ring simulability of a count oracle (modulo the degree analysis);
+- **mean-blindness** of the modular and Archimedean bulks (no *linear* distinguisher beats
+  $1/2+o(1)$) — a statement about the mean/linear channel, which is all the AUC numerics
+  test;
+- the deterministic $\le4d$-bit / $H(\omega_{\mathrm{big}})=O(1)$ confinement.
+
+In particular, **`gcc-archimedean.md` Corollary 4.2's "unconditional $O(1)$-bit
+mutual-information cap" over-claims** (referee GAP): mean-blindness does *not* bound mutual
+information, so the honest unconditional residue is mean-blindness + the $O(1)$-entropy
+confinement, *not* an MI cap. The full MI / full-law blindness needs GRH (Thm B). The
+consistency-gate note (PR #25) explicitly folded this in: **no mean$\to$MI upgrades are
+relied on**; without GRH there is **no** full separation. **Novelty: the GCC/OCC framing
+and the whole separation program are new**; the generic-ring unconditional fragment is
+known technique; the conditional theorem sits exactly at the known-open gap.
+
+A pervasive caution the referee raised, worth stating for future rounds: **AUC $\approx0.5$
+is evidence against a *linear* leak, not a proof of independence.** Several threads' numerics
+test the mean/linear channel only; do not promote them to information-theoretic claims.
+
+---
+
+## 5. What any successful algorithm must do
+
+The barrier map yields a concrete, falsifiable guard-rail. A $\operatorname{poly}(\log N)$
+algorithm for $\omega$ (or SEMIPRIME) must do **one** of:
+
+1. **Produce a factor** — i.e. use hatch 1 (split). Then $\omega\in\mathrm P\Rightarrow$
+   FACTOR$\in\mathrm P$ *for that method*: it is a factoring algorithm, and (if
+   unconditional) would break RSA. Every rank/character/class-group route that "works" does
+   so only by landing here.
+2. **Use a genuinely new primitive outside $\mathcal O^+$** — a *hatch-4* operation that
+   reads a single large-prime coordinate of $V(N)$ **without** naming the prime, and is
+   *none of*: generic ring arithmetic, a split, congruence data (RED), or a prime-symmetric
+   divisibility predicate (IDZ). **No such classical primitive is known.** The two
+   "alternative perspectives" Sera flagged are provably *not* it: $\log N$ is Archimedean
+   magnitude ($\omega\ne F(\log N)$, `real-arith.md`), and Fourier over $\mathbb Z/N$ is
+   CRT-blind or a divisor-index (= split).
+
+Equivalently: any factor-free, $\omega$-sensitive invariant must live in the **global
+integer structure over $\mathbb Z$ of a matrix whose entries are reductions mod $N$** — the
+one experiment `real-arith.md` §4 and `integer-rank.md` isolated and then closed negatively
+— *not* in any scalar read off $N$ itself. **[proved / empirical, per the notes above].**
+For RSA specifically: a split-free oblivious $\Omega\in\mathrm P$ is impossible in the
+model; a splitting one *is* a factoring algorithm; only a true out-of-model primitive would
+be both real and RSA-safe.
+
+---
+
+## 6. Open questions, ranked
+
+1. **Make the bare-$\omega$-oracle separation unconditional (or refute it).** The algebraic
+   spine is now unconditional (§4.3); what remains is to remove the analytic stack — most
+   sharply, **GRH for a single large modulus**, the one obstruction no averaging or
+   short-interval result removes — and to **make (H3) Erdős–Kac-in-sub-bands rigorous**. A
+   clean *no* (counts are strictly weaker than factoring) would place the project's target
+   *below* factoring and strongly support "$\omega\in\mathrm P$ is plausible and
+   RSA-safe." *(Highest value; the algebraic half is done.)*
+
+2. **Discharge the OCC adaptive-schedule clause.** The sole remaining gap in the
+   $\mathcal O_{\mathrm{rep}}$ barrier (and in the $\mathcal O^+$ adaptive decision) is
+   adaptive, $N$-dependent coprime moduli: show the $1/p$ divisibility bound survives an
+   adversarial query schedule. Shared by `unified-barrier.md`, `oracle-separation.md`,
+   `hardness.md`, `jacobi-escape.md`. *(The single most-cited hardness target.)*
+
+3. **Find a hatch-4 primitive — or prove none exists.** Is there a factor-free,
+   $\omega$-sensitive operation that is neither congruence, nor prime-symmetric, nor a
+   split? The honest expectation is no, but a proof that the three hatches are exhaustive
+   (for a well-defined primitive class) would be a real structural theorem, and a *positive*
+   answer would be the breakthrough. The concrete sub-targets: does $\operatorname{rank}
+   H_N\le1$ extend from quadratic to all cheap order-$\ell$ characters (the one crack in
+   `hardness.md` Thm 1, leakier for special $N$)? Is there a *non*-multiplier oracle
+   reduction beating the §2 conservation law?
+
+4. **SEMIPRIME $\in\mathrm P$ directly** — the smallest open wedge, with no reduction known
+   either way to factoring. Separating $\omega=1$/$\omega=2$/$\omega\ge3$ would already be
+   striking. The SOS/Lasserre probe (`sos-degree.md`) found *no* primality$\leftrightarrow$
+   semiprimality degree gap at reachable sizes; the airtight within-system control (a
+   $k$-th-power predicate vs $\Omega\le k$ in one layout) is the next experiment, and a
+   provably-zero gap would itself be a clean negative ("the count-vs-witness cliff is
+   invisible to bounded-degree SOS").
+
+5. **Upgrade the empirical $\mathrm{AC}^0$ flatness of $\omega\bmod2$** to a
+   $\operatorname{poly}(\log)$-degree lower bound for a *fixed* dyadic window, via
+   Green/Bourgain. Diagnostic, not an algorithm, but it would harden the hardness side.
+
+6. **Back-port the oracle-factoring and Ramanujan-expansion citations into `known.md`**
+   (Morain–Renault–Smith 2018; Dąbrowski–Pomykała–Shparlinski 2019; Maurer 1996; the
+   Cohen–Ramanujan line) and keep `triage.md`'s verdict rows current. *(Housekeeping.)*
+
+---
+
+## 7. Bottom line for the PI
+
+The project has **not** settled whether $\omega/\Omega\in\mathrm P$, and has been honest
+that it hasn't. What it has produced is:
+
+- a **complete, unified barrier map** (split-or-blind; the model $\mathcal O$; the rank
+  pincer; the three hatches) explaining *why* every natural approach — analytic, Fourier,
+  log-scale, rank/spectral, class-group, sparsity, proof-complexity — fails, each reduced
+  to either factoring or $\omega$-blindness, with prior art correctly credited;
+- one genuinely new conditional structural result — **a bare $\omega$-oracle does not factor
+  $N$** over an algebraic model, now with an unconditional algebraic spine and a named
+  analytic hypothesis stack (GRH + BV + EK-in-sub-bands) — which, if completed, places the
+  target *below* factoring;
+- a precise guard-rail: **any winning algorithm must either factor (hence break RSA, if
+  unconditional) or use a primitive no one has exhibited.**
+
+The strongest *unconditional* facts remain modest — the coprimality dichotomy and
+consistency gate; generic-ring simulability; mean-blindness; $O(1)$-entropy confinement —
+and the headline words ("closed", "tight", "fully blind") are accurate only at the
+GRH/model level. The live frontier is singular and well-isolated: the **counting-oracle vs
+factoring separation** and its OCC adaptive clause.
+
+---
+
+*Sources consolidated: `literature/known.md`, `literature/triage.md`; `work/` notes
+`unified-barrier`, `jacobi-escape`, `semiprime-aks`, `gcc`, `gcc-archimedean`,
+`oracle-separation`, `consistency-gate`, `hardness`, `classgroup`, `frobenius`,
+`integer-rank`, `rank-descent`, `reciprocity`, `higher-reciprocity`, `real-arith`,
+`ramanujan-fourier`, `compressed-sensing`, `average-case`, `sos-degree`, `bare-counts`;
+and `work/referee-report.md`, whose verdicts govern all labels above.*
