@@ -583,8 +583,17 @@ audit correction.
 | C15 Weil representation | none | commutant = τ(N); Burnside estimator is heavy-tailed |
 | C16 Korselt/Lagrange | SYNTHESIS §6.1 (Korselt bullet, audit C14) | testability (co-RP, P under GRH); mixed-torus twin-prime counterexample; coverage search |
 
-The parallel worker's `work/semiprime-identity.md` was not on main when I read the repo,
-so I couldn't check overlap with it. C1, C2 and C16 are the parts it should see.
+**`ideas/semiprime-round.md` (PR #43) merged while I was writing**, so it's mapped here
+separately. Its framing states F2 as a heuristic ("the cofactor shows up only as an
+integer exponent"). Its S6 (generic-ring calibration plus a grammar search for uniform
+identities) overlaps C1 and C2. F3 does not bind S6's *uniform* identities; it binds
+guess-indexed ones such as F10's. Its screen-outs "conic/quaternion solvability" (→ S3/S8)
+and "Witt vectors / Z/N² cross terms" (the cofactor seen as a multiplier mod p) overlap
+C4 and C9/C14. Those agree with mine and are complementary: C4 adds the Zolotarev face and
+the total-non-residue reduction, and C9 adds poly-truncation triviality. Its S3
+(h(−4N) mod 2^k) is a concrete extraction route for C7's index-of-squares hub. The
+parallel worker's `work/semiprime-identity.md` was not on main when I read the repo, so I
+couldn't check overlap with it. C1, C2 and C16 are the parts it should see.
 
 ---
 
