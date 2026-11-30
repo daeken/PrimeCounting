@@ -1,0 +1,49 @@
+== Thm 1 demo: fixed-shape tests cannot separate Omega=2 from Omega=3 (bits=32, seed=1)
+s  = 3427735081
+t  = 2272212871
+s' = 77982797387603091329068574179082223094465871034623873401631795760259531231451720701412587301048865620519790273379969209601  (405 bits, found after 17247 candidates)
+N  = s*t       = 7788543769426427551   (63 bits, Omega=2)
+N' = s*s'*t    (468 bits, Omega=3)
+  fermat[2]                      N:  0   N':  0   ==
+  fermat[3]                      N:  0   N':  0   ==
+  fermat[5]                      N:  0   N':  0   ==
+  fermat[7]                      N:  0   N':  0   ==
+  euler[2]                       N:  0   N':  0   ==
+  euler[3]                       N:  0   N':  0   ==
+  euler[5]                       N:  0   N':  0   ==
+  mr[2]+                         N:  0   N':  0   ==
+  mr[2]-                         N:  0   N':  0   ==
+  mr[3]+                         N:  0   N':  0   ==
+  mr[3]-                         N:  0   N':  0   ==
+  mr[5]+                         N:  0   N':  0   ==
+  mr[5]-                         N:  0   N':  0   ==
+  frobenius[1,-1]                N:  0   N':  0   ==
+  frobenius[3,1]                 N:  0   N':  0   ==
+  frobenius[1,2]                 N:  0   N':  0   ==
+  perrin                         N:  0   N':  0   ==
+  aks[r=3,a=1]                   N:  0   N':  0   ==
+  aks[r=3,a=2]                   N:  0   N':  0   ==
+  aks[r=3,a=3]                   N:  0   N':  0   ==
+  aks[r=3,a=-1]                  N:  0   N':  0   ==
+  aks[r=5,a=1]                   N:  0   N':  0   ==
+  aks[r=5,a=2]                   N:  0   N':  0   ==
+  aks[r=5,a=3]                   N:  0   N':  0   ==
+  aks[r=5,a=-1]                  N:  0   N':  0   ==
+  aks[r=7,a=1]                   N:  0   N':  0   ==
+  aks[r=7,a=2]                   N:  0   N':  0   ==
+  aks[r=7,a=3]                   N:  0   N':  0   ==
+  aks[r=7,a=-1]                  N:  0   N':  0   ==
+  adams[Z[C5],1+2X+3X^2]         N:  0   N':  0   ==
+  dold-trace[M2]                 N:  0   N':  0   ==
+  J(2^N+1)                       N:  1   N':  1   ==
+  J(3^((N+1)/2)+2)               N:  1   N':  1   ==
+  J(5^N-2)                       N: -1   N': -1   ==
+  J(LucasV_N+1)                  N:  1   N':  1   ==
+  J(Perrin(N)+1)                 N: -1   N': -1   ==
+  J(coef0 (X+1)^N mod X^5-1 +1)  N:  1   N':  1   ==
+agreement: 37/37 outputs identical
+mechanism  Pi(N') == Pi(N) mod s, t, s' for every program: OK
+
+-- same construction one level up: Omega=3 vs Omega=4
+N3 = s*t*u (95 bits), N4 = s*s'*t*u (883 bits): 37/37 outputs identical
+mechanism: OK
