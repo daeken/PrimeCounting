@@ -1,5 +1,7 @@
 # Is there an AKS-style test for semiprimes? — divisibility tests are prime-symmetric, even as families
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). The Theorem is restricted to multiplicative pass-rate tests and carries the earlier referee's GAP at t = 2. **"Quadratic residuosity = factoring-hard" is wrong**: QR reduces to factoring, and the converse is open (C18). The numerics stand within their scope.
+
 **Thread role:** worker, round 5.
 **Mandate (coordinator).** `jacobi-escape.md` (PR #21) found the generic lower bound has three escape
 hatches, the third being **IDZ** — integer-divisibility tests `N | v` for a known nonzero integer `v`
@@ -22,7 +24,7 @@ a **sum over the primes of `N`**. If some poly-time test had a **universal const
 `c ∈ (0,1)` at every prime, then `passrate(N) = c^{ω(N)}` and sampling the pass-rate would read `ω` —
 distinguishing a semiprime (`c²`) from a 3-prime (`c³`) in poly time: *exactly an AKS-for-semiprimes*.
 
-**Theorem (this note).** **No poly-time multiplicative divisibility/congruence test has uniform constant
+**Theorem (this note).** **[RESTRICTED to multiplicative pass-rate tests; QR is not known factoring-hard — audit 2026-11-30]** **No poly-time multiplicative divisibility/congruence test has uniform constant
 per-prime density.** Poly-computability forces a **dichotomy**: the local density is either **→ 1** (the
 pass-rate → 1 for *all* ω — blind) or **exponentially small** (the pass-rate is `2^{−Θ(n)}` — unsamplable).
 The samplable-constant-density sweet spot is occupied **only** by *true residuosity* (quadratic-residue

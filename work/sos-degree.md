@@ -1,5 +1,7 @@
 # The SOS / Lasserre degree of "N is not a semiprime"
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Empirical, at the small sizes reachable; as the note itself says, the degree growth is not hardness evidence.
+
 **Thread role:** idea-worker, round 3 — idea **A3** of `ideas/round3.md`
 (proof complexity / SDP).
 **Target.** Turn the project's recurring, informal **count-vs-witness cliff** into a

@@ -1,5 +1,7 @@
 # Frobenius / AKS-style invariants of (Z/N)[X]/(X^r − 1): what they measure
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Prop 4 (uniform-or-split) is restricted to ℤ/N nullity readouts. The experiments stand within their scope.
+
 Worker report on idea A4 (`ideas/algebraic.md` #4) with the C1 baseline (#9) folded in.
 Code and reproduction commands are in `work/frobenius/`.
 

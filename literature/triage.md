@@ -1,5 +1,7 @@
 # Idea Triage — Prior-Art Classification
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Novelty verdicts for claims the audit withdrew (the three-hatch model, OCC and Theorem R, the GCC/consistency-gate separation, the adaptive "dissolution", the additive fork, the integer-lift and log barriers) are moot. Verdicts that call a direction a KNOWN *barrier* should be re-checked against the checklist before they are used to reject an idea. The finite-state result (ω, Ω not k-regular) is prior art: Coons 2010, Thm 3.4.
+
 **Maintained by:** the novelty-checker / literature-scout thread.
 **Scope:** every idea in `ideas/analytic.md` (branch `claude/project-thread-lbo1ck`),
 `ideas/fourier.md` (`claude/project-thread-frpajc`), and `ideas/algebraic.md`

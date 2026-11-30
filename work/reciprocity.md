@@ -1,5 +1,7 @@
 # Reciprocity-style exponential sums and ω(N): a search, and a clean obstruction
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Theorem 1 stands within its fixed-coefficient scope; it does not cover families whose size grows with n (C13).
+
 **Thread:** "Search for a reciprocity-style exponential sum" (worker on `ideas/analytic.md` #5, #8)
 **Target of the bet (idea #5):** an exponential sum `F(N) = Σ_{x mod N} e(φ(x)/N)` that (i) is computable in `poly(log N)` via a reciprocity/descent, **and** (ii) whose value encodes `ω(N)` or `2^{ω(N)}`.
 **Verdict:** No such sum exists in the quadratic/Gauss/theta family, and the reason is a sharp, provable dichotomy. I give two theorems, a corollary, a structural table answering idea #8's open question, and numerics confirming all of it. This is a **clean obstruction**, not a dead end written off by hand — it tells future idea-threads *exactly* which door is locked and why, and the one narrow gap it leaves open.

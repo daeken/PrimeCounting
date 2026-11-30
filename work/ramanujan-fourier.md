@@ -1,5 +1,7 @@
 # Ramanujan–Fourier (#2) and heavy-weight autocorrelation (#12): worked out
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). The expansion ω(n) = Σ_p (1 + c_p(n))/p is correct and its truncations are trial division. Statements about other reweightings or sampling schemes cover only the schemes analysed.
+
 **Worker report.** Both ideas were flagged in `ideas/fourier.md` as *not yet provably
 trapped* (`[?]`). This note derives the math and runs numerical experiments. **Verdict:
 both are now provably trapped.** #2 reduces to trial division; #12's "escape hatch" is

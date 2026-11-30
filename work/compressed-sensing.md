@@ -1,5 +1,7 @@
 # Compressed sensing of the exponent vector: why the sparsity prior doesn't save us
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Restricted to the measurement models analysed (linear and the stated cheap measurements); it does not cover nonlinear efficient computations.
+
 **Thread:** worker on `ideas/round2.md` **A3** — *compressed sensing of the exponent vector.*
 **Target of the bet.** Write `N = ∏_p p^{a_p}`. The exponent vector `a = (a_p)` is
 **`ω(N)`-sparse** (`ω ≤ log₂N`). Classical compressed sensing recovers a `k`-sparse

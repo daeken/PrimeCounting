@@ -1,5 +1,7 @@
 # Is ω worst-case-to-average-case reducible? A structural barrier, and the ZK-certificate map
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Theorem 1 is restricted to the multiplicative self-reduction family; NP ∩ coNP membership is known.
+
 **Thread:** worker on `ideas/round2.md` **A4** (random self-reduction) with a rider on **A2**
 (factor-hiding certificates).
 **Prompt.** Make precise whether ω(N) (distinct prime factors), Ω(N) (with multiplicity),

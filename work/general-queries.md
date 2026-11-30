@@ -1,5 +1,7 @@
 # Extending the bare-ω-oracle separation to general-integer queries
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). §1 (form-free dichotomy) and the §3 residue witnesses stand. **Claim 2.1 is withdrawn**: simulation would make "FACTOR ∈ P^ω ⇒ FACTOR ∈ P" hold, not fail (C17), and EH conditions on 𝒢, which contains N mod 2^{n+1} = N (C4). §4 rests on unproved assumptions. The §5 numerics stand within scope.
+
 **Thread role:** round-8 worker, the "NOT in P" / oracle-separation line.
 **Target:** `SYNTHESIS.md` §6 open question 1 and `work/referee-report.md`'s **H0 finding**
 (lines 312–336). The project's headline conditional theorem — *a bare ω-oracle does not
@@ -150,7 +152,7 @@ actually need:
 > of the large-prime factorisation `(p,q)` of `N`**, up to `negl(n)` statistical distance,
 > jointly over the `poly(n)` queries of a **non-adaptive** schedule.
 
-**Claim 2.1.** Spine (§1) + EH ⟹ the transcript `(ω(Q_1),…,ω(Q_t))` of a non-adaptive
+**Claim 2.1.** **[WITHDRAWN 2026-11-30: wrong direction, checklist C17; EH vacuous, C4]** Spine (§1) + EH ⟹ the transcript `(ω(Q_1),…,ω(Q_t))` of a non-adaptive
 general-integer-query adversary is simulable from `N` alone (no `(p,q)`), hence `FACTOR ∈
 P^{ω} ⇒ FACTOR ∈ P` **fails** in that model.
 

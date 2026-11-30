@@ -1,5 +1,7 @@
 # Referee report — the strongest claims so far
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Superseded where it conflicts with the audit. These referee rounds caught several smaller problems but missed the central information-versus-computation error, and their "No result is outright false" verdict does not stand.
+
 **Thread role:** adversarial referee (not a contributor). Audited, on `main` at `b1a7f41`:
 `work/unified-barrier.md`, `work/jacobi-escape.md`, `work/semiprime-aks.md`, `work/gcc.md`,
 `work/gcc-archimedean.md`, `work/oracle-separation.md`. For each claimed theorem I checked: is the

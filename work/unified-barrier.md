@@ -1,5 +1,7 @@
 # One model, one lower bound: the split-or-blind barrier for ω(N)
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). **Theorem G is a generic-ring statement** (a sketch delegating to the standard machinery) that equally forbids computing N mod 3 on the hard core (C15), so it is not evidence about ω specifically. **OCC is vacuous and Theorem R is invalid** (C16: a polynomial-time simulator given N can run A). Corollary 7.1 holds only in 𝒪_gen. "Split-or-blind" is a heuristic outside the generic model.
+
 **Thread role:** the unification worker, round 3.
 **Mandate (coordinator).** The round-1/2 notes prove *many separate* barriers (reciprocity,
 rank-descent, ramanujan-fourier, frobenius, hardness, classgroup, average-case, compressed-sensing,
@@ -17,14 +19,14 @@ the primes of `N` (hence blind to ω) or it is a split (hence a factor).* I give
 
 - a two-tier model `𝒪` (generic core `𝒪_gen` ⊆ representation-aware `𝒪_rep`) that each prior note is an
   instance of (§1, §2);
-- **Theorem G [proved, unconditional]**: in the generic core, no poly-step program outputs ω, Ω, or
+- **Theorem G [generic-ring model only; also blocks N mod 3 — audit 2026-11-30]**: in the generic core, no poly-step program outputs ω, Ω, or
   decides SEMIPRIME on the hard core with advantage `≥ 1/poly` unless it produces a split with probability
   `≥ 1/poly` (§3). This is one proof that subsumes frobenius Prop 4/5, rank-descent, reciprocity Thm 1,
   classgroup, compressed-sensing, and the generic-ring half of oracle-separation;
 - the **representation boundary** (§4): exactly which primitives (reading the bits of `N`, the Jacobi
   symbol via reciprocity, `log N` to full precision) escape the generic core, and why granting them turns
   the lower bound from unconditional into *the open problem*;
-- **Theorem R [conditional]**: in the full model, the same lower bound holds **iff** the *Oblivious
+- **Theorem R [WITHDRAWN 2026-11-30, checklist C16]**: in the full model, the same lower bound holds **iff** the *Oblivious
   Coprimality Conjecture* (OCC, §5) holds — a single, precisely-stated hypothesis that is the common
   generalization of hardness.md's generic-coprimality heuristic and oracle-separation's GCC, with its one
   gap (adaptive `N`-dependent schedules) named;
@@ -150,7 +152,7 @@ forced to make *are* a factoring algorithm."
 
 ## 3. Theorem G — the unconditional lower bound in the generic core
 
-**Theorem G [proved].** Let `A` be an `𝒪_gen` program running in `t = poly(n)` steps. Suppose `A` is
+**Theorem G [proved, generic-ring model only; also blocks N mod 3 — audit 2026-11-30, checklist C15].** Let `A` be an `𝒪_gen` program running in `t = poly(n)` steps. Suppose `A` is
 split-free (every formed residue is `0` or a unit). Then the entire execution of `A` — its branch, its
 zero-tests, its output — is a function **only** of the `N`-independent data (the program, its coins, its
 fixed constants), and in particular is **independent of the factorization of `N`**. Consequently:
@@ -267,7 +269,7 @@ aimed (fixed small moduli, or algebraic `f(N)` caught by Lemma 2.1).
 
 ## 5. Theorem R — the conditional lower bound and the one hypothesis
 
-**Oblivious Coprimality Conjecture (OCC).** *Let `N` be a uniform hard-core integer at scale `n` and `A` a
+**Oblivious Coprimality Conjecture (OCC).** **[VACUOUS 2026-11-30: a simulator given N can run A, checklist C16]** *Let `N` be a uniform hard-core integer at scale `n` and `A` a
 `poly(n)`-step `𝒪_rep` program. Condition on `A` being split-free. Then `A`'s view `view(N)` is simulable
 without the factorization: there is a `poly(n)` simulator `S*`, given `N` but not its primes, with*
 > `‖ view_A(N) − S*(N) ‖_stat = negl(n)`, hence `I( view_A(N) ; fact(N) ∣ N ) = negl(n)`.
@@ -296,7 +298,7 @@ correlates with a large prime of `N` *without* that showing up as `gcd(·,N) > 1
 "`p | m_i` with prob `~1/p`" bound is not automatic because `m_i` is computed *from* `N`, which contains
 `p`. This single gap is the entire distance between the proved barriers and a full unconditional lower bound.
 
-**Theorem R [conditional].** *If OCC holds, then no `𝒪_rep` program computes ω(N), Ω(N), or decides
+**Theorem R [WITHDRAWN 2026-11-30, checklist C16].** *If OCC holds, then no `𝒪_rep` program computes ω(N), Ω(N), or decides
 SEMIPRIME on the hard core with advantage `≥ 1/poly` unless it produces a split (a factor) with probability
 `≥ 1/poly`. Equivalently, under OCC: ω ∈ P ⇒ a poly-time factoring algorithm (run the ω-program; its forced
 splits factor `N`).* 

@@ -52,15 +52,19 @@ For $N = \prod_i p_i^{a_i}$:
 | $\mu(N)$ | Möbius | $0$ if $N$ not squarefree, else $(-1)^{\omega(N)}$ | encodes squarefreeness + $\omega \bmod 2$ |
 | $\lambda(N)$ | Liouville | $(-1)^{\Omega(N)}$ | completely multiplicative $=\Omega \bmod 2$ |
 | $\varphi(N)$ | Euler totient | $\#(\mathbb{Z}/N)^\times$ | factoring-equivalent (see §3) |
-| $\sigma(N),\,d(N)$ | sum / number of divisors | $\prod \frac{p_i^{a_i+1}-1}{p_i-1}$, $\prod(a_i+1)$ | factoring-equivalent (see §3) |
+| $\sigma(N)$ | sum of divisors | $\prod \frac{p_i^{a_i+1}-1}{p_i-1}$ | factoring-equivalent (see §3) |
+| $d(N)$ | number of divisors | $\prod(a_i+1)$ | **not** known factoring-equivalent (no reduction from factoring known; §3.3). For squarefree $N$, $d=2^{\omega}$ |
 | "squarefree" | — | every $a_i = 1$, i.e. $\omega = \Omega$, i.e. $\mu(N)\neq 0$ | status **open** (see §2, §3) |
 | "squarefull / powerful" | — | every $a_i \ge 2$ | — |
 
 Key identities the classifier will reuse:
 
 - $N$ squarefree $\iff \omega(N)=\Omega(N) \iff \mu(N)\neq 0$.
-- $N$ is a **prime power** ($\omega=1$) is **decidable in P** — see §2 — so the
-  first genuinely open case of "counting" is $\omega(N)=2$ vs $\ge 2$.
+- $N$ is a **prime power** ($\omega=1$) is **decidable in P** — see §2. The first
+  open decision problems are **SEMIPRIME** ($\Omega(N)=2$; note $\omega(12)=2$ but
+  $\Omega(12)=3$) and, for distinct primes, $\omega(N)=2$ versus $\omega(N)\ge 3$.
+- $\Omega(2N)=1+\Omega(N)$, so with $T_k(N)=[\Omega(N)=k]$,
+  $T_k(2^{k-j}N)=T_j(N)$ for $j\le k$: a test for one fixed $k$ gives all smaller $k$.
 - $\lambda(N) = (-1)^{\Omega(N)}$, so "$\Omega \bmod 2$ in P" $\iff$ "Liouville
   in P"; and $\mu$ packages squarefreeness together with $\omega \bmod 2$.
 
@@ -93,7 +97,8 @@ are settled.
 
 **Not known to be in P:** integer squarefree testing; $\omega$; $\Omega$; $\mu$;
 $\lambda$; $\varphi$; $\sigma$; $d$; full factoring; **semiprime recognition**
-(is $N=pq$?).
+($\Omega(N)=2$); quadratic residuosity modulo composite $N$; deciding whether $N$
+is a sum of two squares.
 
 ---
 
@@ -130,7 +135,9 @@ Problems in Number Theoretic Complexity, II*, ANTS-I, LNCS 877 (1994),
 | class number of $\mathbb{Q}(\sqrt{\pm N})$ | $\Rightarrow$ factor $N$ | Shanks 1971 (via Bach, *op. cit.*) |
 | discrete log mod $N$ | $\Rightarrow$ factor $N$ | Bach, *op. cit.* |
 | $\#\{$square roots of a QR mod $N\} = 2^{\omega(N)}$ (odd $N$) | relates to $\omega$, but **"does not immediately imply a polynomial-time equivalence"**; counting square roots mod $N$ is itself not known easier than factoring | Bach, *op. cit.* |
-| $\omega(N)$, $\Omega(N)$ | **No reduction known in either direction** vs factoring | — (open; see §8) |
+| $d(N)$ | **No reduction from factoring known** (for $N=pq$, $d(N)=4$ always) | — (corrected 2026-11-30: an earlier version of this map called $d$ factoring-equivalent) |
+| quadratic residuosity mod $N$ | reduces **to** factoring; the converse is **open** (the QR assumption) | Goldwasser–Micali 1984 |
+| $\omega(N)$, $\Omega(N)$, SEMIPRIME | **No reduction from factoring known**; factoring trivially gives them | — (open; see §8) |
 
 **Reading for the classifier:** an idea that computes $\omega$ by way of
 $\varphi$, $\sigma$, or counting square roots mod $N$ has reduced the target to
@@ -153,10 +160,13 @@ structure, not a bare count of prime factors.**
   Shparlinski, *On oracle factoring of integers*,
   [arXiv:1912.00345](https://arxiv.org/abs/1912.00345) (2019); general oracle
   complexity — Maurer, Comput. Complexity **5** (1996), 237–247.
-- **No such result exists for $\omega(N)$, $\Omega(N)$, or $d(N)$.** A bare count
-  ("$N$ has two prime factors") names none of them and is information-theoretically
-  far weaker. So **"a count oracle $\Rightarrow$ factoring" is open and essentially
-  untouched** — see §8.
+- **No such result exists for $\omega(N)$, $\Omega(N)$, or $d(N)$.** A single count
+  answer carries only $O(\log n)$ bits, so a reduction making $O(1)$ count queries
+  can be simulated by guessing the answers, with polynomial loss. That is the precise
+  sense in which a count is weaker per query. It says nothing about reductions that
+  make many queries: an oracle answering poly many count queries can carry poly many
+  bits. So **"a count oracle $\Rightarrow$ factoring" is open** — see §8 and
+  `SYNTHESIS.md` §5.
 - **Witness vs count:** a *witness* square root of $1$ other than $\pm1$ factors
   $N$ instantly (Miller–Rabin); the *count* $2^{\omega}$ does not obviously yield
   one. Keep these apart when judging "count the group structure" ideas.
@@ -192,6 +202,13 @@ This is the family Sera flagged as of special interest. The analytic theory is
 *rich* but every known result here describes **distributions and averages**, or
 gives **closed-form transforms whose single coefficients are hard to extract**.
 Any idea in this family must confront that gap head-on.
+
+> **Audit note (2026-11-30).** The warnings below are known *obstacles*, not
+> impossibility results. In particular $\log N$ known to $O(n)$ bits determines $N$
+> (`REVIEW_CHECKLIST.md` C1), so "$\omega$ is not a function of $\log N$" is false;
+> the real question is whether an efficiently computable analytic functional exposes
+> $\omega$. The project's former "log barrier" (`work/real-arith.md` Lemma 0) is
+> withdrawn.
 
 ### 5.1 Statistics of $\omega,\Omega$ (averages, not pointwise)
 
@@ -282,7 +299,15 @@ the sharpest "this won't be easy" evidence.
   which reads the integer representation of $N$. So the generic ring model
   **over-states hardness**; a generic lower bound for $\omega$ is *not* evidence
   that $\omega\notin\mathrm{P}$ (since $\mathrm{P}$ uses representation-aware
-  primitives the model forbids).
+  primitives the model forbids). On the hard core $N=pq$ the same argument shows a
+  split-free generic program cannot even output $N \bmod 3$, which is trivially in P.
+- **Finite automata.** $\omega$ and $\Omega$ are not $k$-regular, and the Liouville
+  function $\lambda$ is not $k$-automatic, for any $k\ge 2$: M. Coons,
+  *(Non)automaticity of number theoretic functions*, J. Théor. Nombres Bordeaux
+  **22** (2010), no. 2, 339–352, Thm 3.4 ($\omega,\Omega$) and Thm 1.4 ($\lambda$);
+  [arXiv:0810.3709](https://arxiv.org/abs/0810.3709) (there numbered Thm 3.5 for
+  $\omega,\Omega$). This is prior art for `work/additive-functional.md` §4. Like the
+  other entries here it rules out a model, not polynomial-time algorithms.
 
 **For the classifier:** any idea that amounts to a constant-depth / low-degree /
 "local" computation of $\mu,\lambda$, parity of $\omega/\Omega$, or
@@ -297,8 +322,9 @@ genuinely non-$\mathrm{AC}^0$ mechanism or a result *about* these barriers.
    Perron-inversion cost (§5.2) + Möbius randomness (§5.3, §6).
 2. **"Use the $\omega=1$ (prime-power) case."** Already in P (§2); the real
    difficulty begins at $\omega=2$ (§8).
-3. **"Reduce to $\varphi$, $\sigma$, or $d$."** Those are factoring-equivalent
-   (§3.2) — circular.
+3. **"Reduce to $\varphi$ or $\sigma$."** Those are factoring-equivalent (§3.2) —
+   circular. ($d$ is *not* known to be factoring-equivalent; for squarefree $N$,
+   $d=2^\omega$, so "reduce to $d$" restates the problem.)
 4. **"Count square roots / quadratic residues mod $N$ to read $2^{\omega(N)}$."**
    Counting square roots mod $N$ is not known to be easier than factoring
    (Bach, §3.2).
@@ -315,6 +341,11 @@ genuinely non-$\mathrm{AC}^0$ mechanism or a result *about* these barriers.
 An idea surviving all eight *and* offering a concrete mechanism is a **novelty
 candidate** worth deep review.
 
+*Audit note (2026-11-30): items 1, 5, 6 and 7 are known obstacles to the naive
+versions of these ideas, not impossibility theorems. Before rejecting an idea, check
+the rejection against `REVIEW_CHECKLIST.md`; several of the project's own former
+"dead ends" (log-based, residue-based, additive, lift-based) were reopened by it.*
+
 ---
 
 ## 8. Implication facts (what "$\Omega \in \mathrm{P}$" would and wouldn't mean)
@@ -329,11 +360,12 @@ Headline facts the PI asked to surface:
   be a major result but would *not* automatically yield a factoring algorithm /
   break RSA.** (Bach: counting is not *known* to be easier than factoring, but
   no equivalence is proven either.)
-- **…yet the alarming case is small.** Recognizing $\Omega(N)=2$ /
-  $\omega(N)=2$ — i.e. detecting that $N$ is a **semiprime** $pq$ — in
-  $\mathrm{poly}(\log N)$ is **open and believed hard** (these are exactly RSA
-  moduli). So even a *partial* counter — distinguishing $\omega=1$ (in P) from
-  $\omega=2$ from $\omega\ge3$ — would already be striking.
+- **…yet the alarming case is small.** Recognizing $\Omega(N)=2$ — detecting that
+  $N$ is a **semiprime** ($p^2$ or $pq$) — in $\mathrm{poly}(\log N)$ is **open**.
+  It is not the same as $\omega(N)=2$ ($p^2q$ has $\omega=2$). It is in
+  $\mathrm{NP}\cap\mathrm{coNP}$, and no reduction from factoring to it is known. So
+  even a *partial* counter — distinguishing $\Omega=1$ (in P) from $\Omega=2$ from
+  $\Omega\ge3$ — would already be striking.
 - **$\mu\in\mathrm{P}\Rightarrow$ squarefree testing $\in\mathrm{P}$** (since
   $\mu(N)\neq0\iff$ squarefree). Squarefree testing is the key open sub-problem;
   best unconditional bound is $N^{1/6+o(1)}$ (§9), far from
@@ -344,9 +376,10 @@ Headline facts the PI asked to surface:
   FACTOR$\in$P** randomized (Bach–Miller–Shallit). Routing a counting idea
   through $\varphi$ or $\sigma$ buys nothing.
 
-**Net:** the cleanest "surprising but not RSA-breaking" target is $\omega$ or
-$\Omega$ *directly*; the moment an approach passes through $\varphi,\sigma$, or
-semiprime recognition, it has taken on full factoring difficulty.
+**Net:** the cleanest "surprising but not RSA-breaking" targets are $\omega$,
+$\Omega$ and SEMIPRIME *directly*; the moment an approach passes through $\varphi$ or
+$\sigma$, it has taken on full factoring difficulty. (Corrected 2026-11-30: semiprime
+recognition is **not** known to be factoring-hard.)
 
 ---
 
@@ -378,10 +411,11 @@ No $\mathrm{poly}(\log N)$ algorithm — unconditional or under GRH — is known
 - **Surveys / open-problem lists:** Bach, *Intractable Problems in Number
   Theory*, CRYPTO '88 ([PDF](https://link.springer.com/content/pdf/10.1007/0-387-34799-2_7.pdf)) · Adleman & McCurley, *Open Problems in Number Theoretic Complexity II*, ANTS-I 1994.
 - **In P:** AKS primality ([annals](https://annals.math.princeton.edu/2004/160-2/p12)) · Bernstein perfect powers ([AMS](https://www.ams.org/journals/mcom/1998-67-223/S0025-5718-98-00952-1)).
-- **Factoring-equivalence:** Miller 1976 ($\varphi$) · Bach–Miller–Shallit 1986 ($\sigma$) ([PDF](https://cs.uwaterloo.ca/~shallit/Papers/spf.pdf)).
+- **Factoring-equivalence:** Miller 1976 ($\varphi$) · Bach–Miller–Shallit 1986 ($\sigma$) ([PDF](https://cs.uwaterloo.ca/~shallit/Papers/spf.pdf)). Not known: $d$, $\omega$, $\Omega$, SEMIPRIME, quadratic residuosity (Goldwasser–Micali 1984).
 - **Oracle factoring (structure factors, counts don't — §3.3):** Morain–Renault–Smith 2018 ([arXiv](https://arxiv.org/abs/1802.08444)) · Dąbrowski–Pomykała–Shparlinski 2019 ([arXiv](https://arxiv.org/abs/1912.00345)) · Maurer, Comput. Complexity 5 (1996) 237–247.
 - **Quantum:** Shor 1997 · Li–Peng–Du 2012 squarefree decomposition ([arXiv](https://arxiv.org/pdf/1108.5848)) · Jacobi Factoring Circuit 2024 ([arXiv](https://arxiv.org/html/2412.12558v3)).
 - **Lower bounds / randomness:** Green 2012 Möbius–$\mathrm{AC}^0$ ([arXiv](https://arxiv.org/abs/1103.4991)) · Sarnak 2011 Möbius randomness · Chowla conjecture.
+- **Finite automata:** Coons 2010, *(Non)automaticity of number theoretic functions*, J. Théor. Nombres Bordeaux 22(2), 339–352 ([arXiv:0810.3709](https://arxiv.org/abs/0810.3709)): $\omega,\Omega$ not $k$-regular (Thm 3.4), $\lambda$ not $k$-automatic (Thm 1.4).
 - **Generic-ring model (in-model, over-states hardness):** Shoup 1997 · Boneh–Venkatesan 1998 · Aggarwal–Maurer 2009 ([PDF](https://www.iacr.org/archive/eurocrypt2009/54790037/54790037.pdf)) · Jager–Schwenk, J. Cryptology 2013 ([PDF](https://link.springer.com/content/pdf/10.1007/s00145-012-9120-y.pdf)) — Jacobi ≡ factoring *generically* though Jacobi ∈ P.
 - **Analytic statistics:** Hardy–Ramanujan 1917 · Erdős–Kac 1940 · Landau 1900 · Selberg–Delange method.
 - **Squarefree status:** Booker–Hiary–Keating 2015 ([arXiv](https://arxiv.org/pdf/1304.6937)).

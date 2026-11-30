@@ -1,5 +1,7 @@
 # Round 7 — candidate "hatch-4" primitives: operations beyond the three escape hatches
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). The "three escape hatches" premise is withdrawn (jacobi-escape Thms 2.2 and 4.1). The candidate list remains a useful idea list; the collapses are empirical or heuristic.
+
 **Thread role:** idea generator, round 7 — the **constructive** side.
 **Mandate (coordinator).** The barrier program has converged on a sharp picture
 (`unified-barrier.md`, `jacobi-escape.md`, `semiprime-aks.md`, `consistency-gate.md`): every known
