@@ -1,0 +1,33 @@
+== Part R: random balanced inputs, 1000 per class
+
+-- 48-bit, regime 'mod', 1000 pq and 1000 pqr (33 s)
+   family             pq       pqr
+   INTRO1              0         0
+   INTRO123            0         0
+   FROBCYC             0         0
+   TWIST2              0         0
+   TRACE               0         0
+   NORMFERMAT          0         0
+   FERMATB             0         0
+   LUCASTORUS          0         0
+
+-- 48-bit, regime 'aks', 200 pq and 200 pqr (15 s)
+   family             pq       pqr
+   INTRO1              0         0
+   INTRO123            0         0
+   TWIST2              0         0
+   TRACE               0         0
+   NORMFERMAT          0         0
+   FERMATB             0         0
+   LUCASTORUS          0         0
+
+-- 62-bit, regime 'mod', 1000 pq and 1000 pqr (95 s)
+   family             pq       pqr
+   INTRO1              0         0
+   INTRO123            0         0
+   FROBCYC             0         0
+   TWIST2              0         0
+   TRACE               0         0
+   NORMFERMAT          0         0
+   FERMATB             0         0
+   LUCASTORUS          0         0

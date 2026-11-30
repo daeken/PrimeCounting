@@ -1,9 +1,9 @@
 # Counting the prime factors of N: a synthesis
 
 *Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47), the
-permutation-sign work (PR #49), the geometry and dynamics rerun (`ideas/rerun-geometry.md`, PR #50) and
-the survey of representations of multiplication (PR #51). This version replaces the synthesis at
-`e75ea97`.*
+permutation-sign work (PR #49), the geometry and dynamics rerun (`ideas/rerun-geometry.md`, PR #50),
+the survey of representations of multiplication (PR #51) and the growing-shape identity work (PR #52).
+This version replaces the synthesis at `e75ea97`.*
 
 > **Status.** An external review and an independent audit
 > ([`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md)) found that the previous
@@ -55,6 +55,20 @@ the survey of representations of multiplication (PR #51). This version replaces 
 > exponential search, a birthday collision, a witness-borne average, or a quantum model (Shor). The survey
 > adds a design specification, two small results (fixed families over ℚ see only thin sets; explicit
 > N-units factor N), four experiments, one ledger correction and the Bach–Charles statement (§6.6).
+>
+> **Growing-shape identities (PR #52, [`work/growing-identity.md`](work/growing-identity.md)).**
+> AKS-style tests whose ring grows with N, as AKS's r does. Unrestricted, this is exactly the question
+> whether SEMIPRIME ∈ P: once the ring may grow, zero tests read N by CRT, and one zero test can decide
+> any circuit (Prop 0). A general no-go would be a circuit lower bound for a problem in NP ∩ coNP, so
+> the negative results are restricted. A nested conjunction of pure fixed-shape identities that
+> accepts every large semiprime accepts every N whose prime factors avoid a finite set of bad primes,
+> so it is trial division (Thm A). Introspection conjunctions at a shape fixed by the size accept a
+> vanishing fraction of balanced semiprimes once r ≥ n^{1+δ} (Thm C). Every Korselt-type kernel
+> certificate is a factorization, so a kernel test certifying Ω ≥ 3 on a δ-fraction of balanced pqr
+> would factor a δ/2-fraction of balanced semiprimes (Thm B). Ten growing families, screened on every
+> odd N in [1001, 100001] and on 4,400 random 48- and 62-bit inputs, gave no candidate. A Korselt
+> census to 10¹² finds Ω = 3 coverage falling like X^{−0.75}, and the torus families fire on Ω = 2
+> only at twin-prime products (§3.1–§3.3, §6.1).
 
 ## Executive summary
 
@@ -69,15 +83,19 @@ separation, or a unique remaining route to the conjecture. It has produced:
 
 - experiments with honest controls, including the discovery that a theta-function "signal"
   was a size leak (AUC 0.78 → 0.51 once size is controlled), null results for the specific
-  features, sizes and classifiers tested, and an exhaustive screen of 41 fixed-shape identities
-  on every odd N ≤ 30,000 with no survivor (§3.3);
+  features, sizes and classifiers tested, an exhaustive screen of 41 fixed-shape identities
+  on every odd N ≤ 30,000 with no survivor, and a screen of ten growing-shape families on every
+  odd N in [1001, 100001], also with no survivor (§3.3);
 - a few correct elementary facts: gcd(f(N), N) = gcd(f(0), N); coprime bases; a large-factor
   counting bound; the arithmetic-derivative leak (pq)′ = p + q; the downward reduction
   between almost-primality tests; and, from the rerun, leak lemmas that expose disguised
   factoring (§3.1);
 - restricted-model results that are correct inside their models: generic ring, uniform-prime
   CRT model, fixed character families, finite automata (prior art: Coons 2010), fixed-shape
-  identity programs, and factorization over ℚ of fixed polynomial families (§3.2);
+  identity programs, factorization over ℚ of fixed polynomial families, and nested or size-indexed
+  conjunctions of identities whose ring grows with N (§3.2). Without such a restriction,
+  growing-shape identity tests for SEMIPRIME exist iff SEMIPRIME ∈ P, so an unrestricted no-go
+  would be a circuit lower bound (§6.1);
 - factor-free characterizations: μ(N) as a single Jacobi sum and as the sign of one explicit
   permutation, λ(N) as the sign of another, all with complete elementary proofs, and ω(N) mod 2
   as a root number (§3.4). These are information, not algorithms: the permutation signs are
@@ -96,7 +114,9 @@ non-character local factors, such as μ(N) (§6.3). For permutation signs the co
 answer is now exact: a sign family reduces to Jacobi symbols iff its local sign, restricted to the
 family's domain, extends to a character. Next come two single calculations that could
 each close a hub (class numbers mod 2^k, §6.4; twisted second moments at composite modulus,
-§6.2), the growing-shape form of the AKS question (§6.1), and one lattice-point experiment.
+§6.2), and one lattice-point experiment. The growing-shape form of the AKS question now has a model
+and restricted answers; what stays open there is AKS's own shape rule and single-ring programs of
+poly(n) degree (§6.1).
 
 ---
 
@@ -226,8 +246,43 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   all of (ℤ/N)^×, so random bases decide it with one-sided error (co-RP), and Bach's bound makes
   the test deterministic under GRH. No pq and no p²q is Carmichael, so a pass certifies Ω ≥ 3,
   but only on a sparse set: below 10⁶ there are 43 Carmichael numbers and no Carmichael pq.
-  Mixed-character torus analogues are not safe: one of them accepts every twin-prime product
-  q(q + 2). **[known ingredients]** (`rerun-algebraic.md` C16)
+  **[known ingredients]** (`rerun-algebraic.md` C16)
+  - *Torus analogues and Ω = 2.* For odd primes p < q not dividing d, the norm-one torus tests T(d)
+    (exponent N + 1) and L(d) (exponent N − (d/N)) accept pq only if q = p + 2, and T(−3) and L(−3)
+    accept every twin-prime product with p ≥ 5. The Fermat test with pass rate ≥ 1/3 accepts pq
+    exactly when q = 2p − 1 or q = 3p − 2. Carmichael and Lucas–Carmichael never accept pq.
+    **[proved, elementary]** (`work/growing-identity.md` Prop K)
+  - *Census.* Nine such families, run on every odd squarefree pqr ≤ 10¹², certify 9,939 of
+    1.34·10¹¹ (coverage 7.4·10⁻⁸, falling like X^{−0.75}). The enumeration matches brute force to
+    10⁶, and the three-prime Carmichael column (1,000 up to 10¹²) matches Pinch's counts as quoted
+    from memory. **[empirical]** (`work/growing-identity.md` §7)
+- **Kernel certificates are factorizations.** Let H ⊇ (ℤ/N)^× be a finite abelian group with
+  uniform sampling (for example the unit group of (ℤ/N)[X]/(X^r − 1)), or a norm-one torus. Let
+  ψ(x) = x^E·σ(x)^{−1}·χ(x), with E ≠ 1, σ an automorphism fixing the constants and χ a computable
+  character of order k. If ψ(x) = 1 with probability ε, then λ(N) divides
+  k·lcm(1, …, ⌊1/ε⌋)·(E − 1), and Miller's method factors N. So Carmichael, Lucas–Carmichael, torus
+  and Fermat pass-rate certificates all hand over the factors: all 4,048 certificates below 10⁹ were
+  factored from the certificate alone, and Chernick numbers of up to 1,021 bits from N − 1. A kernel
+  test that certified Ω ≥ 3 on a δ-fraction of balanced pqr would factor a δ/2-fraction of balanced
+  semiprimes. For the introspective subgroup {x : x^N = σ_N(x)}, intersecting with the constants
+  bounds the pass rate at N = pq by (k·g)²/((p − 1)(q − 1)), g = gcd(p − 1, q − 1), so it is
+  exponentially small at almost every balanced semiprime, and Theorem B factors the exceptions. E = 1
+  is excluded: a Jacobi-symbol test carries no exponent, and
+  quadratic residuosity is not a computable kernel test. **[proved; a reduction, folklore in the
+  Carmichael case]** (`work/growing-identity.md` Thm B, B′, Cor B1–B3)
+- **Growing shapes read N.** In (ℤ/N)[X]/(X^r − 1), the zero tests [X^N = X^j] give N mod r; over
+  the primes r ≤ 0.69n they give N by CRT. If a program may carry a constant from one ring into
+  another, then in (ℤ/N)[X]/(Φ_r) the sum Σ_{i<r}(X^N·X^{r−c})^i equals r·[N ≡ c (mod r)], and one
+  zero test decides any circuit on these bits. So a uniform family of growing-shape identity tests
+  for SEMIPRIME exists iff SEMIPRIME ∈ P (P/poly for non-uniform families). This is checklist C3
+  applied to identity programs. Conjunctions of zero tests in a single ring, the form AKS has, are
+  not covered. **[proved, elementary]** (`work/growing-identity.md` Prop 0)
+- **The local verdict.** For N = p·m and any identity program over (ℤ/N)[X]/(X^r − 1) with
+  constants, ring operations, maps σ_k : X ↦ X^k and powers g^{P(N)}, P(x) = Σe_i x^i, the reduction
+  mod p is the same program over 𝔽_p[X]/(X^r − 1) with each g^{P(N)} replaced by
+  ∏_i σ_{p^i}(g)^{e_i m^i}. The cofactor enters only through exponents, and it is fully present once
+  p^{ord_r p} > m (C1). **[proved, elementary; 0 mismatches on 299 random programs]**
+  (`work/growing-identity.md` Lemma L)
 - **Summatory differencing.** d(N) = D(N) − D(N − 1), where D(x) = #{(a, b) : ab ≤ x}. Exact D at
   two adjacent integers decides SEMIPRIME: d(N) = 3 means N = p², and d(N) = 4 means pq or p³,
   which a cube test separates. **[proved, elementary]** (`rerun-fourier.md` F3,
@@ -268,13 +323,15 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
 | multiplier conservation law (`hardness.md` Thm 2) | query-only reductions that never see N | — |
 | ℤ/N nullity readouts are uniform-or-split (`frobenius.md` Prop 4); trailing-zero nullity = min_p ν_p (`integer-rank.md` Thm 1) | those readouts | — |
 | power-residue symbols are a function of N mod D (`higher-reciprocity.md`) | bounded symbol families | D grows with the family and can exceed N |
-| pass-rate dichotomy (`semiprime-aks.md`) | multiplicative pass-rate tests | open gap at t = 2; QR is not known factoring-hard |
+| pass-rate dichotomy (`semiprime-aks.md`) | multiplicative pass-rate tests | open gap at t = 2; QR is not known factoring-hard. For computable kernel tests the dichotomy holds outright: pass rate ≥ 1/poly(n) factors N (§3.1, kernel certificates) |
 | no multiplicative random self-reduction (`average-case.md`) | the multiplicative family | — |
 | ω, Ω not k-regular (`additive-functional.md` §4) | finite automata | prior art: Coons 2010 |
 | no fixed-shape identity separates Ω = k from Ω = k + 1 for k ≥ 2; a pure identity that holds for all large semiprimes holds on whole residue classes (`semiprime-identity.md` Thm 1, Cor 1) | fixed-shape programs: fixed integer matrices, N only in polynomial exponents and coefficients, outputs = zero tests mod N (mod N^κ for pure programs), Jacobi symbols of outputs and N mod M₀, under any Boolean combination | computes primality and N mod M but not the top bit of N (C15); fooling pairs differ hugely in size; mod N^κ, κ ≥ 2, for programs that are not pure is heuristic; proof re-read for this update |
 | a single-point elliptic identity [P(N)]Q = O that holds for all large semiprimes forces P = 0 (`semiprime-identity.md` Prop 2) | one rational point of infinite order | the multi-output elliptic version is conditional on Lang–Trotter / Bunyakovsky-type input |
 | the factorization patterns over ℚ of finitely many fixed families F_i(N, x) are constant outside a set of O(H^{1/2}) integers in [1, H], so no function of them equals [Ω(N) = 2] for all large N (`multiplication-representations.md` T1) | factorization over ℚ of fixed polynomial families | Hilbert irreducibility with S. D. Cohen's bound for thin sets; the model cannot compute N mod 3 or primality (C15) |
 | no finite set of permutation-sign features, together with N mod M, separates a semiprime from some N with Ω(N) = 2 + 2t (`permutation-sign.md` Prop 6.4) | CRT-local permutation families whose local sign at p^e depends only on (p mod M, e) | families whose period grows with N (Dickson maps at k > N) are outside it; the features cannot compute the top bit of N (C15) |
+| a nested conjunction of pure fixed-shape identities that accepts every large semiprime accepts every N whose prime factors avoid the identities' bad primes; for AKS identities (X + 1)^N = X^N + 1 the bad primes are 2 and the shapes, so the family is trial division (`growing-identity.md` Cor 1′, Thm A) | identities Π₁, Π₂, … fixed in advance; N runs Π₁, …, Π_{J(N)} with J nondecreasing; pure programs; conjunction of zero tests mod N^κ | AKS is not nested (it uses r(N) only); per-size families escape, and with read-out they reach P (§3.1, growing shapes) |
+| introspection conjunctions ∧_{a∈A} [(X + a)^N = X^N + a] in (ℤ/N)[X]/(X^r − 1), A fixed, accept at most a (1 + 2 ln 2 + o(1))·(k·τ(r − 1)²/r)^{1/3} + o(1) fraction of pairs of k-bit primes; k^{−1/3+o(1)} at r ≈ (2k)² (`growing-identity.md` Lemma C, Thm C) | shape r depending only on the bit size; conjunctions of introspection identities only | uses Siegel–Walfisz inside its range; shapes chosen from N (AKS's rule) and shapes r ≈ n are not covered; the model accepts every prime, so it computes neither N mod 3 nor the top bit of N (C15) |
 
 **Restricted sketches from the rerun (unreviewed).** Each needs a referee before it is cited as a
 theorem, and keeps its model when it is.
@@ -319,6 +376,20 @@ their kernel mod p at the uniform rate 1/(p + 1) for each of three sampling fami
 F(N, x) are reducible over ℚ for about √H of the N ≤ H = 2·10⁵ (E3). The mean Euclid length over units
 mod N shows no divisor term to within 0.0021, while the mean over all residues carries it, through the
 non-units (E4). Each result is about the tested families and sizes.
+
+**Growing shapes (PR #52).** `work/growing-identity.md` ran ten growing-shape families under AKS's shape rule
+(least prime r ∤ N with ord_r(N) > B), with B = ⌊log₂N⌋ (r ≈ n) and B = ⌊log₂²N⌋ (r ≈ n², AKS's size):
+introspection with its Frobenius-cycle and twisted forms, a trace test, a norm-Fermat test, growing
+Fermat bases and a Lucas-type torus test, with Korselt and a factor-using oracle as controls. On every
+odd N in [1001, 100001] and on 4,400 random balanced 48- and 62-bit pq and pqr, none separates Ω = 2
+from Ω = 3; no composite passes the introspection tests in either regime. A trace test's apparent
+preference for pq was a small-N artefact that vanishes once every cofactor N/p exceeds r. A
+cross-characteristic probe evaluated 1,160 local identities in 𝔽_p[X]/(X^r − 1) on every cofactor
+m ≤ 2·10⁵: with classes sharing a factor with the period removed, none separates prime m from
+m = q₁q₂ (max |z| = 2.7). A first run's z = 7.8 was trial division by 17, a factor of the period
+101² − 1, as the fixed-shape theory predicts. Theorem 1's fooling-pair construction needs an auxiliary
+prime ≡ 1 modulo numbers of 80,000 to 1.5 million bits at AKS shapes for 48- to 127-bit N, which is
+where it stops. **[empirical]**
 
 ### 3.4 Factor-free characterizations (information present, extraction open)
 
@@ -480,16 +551,32 @@ What a candidate has to handle, from §1, §3 and the checklist:
   Fermat and Lucas tests use the isolated zero at cofactor 1, and that mechanism stops at
   Ω = 1. The model computes primality and N mod M but not the top bit of N, so the theorem is
   evidence about that model only (C15).
-- **Growing shape is live.** Programs whose shape grows with N, as AKS's own r does, are
-  outside Thm 1. No candidate mechanism is known there; the first step is a model, not a search.
+- **Growing shape: a model, a boundary, restricted no-gos and no candidate**
+  ([`work/growing-identity.md`](work/growing-identity.md)). Programs whose ring grows with N, as AKS's
+  own r does, are outside Thm 1, and Thm 1's construction stops at the auxiliary prime s′, which must
+  be ≡ 1 modulo numbers of 80,000 to 1.5 million bits at AKS shapes. Unrestricted, the question is
+  exactly SEMIPRIME ∈ P: zero tests over the rings (ℤ/N)[X]/(X^r − 1), r ≤ 0.69n, read N by CRT
+  (Prop 0, **[proved, elementary]**). So a general no-go for growing shapes would be a circuit lower
+  bound for a language in NP ∩ coNP, and `rerun-algebraic.md` C2(a) is not a restricted question once
+  the ring grows and read-out is allowed. Restricted no-gos: nested conjunctions of pure identities
+  that accept all large semiprimes are trial division (Thm A, **[proved, model: nested
+  conjunctions]**), and introspection conjunctions at a size-fixed shape r ≥ n^{1+δ} accept a
+  vanishing fraction of balanced semiprimes (Thm C, **[proved, model: size-fixed shapes,
+  introspection conjunctions]**). Lemma L (§3.1) is the growing-shape form of "the cofactor survives
+  only as an exponent". Ten growing families gave no candidate on every odd N ≤ 100,001 and on
+  random 48- and 62-bit inputs (§3.3).
 - **Universally quantified congruences carry one-sided count information, on a sparse set.**
   By Korselt, a composite N with N ∣ a^N − a for all a has at least three prime factors (C14).
   The property is testable: the Fermat liars form a subgroup, so random bases give a co-RP test,
   and Bach's bound makes it deterministic under GRH. But it holds only on a sparse set (below
   10⁶ there are 43 Carmichael numbers and no Carmichael pq), and analogues built from other
-  tori are not automatically one-sided: the norm-1 torus test accepts every twin-prime product
-  q(q + 2). *(Corrected 2026-11-30. This bullet used to say that such properties "are not
-  testable with poly(n) bases in general"; see §4.2.)*
+  tori are not automatically one-sided: the norm-one torus tests accept pq only at twin-prime
+  products p(p + 2), and for d = −3 at all of them with p ≥ 5 (Prop K, §3.1). A census to
+  10¹² puts the coverage of Ω = 3 by nine Korselt-type families at 7.4·10⁻⁸, falling like X^{−0.75}.
+  And every certificate is a factorization (Thm B, §3.1), so certifying Ω ≥ 3 this way on a dense
+  set of pqr would factor semiprimes on average. This route to SEMIPRIME is at least as hard as
+  average-case semiprime factoring. *(Corrected 2026-11-30. This bullet used to say that such
+  properties "are not testable with poly(n) bases in general"; see §4.2.)*
 - **Guess-indexed families factor N.** If an identity's passing set depends on
   (p mod r, q mod r), running every guess over the small primes r factors N (§3.1, residue
   leakage). A useful family needs a guess-independent passing set.
@@ -505,13 +592,22 @@ What a candidate has to handle, from §1, §3 and the checklist:
   size. The Fermat-liar group of pq is (ℤ/g)² with g = gcd(p − 1, q − 1), so its size is a
   perfect square; that is information, not a test.
 
-Next steps (R2, `rerun-merged.md` §3.4): (a) define a poly-size growing-shape model and either
-extend Thm 1 to it or find the step that fails, looking first at the choice of the auxiliary
-prime s′, whose Chebotarev conditions grow with the shape; (b) a census of the Ω = 3 integers up
-to 10⁹ certified by the pure Korselt-type families, with a proof that each family never fires on
-Ω = 2, p²q included (this calibrates; it does not decide); (c) a search for introspective
-subgroups, other than power-map kernels, whose fullness holds at every semiprime and fails on a
-dense set of Ω ≥ 3 integers. No candidate for (c) exists yet. The literature map of
+Steps (a)–(c) of R2 (`rerun-merged.md` §3.4) are done (`work/growing-identity.md`). (a) The model
+ladder is fixed shape, nested, per size, per input (AKS's rule) and read-out; Thm 1 extends to nested
+conjunctions (Thm A), its construction fails at s′ as predicted, and with read-out the model is P
+(Prop 0). (b) The census ran to 10¹², not 10⁹. Carmichael and Lucas–Carmichael never fire on Ω = 2,
+p² included; the torus and pass-rate families do fire on Ω = 2, at twin-prime products and at
+p(2p − 1) and p(3p − 2) (Prop K). (c) In a group containing the constants, an introspective subgroup
+cannot be full at every semiprime: its constants are Fermat-liar-like, so its pass rate at pq is at
+most (k·g)²/((p − 1)(q − 1)) with g = gcd(p − 1, q − 1), and where it is not small Theorem B factors N
+(Cor B3). What is left of (c) is subgroups given by generators rather than sampled from a group
+containing the constants, such as AKS's ⟨X + a⟩, whose fullness is an introspection conjunction
+(Thm C). Open, in order: introspection conjunctions under
+AKS's own shape rule, where Thm C's union bound over shapes fails; shapes r ≈ n; and the honest form
+of C2(a), whether one ring of poly(n) degree can decide SEMIPRIME by a single zero test without
+read-out. A proof that it cannot would be a lower bound for single-ring algebraic programs; a
+positive answer would be an AKS-style identity for SEMIPRIME. Φ_k-tori and CM curves were not
+censused, and an elliptic form of Thm B is not proved. The literature map of
 semiprimality and almost-primality testing (Frobenius and Lucas pseudoprimes restricted to two
 prime factors, the N^{1/3} reformulation) is still to do. The concrete AKS-style
 characterizations in hand are the faces of μ(N) in §6.3.
@@ -717,8 +813,10 @@ The merged ranking, with the reasons for each position, is in
 3. **Twisted second moments at composite modulus (R4, §6.2).** Redo Young's or Bettin's
    off-diagonal analysis with a Möbius decomposition over d₁, d₂ ∣ N and classify every divisor
    term as size-like or count-like; compute M(h, N) exactly for N ≈ 10³–10⁴ as a check.
-4. **Growing-shape AKS identities (R2, §6.1).** Define the model, then extend Thm 1 or find where
-   it fails; run the Korselt coverage census alongside.
+4. **Growing-shape AKS identities (R2, §6.1).** The model, the nested and size-fixed cases and the
+   Korselt census are done (`work/growing-identity.md`). Next: introspection conjunctions under AKS's
+   own shape rule, then whether a single ring of poly(n) degree decides SEMIPRIME by one zero test
+   without read-out. An independent referee for Prop 0 and Thms A–C should come first.
 5. **Exact hyperbola counting with a unit twist (R5, §6.2).** Count hull vertices for
    x² + xy − y² in one fundamental domain of the unit action, for X ≤ 10¹², and look for
    self-similarity under the unit. The prediction is growth like X^{1/3}.
@@ -749,7 +847,8 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 `ideas/rerun-algebraic.md` (PR #44), `work/semiprime-identity.md` (PR #45),
 `ideas/rerun-wildcard.md` (PR #46) and `ideas/rerun-analytic.md` (PR #47), merged in
 [`ideas/rerun-merged.md`](ideas/rerun-merged.md); `work/permutation-sign.md` (PR #49);
-`ideas/rerun-geometry.md` (PR #50); and `work/multiplication-representations.md` (PR #51).*
+`ideas/rerun-geometry.md` (PR #50); `work/multiplication-representations.md` (PR #51); and
+`work/growing-identity.md` (PR #52).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate

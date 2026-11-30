@@ -1,0 +1,8 @@
+== Part R: rarity of introspection, count vs bound r * ceil(L / o)
+   p= 101 r=  5 d=ord_r(p)= 1 o=ord(X+1)=             100  introspective m <= 400000:   4000; worst window of length 100:     1 <= bound 5
+   p= 101 r=  7 d=ord_r(p)= 6 o=ord(X+1)=         7212100  introspective m <= 400000:      3; worst window of length 400000:     3 <= bound 7
+   p= 103 r=  7 d=ord_r(p)= 6 o=ord(X+1)=         1274847  introspective m <= 400000:      4; worst window of length 400000:     4 <= bound 7
+   p= 107 r= 11 d=ord_r(p)=10 o=ord(X+1)=    154280690366  introspective m <= 400000:      3; worst window of length 400000:     3 <= bound 11
+   p= 109 r= 13 d=ord_r(p)= 4 o=ord(X+1)=          154440  introspective m <= 400000:     12; worst window of length 154440:     4 <= bound 13
+   p= 113 r=  7 d=ord_r(p)= 1 o=ord(X+1)=             112  introspective m <= 400000:   3572; worst window of length 112:     1 <= bound 7
+   p= 131 r=  3 d=ord_r(p)= 2 o=ord(X+1)=             390  introspective m <= 400000:   2052; worst window of length 390:     2 <= bound 3
