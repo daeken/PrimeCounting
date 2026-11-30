@@ -1,0 +1,352 @@
+# Known-Results Map: The Complexity of Counting Prime Factors
+
+**Maintained by:** the novelty-checker / literature-scout thread.
+**Purpose:** a reference map of what is *already known* about computing
+$\omega(N)$ and $\Omega(N)$ (and the tightly-coupled functions $\mu$, $\lambda$,
+squarefreeness, $\varphi$, $\sigma$), so that ideas produced elsewhere in the
+project can be quickly classified as **known**, **partially known**, or
+**novel**. When an idea arrives, find its nearest family below and check it
+against the baselines, reductions, dead-ends, and lower bounds listed there.
+
+> **One-sentence state of the art (classical):** No algorithm is known that
+> computes $\omega(N)$ or $\Omega(N)$ — or even decides whether $N$ is
+> squarefree, or whether $N$ is a product of exactly two primes — in time
+> polynomial in $\log N$ without, in effect, factoring $N$; and it is *not
+> known* that doing so would be any easier than factoring, nor that it would
+> imply a factoring algorithm.
+
+---
+
+## 0. How to use this map (classification protocol)
+
+For an incoming idea, answer in order:
+
+1. **What does it actually compute?** $\omega$, $\Omega$, parity of either
+   ($\mu$/$\lambda$), squarefreeness, or a proxy ($\varphi$, $\sigma$, $d$,
+   number of square roots mod $N$)? Jump to the matching section.
+2. **What model / resource?** Classical deterministic, classical randomized,
+   quantum, or a restricted model (bounded-depth circuits, algebraic/arithmetic
+   circuits)? The answer changes everything — see §4 (quantum) and §6 (lower
+   bounds).
+3. **Does it hit a listed dead-end (§7) or a known reduction (§3)?** If it
+   silently reduces to $\varphi$, $\sigma$, counting square roots mod $N$, or
+   full factoring, it is **not novel** unless it carries a genuinely new idea
+   for *that* harder problem.
+4. **If it's an analytic/Fourier/log-based idea (§5):** does it explain how it
+   escapes Perron/Mellin inversion cost *and* the Möbius-randomness barrier?
+   If not, flag as **known dead-end family**.
+
+Tag each verdict with the specific baseline/reduction it matches, and link
+back to the entry here.
+
+---
+
+## 1. Definitions and the functions in play
+
+For $N = \prod_i p_i^{a_i}$:
+
+| Symbol | Name | Definition | Note |
+|---|---|---|---|
+| $\omega(N)$ | number of **distinct** prime factors | $\#\{p_i\}$ | the project's primary target |
+| $\Omega(N)$ | number of prime factors **with multiplicity** | $\sum_i a_i$ | the project's other target |
+| $\mu(N)$ | Möbius | $0$ if $N$ not squarefree, else $(-1)^{\omega(N)}$ | encodes squarefreeness + $\omega \bmod 2$ |
+| $\lambda(N)$ | Liouville | $(-1)^{\Omega(N)}$ | completely multiplicative $=\Omega \bmod 2$ |
+| $\varphi(N)$ | Euler totient | $\#(\mathbb{Z}/N)^\times$ | factoring-equivalent (see §3) |
+| $\sigma(N),\,d(N)$ | sum / number of divisors | $\prod \frac{p_i^{a_i+1}-1}{p_i-1}$, $\prod(a_i+1)$ | factoring-equivalent (see §3) |
+| "squarefree" | — | every $a_i = 1$, i.e. $\omega = \Omega$, i.e. $\mu(N)\neq 0$ | status **open** (see §2, §3) |
+| "squarefull / powerful" | — | every $a_i \ge 2$ | — |
+
+Key identities the classifier will reuse:
+
+- $N$ squarefree $\iff \omega(N)=\Omega(N) \iff \mu(N)\neq 0$.
+- $N$ is a **prime power** ($\omega=1$) is **decidable in P** — see §2 — so the
+  first genuinely open case of "counting" is $\omega(N)=2$ vs $\ge 2$.
+- $\lambda(N) = (-1)^{\Omega(N)}$, so "$\Omega \bmod 2$ in P" $\iff$ "Liouville
+  in P"; and $\mu$ packages squarefreeness together with $\omega \bmod 2$.
+
+---
+
+## 2. What **is** in polynomial time (the "already solved" shelf)
+
+Anything an idea leans on from this list is *not* where the novelty can be; these
+are settled.
+
+- **GCD, modular exponentiation, Jacobi symbol** — classical; Jacobi symbol in
+  $O(\log^2 N)$ via quadratic reciprocity (no factoring needed).
+- **Primality testing — $\omega(N)=1$ vs $N$ prime.** AKS: Agrawal, Kayal,
+  Saxena, *PRIMES is in P*, Annals of Math. **160** (2004), 781–793.
+  Deterministic, polynomial in $\log N$.
+  [annals](https://annals.math.princeton.edu/2004/160-2/p12) ·
+  [paper PDF](https://www.cse.iitk.ac.in/users/nitin/papers/aug02.pdf)
+- **Perfect-power detection & root extraction** — decide if $N=m^k$ ($k\ge2$)
+  and find $m,k$, in essentially linear time. D. J. Bernstein, *Detecting
+  perfect powers in essentially linear time*, Math. Comp. **67** (1998),
+  1253–1283.
+  [AMS](https://www.ams.org/journals/mcom/1998-67-223/S0025-5718-98-00952-1)
+- **Prime-power detection ($\omega(N)=1$) is therefore in P:** strip maximal
+  perfect-power structure with Bernstein, then test the base with AKS. So an
+  $\omega$-oracle gives *nothing new* at the $\omega=1$ level — see §8.
+- **Squarefree factorization of polynomials over a finite field** — $\gcd(f,f')$
+  in deterministic poly time (Euclid). The **integer analogue is exactly what is
+  not known** (§3) — this contrast is the single most important thing to
+  understand before proposing a "just take a derivative / gcd" style idea.
+
+**Not known to be in P:** integer squarefree testing; $\omega$; $\Omega$; $\mu$;
+$\lambda$; $\varphi$; $\sigma$; $d$; full factoring; **semiprime recognition**
+(is $N=pq$?).
+
+---
+
+## 3. The central baseline and the reduction web
+
+### 3.1 The baseline: counting is not known to beat factoring
+
+> "Neither can we count the prime factors of a number in any way better than
+> finding them all."
+> — Eric Bach, *Intractable Problems in Number Theory*, CRYPTO '88, LNCS 403,
+> pp. 77–93.
+> [Springer PDF](https://link.springer.com/content/pdf/10.1007/0-387-34799-2_7.pdf)
+
+And on squarefreeness specifically:
+
+> "…one might ask … if extracting the squarefree part of a number, or just
+> deciding if it is squarefree, takes less time than computing the full
+> factorization; **no such result is known.**" — Bach, *op. cit.*
+
+So **full factoring is the universal upper bound**: factoring $N$ yields
+$\omega,\Omega,\mu,\lambda,\varphi,\sigma,d$ and squarefreeness immediately. The
+open question is whether any of them is strictly *easier*.
+
+The canonical catalogue of these open problems: **Adleman & McCurley, *Open
+Problems in Number Theoretic Complexity, II*, ANTS-I, LNCS 877 (1994),
+291–322** — the first stop to confirm a problem is a recognized open one.
+
+### 3.2 Reductions (what reduces to what)
+
+| Function $f(N)$ | Known relation to factoring | Reference |
+|---|---|---|
+| $\varphi(N)$ | computing $\varphi$ **$\Rightarrow$ factor $N$** (so $\varphi \in \mathrm{P} \iff$ FACTOR $\in\mathrm{P}$, randomized) | G. Miller, *Riemann's Hypothesis and Tests for Primality*, JCSS **13** (1976), 300–317 |
+| $\sigma(N)$ (and $\sigma_k$) | computing $\sigma$ **$\Rightarrow$ factor $N$** (random poly-time); factoring $\equiv$ computing sum-of-divisors | Bach, Miller, Shallit, *Sums of Divisors, Perfect Numbers and Factoring*, SIAM J. Comput. **15** (1986), 1143–1154 ([PDF](https://cs.uwaterloo.ca/~shallit/Papers/spf.pdf)) |
+| class number of $\mathbb{Q}(\sqrt{\pm N})$ | $\Rightarrow$ factor $N$ | Shanks 1971 (via Bach, *op. cit.*) |
+| discrete log mod $N$ | $\Rightarrow$ factor $N$ | Bach, *op. cit.* |
+| $\#\{$square roots of a QR mod $N\} = 2^{\omega(N)}$ (odd $N$) | relates to $\omega$, but **"does not immediately imply a polynomial-time equivalence"**; counting square roots mod $N$ is itself not known easier than factoring | Bach, *op. cit.* |
+| $\omega(N)$, $\Omega(N)$ | **No reduction known in either direction** vs factoring | — (open; see §8) |
+
+**Reading for the classifier:** an idea that computes $\omega$ by way of
+$\varphi$, $\sigma$, or counting square roots mod $N$ has reduced the target to
+a problem **as hard as factoring** — not progress unless it also cracks that
+problem. Flag as *partially known / circular*.
+
+---
+
+## 4. Quantum results (the problem is "easy" quantumly)
+
+- **Shor** factors (and solves discrete log) in quantum polynomial time:
+  P. Shor, *Polynomial-Time Algorithms for Prime Factorization and Discrete
+  Logarithms on a Quantum Computer*, SIAM J. Comput. **26** (1997), 1484–1509.
+  **Corollary:** $\omega,\Omega,\mu,\lambda,\varphi,\sigma,d$ and squarefreeness
+  are all in **BQP**. *The entire counting problem is open only classically.*
+- **Quantum squarefree decomposition** without full factoring:
+  Li, Peng, Du, Suter et al., *An efficient exact quantum algorithm for the
+  integer square-free decomposition problem*, Sci. Rep. **2**, 260 (2012);
+  arXiv:[1108.5848](https://arxiv.org/pdf/1108.5848).
+- **Recent, structure-exploiting:** *The Jacobi Factoring Circuit* (2024),
+  low-resource quantum factoring of moduli like $N=p^2q$ via Jacobi symbols —
+  arXiv:[2412.12558](https://arxiv.org/html/2412.12558v3). Relevant to any idea
+  that singles out squarefull / repeated-factor structure.
+
+**For the classifier:** a quantum proposal that "counts prime factors" is almost
+certainly subsumed by Shor unless it beats Shor's resource cost or targets a
+model where Shor doesn't apply. Classical is the only frontier for the project's
+P conjecture.
+
+---
+
+## 5. The analytic / Fourier / log-of-$N$ perspective — and why it stalls
+
+This is the family Sera flagged as of special interest. The analytic theory is
+*rich* but every known result here describes **distributions and averages**, or
+gives **closed-form transforms whose single coefficients are hard to extract**.
+Any idea in this family must confront that gap head-on.
+
+### 5.1 Statistics of $\omega,\Omega$ (averages, not pointwise)
+
+- **Hardy–Ramanujan (1917):** the normal order of $\omega(n)$ is $\log\log n$;
+  almost all $n$ have $\omega(n) = (1+o(1))\log\log n$. (*Quart. J. Math.* 48,
+  76–92.) Turán's second-moment proof is the clean modern version.
+- **Erdős–Kac (1940):** $\dfrac{\omega(n)-\log\log n}{\sqrt{\log\log n}}
+  \to \mathcal{N}(0,1)$ — $\omega$ is asymptotically Gaussian. (*Amer. J. Math.*
+  62, 738–742.)
+- **Landau (1900):** $\#\{n\le x : \Omega(n)=k\} \sim
+  \dfrac{x}{\log x}\dfrac{(\log\log x)^{k-1}}{(k-1)!}$.
+
+> **Dead-end warning (density ≠ pointwise).** These say what $\omega(N)$ looks
+> like *on average over a range*. For a **specific** $N$ they give only
+> $\approx \log\log N$ with fluctuations of order $\sqrt{\log\log N}$, while the
+> true value ranges from $1$ to $\sim \log N/\log\log N$. No pointwise algorithm
+> follows. "$\omega(N)\approx\log\log N$" is not an answer.
+
+### 5.2 Dirichlet-series / Mellin ("Fourier on the multiplicative line") transforms
+
+These are the natural "work in the logarithm / frequency domain" objects, all
+with clean Euler products:
+
+$$\sum_n \frac{1}{n^s}=\zeta(s),\quad
+\sum_n \frac{\mu(n)}{n^s}=\frac{1}{\zeta(s)},\quad
+\sum_n \frac{\lambda(n)}{n^s}=\frac{\zeta(2s)}{\zeta(s)},$$
+$$\sum_n \frac{d(n)}{n^s}=\zeta(s)^2,\quad
+\sum_n \frac{2^{\omega(n)}}{n^s}=\frac{\zeta(s)^2}{\zeta(2s)},\quad
+\sum_n \frac{z^{\omega(n)}}{n^s},\ \sum_n \frac{z^{\Omega(n)}}{n^s}\ \text{(Selberg–Delange)}.$$
+
+The **Selberg–Delange method** extracts *mean values* of $z^{\omega(n)}$ and
+friends from these Euler products — again averages over ranges, by contour
+integration of $\zeta(s)^z$.
+
+> **Dead-end warning (inversion cost).** Recovering the single coefficient
+> $a(N)$ from a Dirichlet series needs a Perron/Mellin inversion — a contour
+> integral requiring the function's behavior over a *range* near $N$, not
+> $\mathrm{poly}(\log N)$ local evaluation. There is **no known way** to read off
+> the $N$-th coefficient of $1/\zeta(s)$, $\zeta(2s)/\zeta(s)$, or
+> $\zeta(s)^2/\zeta(2s)$ at a specific $N$ without, in effect, factoring $N$. A
+> proposal that "just inverts the Dirichlet/Fourier transform" has hidden this
+> cost and is **not novel** until it says how it is paid.
+
+### 5.3 The Möbius-randomness barrier (why "simple/structured" is suspect)
+
+- **Sarnak's conjecture / Möbius randomness principle:** $\mu$ is
+  (conjecturally) asymptotically orthogonal to every "low-complexity"
+  (zero-entropy, deterministic) sequence. P. Sarnak, *Three lectures on the
+  Möbius function, randomness and dynamics* (2011).
+- **Chowla's conjecture:** higher-order autocorrelations of $\mu$/$\lambda$
+  vanish — i.e. the sign pattern of $\Omega \bmod 2$ is "random."
+
+Heuristic consequence for this project: the parity bits $\mu(N),\lambda(N)$ —
+hence $\omega\bmod2,\ \Omega\bmod2$ — are believed to behave pseudorandomly, so
+any *structured/closed-form/low-complexity* extraction of them is conjecturally
+impossible. This is the deep reason the Fourier/log family keeps failing, and it
+is backed by *proven* restricted-model lower bounds in §6.
+
+---
+
+## 6. Lower bounds in restricted models (proven obstructions)
+
+These are theorems, not conjectures — they rule out *simple* circuits and are
+the sharpest "this won't be easy" evidence.
+
+- **Möbius / Liouville vs bounded-depth circuits.** Ben Green, *On (not)
+  computing the Möbius function using bounded depth circuits*, Combin. Probab.
+  Comput. **21** (2012), 942–951; arXiv:[1103.4991](https://arxiv.org/abs/1103.4991).
+  Main result: for any $\mathrm{AC}^0$ function $F$,
+  $\mathbb{E}_{x<N}\,\mu(x)F(x)=O\!\big(\exp(d\log n - c\,n^{1/(6d)})\big)=o(1)$
+  — $\mu$ (and $\lambda$) have vanishing correlation with any constant-depth
+  poly-size circuit. **Bourgain** later removed the depth restriction on the
+  bound. Motivated directly by Sarnak's programme (§5.3).
+- **Squarefreeness is not detectable by bounded-depth circuits** (via
+  Linial–Mansour–Nisan Fourier concentration) and **primality is not in
+  $\mathrm{AC}^0$** — both cited within Green's paper as companion facts.
+
+**For the classifier:** any idea that amounts to a constant-depth / low-degree /
+"local" computation of $\mu,\lambda$, parity of $\omega/\Omega$, or
+squarefreeness is **already refuted** in that model. Novelty requires either a
+genuinely non-$\mathrm{AC}^0$ mechanism or a result *about* these barriers.
+
+---
+
+## 7. Known dead-end families (quick-reject list for idea generators)
+
+1. **"Closed-form Dirichlet/Fourier/Mellin inversion of $\omega$."** Blocked by
+   Perron-inversion cost (§5.2) + Möbius randomness (§5.3, §6).
+2. **"Use the $\omega=1$ (prime-power) case."** Already in P (§2); the real
+   difficulty begins at $\omega=2$ (§8).
+3. **"Reduce to $\varphi$, $\sigma$, or $d$."** Those are factoring-equivalent
+   (§3.2) — circular.
+4. **"Count square roots / quadratic residues mod $N$ to read $2^{\omega(N)}$."**
+   Counting square roots mod $N$ is not known to be easier than factoring
+   (Bach, §3.2).
+5. **"Approximate $\omega\approx\log\log N$."** An average only; worthless for a
+   specific $N$ (§5.1).
+6. **"Low-depth / local / small-circuit sieve for $\mu$ or squarefreeness."**
+   Refuted in $\mathrm{AC}^0$ (§6).
+7. **"Derivative/gcd trick, as over $\mathbb{F}_q[x]$."** The polynomial
+   squarefree-test ($\gcd(f,f')$) has **no known integer analogue** — the whole
+   open problem (§2).
+8. **Quantum "counting" proposals** are subsumed by Shor unless they beat it or
+   change model (§4).
+
+An idea surviving all eight *and* offering a concrete mechanism is a **novelty
+candidate** worth deep review.
+
+---
+
+## 8. Implication facts (what "$\Omega \in \mathrm{P}$" would and wouldn't mean)
+
+Headline facts the PI asked to surface:
+
+- **Upper bound (trivial):** FACTOR $\in\mathrm{P}\Rightarrow
+  \omega,\Omega,\mu,\lambda,\varphi,\sigma,d,\text{squarefree}\in\mathrm{P}$.
+- **No known downward reduction.** It is **not known** that
+  $\omega\in\mathrm{P}$ or $\Omega\in\mathrm{P}$ implies FACTOR $\in\mathrm{P}$.
+  By current knowledge, **proving the project's conjecture ($\Omega\in$ P) would
+  be a major result but would *not* automatically yield a factoring algorithm /
+  break RSA.** (Bach: counting is not *known* to be easier than factoring, but
+  no equivalence is proven either.)
+- **…yet the alarming case is small.** Recognizing $\Omega(N)=2$ /
+  $\omega(N)=2$ — i.e. detecting that $N$ is a **semiprime** $pq$ — in
+  $\mathrm{poly}(\log N)$ is **open and believed hard** (these are exactly RSA
+  moduli). So even a *partial* counter — distinguishing $\omega=1$ (in P) from
+  $\omega=2$ from $\omega\ge3$ — would already be striking.
+- **$\mu\in\mathrm{P}\Rightarrow$ squarefree testing $\in\mathrm{P}$** (since
+  $\mu(N)\neq0\iff$ squarefree). Squarefree testing is the key open sub-problem;
+  best unconditional bound is $N^{1/6+o(1)}$ (§9), far from
+  $\mathrm{poly}(\log N)$.
+- **$\{\omega,\Omega\}\in\mathrm{P}\Rightarrow$ squarefree testing $\in\mathrm{P}$**
+  (since squarefree $\iff\omega=\Omega$).
+- **$\varphi\in\mathrm{P}\iff$ FACTOR$\in$P** (Miller); **$\sigma\in\mathrm{P}\iff$
+  FACTOR$\in$P** randomized (Bach–Miller–Shallit). Routing a counting idea
+  through $\varphi$ or $\sigma$ buys nothing.
+
+**Net:** the cleanest "surprising but not RSA-breaking" target is $\omega$ or
+$\Omega$ *directly*; the moment an approach passes through $\varphi,\sigma$, or
+semiprime recognition, it has taken on full factoring difficulty.
+
+---
+
+## 9. Squarefree testing — the key open sub-problem, in detail
+
+Because squarefreeness sits underneath $\mu$, $\omega$-vs-$\Omega$, and much of
+the Fourier story, its precise status matters.
+
+- **The open question (verbatim framing):** "can one determine whether
+  $N\in\mathbb{Z}$ is squarefree more rapidly than by factoring it?" — "a
+  long-standing question in algorithmic number theory."
+  Booker, Hiary, Keating, *Detecting squarefree numbers*, Duke Math. J. **164**
+  (2015), 1735–1766; arXiv:[1304.6937](https://arxiv.org/pdf/1304.6937).
+- **Best unconditional:** Pollard–Strassen gives squarefree testing in
+  $O_\varepsilon(N^{1/6+\varepsilon})$, improvable to
+  $O(N^{1/6 - c/\log\log N})$ — **exponential in $\log N$**, practical only to
+  $\sim10^{70}$, and at that size "it is always better to try to factor"
+  (*op. cit.*).
+- **Conditional:** a GRH-based method is conjectured (not proven) to run in
+  $\exp[(\log N)^{2/3+o(1)}]$ — **subexponential, still super-polynomial.**
+- **Restricted model:** not detectable by bounded-depth circuits (§6).
+
+No $\mathrm{poly}(\log N)$ algorithm — unconditional or under GRH — is known.
+
+---
+
+## 10. Reference index (by topic)
+
+- **Surveys / open-problem lists:** Bach, *Intractable Problems in Number
+  Theory*, CRYPTO '88 ([PDF](https://link.springer.com/content/pdf/10.1007/0-387-34799-2_7.pdf)) · Adleman & McCurley, *Open Problems in Number Theoretic Complexity II*, ANTS-I 1994.
+- **In P:** AKS primality ([annals](https://annals.math.princeton.edu/2004/160-2/p12)) · Bernstein perfect powers ([AMS](https://www.ams.org/journals/mcom/1998-67-223/S0025-5718-98-00952-1)).
+- **Factoring-equivalence:** Miller 1976 ($\varphi$) · Bach–Miller–Shallit 1986 ($\sigma$) ([PDF](https://cs.uwaterloo.ca/~shallit/Papers/spf.pdf)).
+- **Quantum:** Shor 1997 · Li–Peng–Du 2012 squarefree decomposition ([arXiv](https://arxiv.org/pdf/1108.5848)) · Jacobi Factoring Circuit 2024 ([arXiv](https://arxiv.org/html/2412.12558v3)).
+- **Lower bounds / randomness:** Green 2012 Möbius–$\mathrm{AC}^0$ ([arXiv](https://arxiv.org/abs/1103.4991)) · Sarnak 2011 Möbius randomness · Chowla conjecture.
+- **Analytic statistics:** Hardy–Ramanujan 1917 · Erdős–Kac 1940 · Landau 1900 · Selberg–Delange method.
+- **Squarefree status:** Booker–Hiary–Keating 2015 ([arXiv](https://arxiv.org/pdf/1304.6937)).
+
+---
+
+*Living document — extend as the project's threads surface new ideas and as
+classifications are made. When you classify an idea, cite the section here it
+matched.*
