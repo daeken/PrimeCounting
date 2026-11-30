@@ -1,5 +1,9 @@
 # The Consistency Gate: factor refinement discharges cross-query consistency
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Fact 1.1 (coprime bases, known) and Lemma 1.3 stand. **Lemma 1.2's proof is wrong** (C10: exact division keeps primes by valuation) and its conclusion is vacuous (C4). **Theorem 1 holds only for linear relations through the incidence matrix M**; polynomial-time tests on public atoms (b > 1 forces ω(b) ≥ 1; prime or prime-power atoms force 1) break the sampler (C12). **Corollary 2 and Theorem 3 are withdrawn**; Theorem 3 would in any case be oracle elimination, not a separation (C17). The GRH box below is withdrawn. The §6 numerics confirm a tautology (a prime dividing a number coprime to N does not divide N).
+
+> **[WITHDRAWN by the 2026-11-30 audit: the conclusions in this box do not follow. The moduli involved exceed the range where GRH error terms beat the main terms (checklist C6), and nothing below is made unconditional by GRH.]**
+>
 > **⚡ Hypothesis-status update (2026-11-30): GRH is now a theorem.** Alpöge (with Anthropic's
 > Claude, 20 Nov 2026; Lean-verified) proved GRH for Dirichlet $L$-functions. Every
 > **(H1) GRH / "GRH for one large modulus"** input below is *exactly* effective prime
@@ -29,17 +33,17 @@ simulator, and — being a prime of coprime-to-`N` integers — is itself **copr
 holds for the better reason that the simulator can **enforce** every consistency constraint in `poly(n)`
 time without factoring anything. Concretely:
 
-- **[proved, unconditional, algebraic]** **Theorem 1 (Consistency Gate).** For any adaptive polynomial
+- **[RESTRICTED 2026-11-30: linear relations through M only, checklist C12]** **Theorem 1 (Consistency Gate).** For any adaptive polynomial
   query schedule, the online simulator that answers `ω(Q_i) = ω_{≤y}(Q_i) + Σ_{b∈B : b∣Q_i} \hatω(b)`,
   where `B` is the running **coprime base** of the large query parts and `\hatω(b)` is a single sampled
   count per atom, reproduces **every** multiplicative-consistency relation of the true `ω`-transcript with
   **probability 1**, using only `gcd` and exact division — **no factoring of any hard integer**.
-- **[proved]** **Corollary 2 (genericity WLOG).** The coprime base `B` of any schedule is
+- **[WITHDRAWN 2026-11-30]** **Corollary 2 (genericity WLOG).** The coprime base `B` of any schedule is
   **multiplicatively generic** (`gcc.md` §5) — pairwise coprime, residue-defined, coprime to `N`. So the
   general case **reduces to** the generic case (`gcc.md` Thm 2 / `gcc-archimedean.md` Thm C) by a fixed
   **deterministic incidence map**, and indistinguishability transfers. No "consistency-exploiting" hard
   case survives.
-- **[assembled, conditional]** **Theorem 3 (bare `ω`-oracle ⇏ factoring).** Combining §2 (dichotomy),
+- **[WITHDRAWN 2026-11-30]** **Theorem 3 (bare `ω`-oracle ⇏ factoring).** Combining §2 (dichotomy),
   the two blindness theorems, and the Gate: under the explicitly-listed hypotheses **{polynomial-query
   model; GRH; BV-for-primes-in-sub-bands; Erdős–Kac-for-`f(pq)`-in-sub-bands}**, there is a `PPT` simulator
   rendering the `ω`-oracle useless, so `FACTOR ∈ P^{ω} ⇒ FACTOR ∈ P`. The hypotheses are inherited from
@@ -111,7 +115,7 @@ quadratic BDS version, ample for `poly(n)`.)*
 
 Two structural facts make the coprime base exactly the right object here.
 
-**Lemma 1.2 (atoms are residue-defined).** Each coprime-base atom `b` of `{f_i(N)}` is a **residue-defined
+**Lemma 1.2 (atoms are residue-defined).** **[WITHDRAWN 2026-11-30: proof ignores valuations, checklist C10; conclusion vacuous, C4]** Each coprime-base atom `b` of `{f_i(N)}` is a **residue-defined
 divisor**: there is an `N`-independent family of root-sets `E_b(r) ⊆ ℤ/r` such that
 > `r ∣ b  ⟺  N \bmod r ∈ E_b(r)`,
 and hence `ω(b) = Σ_r [\,N \bmod r ∈ E_b(r)\,]` is `σ(R(N))`-measurable, `R(N) = (N \bmod r)_r`.
@@ -143,7 +147,7 @@ fresh `ω_{>y}`-sample **per query**.
 
 ### 2.1 Consistency is exact
 
-**Theorem 1 (Consistency Gate).** For any adaptive polynomial query schedule, the base simulator's
+**Theorem 1 (Consistency Gate).** **[RESTRICTED 2026-11-30 to linear relations through M; public-atom tests break it, checklist C12]** For any adaptive polynomial query schedule, the base simulator's
 transcript satisfies **every** multiplicative-consistency relation that the true `ω`-transcript satisfies,
 with **probability 1**, in `poly(n)` time, **without factoring any atom**.
 
@@ -204,7 +208,7 @@ consistency exactly**.
 
 ## 3. Genericity is WLOG  [proved, modulo imported inputs]
 
-**Corollary 2 (reduction, general ⟶ generic).** The coprime base `B` of any adaptive polynomial schedule
+**Corollary 2 (reduction, general ⟶ generic).** **[WITHDRAWN 2026-11-30]** The coprime base `B` of any adaptive polynomial schedule
 is a **multiplicatively-generic** query set (`gcc.md` §5): pairwise coprime (disjoint prime supports) and
 no atom a product/power of the others (coprimality ⇒ an atom shares no prime with the product of the
 rest). The true transcript and the base-simulator transcript are **both** `M·(·)` for their respective
@@ -237,7 +241,7 @@ cannot help factor `N`. Both halves of the dichotomy point the same way: the coi
 
 Collecting the program's pieces with every hypothesis named.
 
-**Theorem 3 (bare `ω`-oracle ⇏ factoring).** Let `A` be a `poly(n)`-time machine with a bare count oracle
+**Theorem 3 (bare `ω`-oracle ⇏ factoring).** **[WITHDRAWN 2026-11-30: rests on withdrawn results; and checklist C17]** Let `A` be a `poly(n)`-time machine with a bare count oracle
 (`ω`, equivalently `Ω`, `d`, or `2^{ω}`; §Taxonomy of `oracle-separation.md`), issuing `t = poly(n)`
 adaptive queries, run on random RSA semiprimes `N = pq` (`p,q` independent uniform in `[√N/2,√N]`).
 Assume:

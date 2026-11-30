@@ -1,5 +1,9 @@
 # Closing the Archimedean coordinate of the Coprimality Conjecture
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). **Theorem A survives** for the mean of one fixed query, moduli ≤ N^{1/4−ε}; its threshold and Lipschitz corollaries are withdrawn (C5). **Prop 4.1 survives** with d fixed and log C = o(log N). **Cor 4.2 is withdrawn.** **Cor 4.3's proof applies GRH outside its range** (C6); single bits can be repaired for r ≤ N^{1/2−ε} by a bilinear argument (audit §4), not beyond, and not the joint law. **Theorem B** is a CRT-model weak-convergence statement and is withdrawn for true primes (C5, C6). **Theorem C is withdrawn** (C12). The GRH box below is withdrawn.
+
+> **[WITHDRAWN by the 2026-11-30 audit: the conclusions in this box do not follow. The moduli involved exceed the range where GRH error terms beat the main terms (checklist C6), and nothing below is made unconditional by GRH.]**
+>
 > **⚡ Hypothesis-status update (2026-11-30): GRH is now a theorem.** Alpöge (with Anthropic's
 > Claude, 20 Nov 2026; Lean-verified) proved GRH for Dirichlet $L$-functions. The
 > **[proved, GRH]** lines below — each of the $\le4d$ large-prime bits being a single modular
@@ -25,17 +29,17 @@ cutoff `z = N^{1/4}` into
 
 and:
 
-- **[proved, unconditional modulo BV]** `ω_mid` carries the whole `~log log N` mass and is **mean-blind to
+- **[mean only; survives — audit 2026-11-30]** `ω_mid` carries the whole `~log log N` mass and is **mean-blind to
   `b(N)`**: `E[ω_mid(f(N)) ∣ b(N)]` is constant in `b` up to `o(1)`. Hence **no threshold/linear
   statistic of the transcript predicts the split balance** better than `1/2 + o(1)`.
 - **[proved, deterministic]** `ω_big` is **bounded by a constant**: `ω_big ≤ 4d` (here `4`, degree-1
   queries) for *every* `N`, by the pigeonhole bound on large prime factors. The entire Archimedean-
   sensitive part of the transcript therefore lives in `≤ 4d` divisibility bits.
-- **[proved, GRH]** each of those `≤4d` bits is a single modular event `N ≡ ρ (mod r)` that GRH renders
+- **[WITHDRAWN 2026-11-30: GRH applied outside its range, checklist C6]** each of those `≤4d` bits is a single modular event `N ≡ ρ (mod r)` that GRH renders
   `b`-blind. So under **GRH + an Erdős–Kac law for `f(N)` over semiprime arguments in sub-bands**, the
   **full conditional law** of `ω_{>y}(f(N))` given `b(N)` is `b`-free: **the Archimedean coordinate leaks
   nothing**, and GCC closes for multiplicatively-generic polynomial query sets.
-- **[proved, unconditional]** even without GRH, `I(ω_{>y}(f(N)) ; b(N) ∣ \log N) = O(1)` (the leak is
+- **[WITHDRAWN]** even without GRH, `I(ω_{>y}(f(N)) ; b(N) ∣ \log N) = O(1)` (the leak is
   capped at `O(1)` bits, confined to the `≤4d` large-prime bits), against an Erdős–Kac spread
   `√(log log N) → ∞`. The *rate* of any leak → 0.
 
@@ -115,7 +119,7 @@ MR / log-Chowla do not remove that GRH.)
 
 ## 3. Mean-blindness of the bulk  [proved, unconditional modulo BV]
 
-**Theorem A (Archimedean mean-blindness).** Let `z = N^{1/4−ε}`. In the base band model,
+**Theorem A (Archimedean mean-blindness).** **[mean statement survives; threshold and Lipschitz corollaries WITHDRAWN 2026-11-30, checklist C5]** Let `z = N^{1/4−ε}`. In the base band model,
 > `E\big[\,ω_mid(f(N)) \mid b(N)\,\big] = E\big[\,ω_mid(f(N))\,\big] + o(1)`,   `ω_mid = \sum_{y<r≤z}[r∣f(N)]`,
 uniformly over the value of `b`. Consequently `Cov\big(g(ω_mid),\, b(N)\big) = o(1)` for the identity and
 any bounded Lipschitz `g`, and **no threshold/linear classifier predicts `b(N)` from the transcript with
@@ -154,7 +158,7 @@ that this part is *tiny and bounded*, not merely "on average small".
 So the **entire** part of the transcript that is not already mean-blind by Theorem A is carried by at most
 `4d` divisibility bits (for degree-1 queries: `≤ 4`; empirically `≤ 3`, §6). Two consequences:
 
-**Corollary 4.2 (unconditional mutual-information cap).**
+**Corollary 4.2 (unconditional mutual-information cap).** **[WITHDRAWN]**
 `I\big(ω_{>y}(f(N)) ; b(N) \mid \log N\big) ≤ I(ω_mid;b\mid\log N) + H(ω_big) = o(1) + O(1) = O(1).`
 *Proof.* `ω_{>y} = ω_mid + ω_big`; `ω_mid` contributes `o(1)` by Theorem A (data-processing on the
 `o(1)`-close conditional means + boundedness gives `o(1)` MI for the bulk in the model, and `o(1)` for the
@@ -172,7 +176,7 @@ a *constant*, not growing with `N`, against a signal (the full factorization has
 > `I(ω_{>y}; b | \log N) = o(1)` requires the CRT model or GRH (Thm B / Cor 4.3). The numerics measure
 > correlation/AUC — the mean/linear channel — consistent with (i), not with an MI cap.
 
-**Corollary 4.3 (full blindness under GRH).** Under GRH, each large-prime bit `[\,N ≡ ρ_r (\bmod r)\,]`,
+**Corollary 4.3 (full blindness under GRH).** **[WITHDRAWN 2026-11-30: GRH applied outside its range, checklist C6; see audit §4]** Under GRH, each large-prime bit `[\,N ≡ ρ_r (\bmod r)\,]`,
 `z < r ≤ √{f(N)}`, satisfies `P(N≡ρ_r\mid b) = P(N≡ρ_r) + O(N^{-δ})` (effective equidistribution of primes
 in APs to modulus `r ≤ N^{1/2−ε}`, applied to the `p`- and `q`-marginals in their sub-bands). Hence
 `ω_big ⊥ b` up to `O(1)·N^{-δ}`, so with Theorem A, `I(ω_{>y}(f(N)); b(N)\mid\log N) = o(1)`: the **full
@@ -189,7 +193,7 @@ Corollary 4.3 gives full-law blindness under GRH *as independence of each bit*. 
 **distributional** statement — the form a simulator needs — we show the whole law of `ω_{>y}(f(N))` given
 `b` is the `b`-free Erdős–Kac Gaussian.
 
-**Theorem B (full Archimedean blindness).** In the uniform-prime/CRT model, the conditional law of
+**Theorem B (full Archimedean blindness).** **[CRT MODEL, weak convergence only; WITHDRAWN for true primes 2026-11-30, checklist C5, C6]** In the uniform-prime/CRT model, the conditional law of
 `ω_{>y}(f(N))` given `b(N)` equals its unconditional law, which is asymptotically
 `\mathcal N(\log\log f(N),\ \log\log f(N))` (Erdős–Kac for `f` over semiprime arguments). For true primes
 the same holds under **GRH** (for the large-modulus independence of §4) **+** an Erdős–Kac law for
@@ -290,7 +294,7 @@ Here is the honest accounting of where each does and does not bite.
 
 Combine with the modular coordinate:
 
-**Theorem C (GCC for multiplicatively-generic queries).** For a multiplicatively-generic adaptive
+**Theorem C (GCC for multiplicatively-generic queries).** **[WITHDRAWN 2026-11-30, checklist C12]** For a multiplicatively-generic adaptive
 polynomial query set (`gcc.md` §5), under **GRH + Erdős–Kac-in-sub-bands**, the simulator
 `S(Q_i) = ω_{≤y}(Q_i)` *(exact)* `+` a fresh Erdős–Kac sample for an integer of size `|Q_i|` is
 computationally indistinguishable from `A^{ω}`. Both coordinates of `(p,q)` are now provably blind —

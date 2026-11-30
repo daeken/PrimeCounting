@@ -1,5 +1,7 @@
 # Does a bare ω‑oracle factor? — a separation program
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). §2 (the dichotomy) and §3 stand. **§4's statistical GCC is vacuous** (C16). Theorem 5.1 is a generic-ring result. **§6's "ω ∈ P ⇒ SEMIPRIME ∈ P after one perfect-power peel" is false** (C7: p²q). The §4.2 numerics stand within scope.
+
 **Thread role:** the "NOT in P" / hardness worker, round 2.
 **Target:** Open Question 1 of `work/hardness.md` (PR #4) and `literature/known.md` §3.3 —
 ***does a bare count oracle for ω (or Ω, d, or `#{x²≡1 mod M}=2^{ω(M)}`), answerable on
@@ -11,10 +13,10 @@ family [**proved**]; (ii) a **methodological constraint** showing ω cannot
 be the *varying* oracle of an adversary argument, so a proof must be distributional over `N` or must
 relativize the algorithm's *other* resources — the route §5 takes [**proved**]; (iii) the **Generic
 Coprimality Conjecture (GCC)**, the exact distributional statement that would close OQ1, with its
-provable fragments isolated and its one gap named [**conjecture + proved fragments**]; (iv) an
+provable fragments isolated and its one gap named [**conjecture + proved fragments**; the statistical form is vacuous — audit 2026-11-30, C16]; (iv) an
 **unconditional separation in the generic‑ring model**: a count oracle there is simulable from formal
 structure and buys nothing [**proved**, with the standard representation‑oblivious caveat]. Plus the
-**converse** map (§6): `Ω∈P ⇒ semiprime∈P` but no reduction back is known.
+**converse** map (§6): `Ω∈P ⇒ semiprime∈P` but no reduction back is known. *(Audit 2026-11-30: §6's ω-version is false, C7.)*
 
 Notation: `n = log₂ N`; "cheap"/"poly" = `poly(n)`; odd `N` throughout (the prime 2 is an `O(1)`
 correction). Claims tagged **[proved]**, **[conjecture]**, **[empirical]**, **[modelling caveat]**.
@@ -269,7 +271,7 @@ The coordinator asked whether a natural problem is `≡ ω∈P`. The clean facts
 - `ω ∈ P ⇒ {ω(N)=2}` (exactly two **distinct** primes) `∈ P`; this is SEMIPRIME **for squarefree `N`**.
   To get full SEMIPRIME (`Ω=2`, allowing `p²`) from `ω` alone you additionally need squarefreeness or a
   perfect‑square test — `N=p²` is `ω=1 ∧` perfect‑power (Bernstein, in P), so
-  `ω∈P ⇒ SEMIPRIME∈P` **holds** after one perfect‑power peel.
+  `ω∈P ⇒ SEMIPRIME∈P` **holds** after one perfect‑power peel. **[WITHDRAWN 2026-11-30: false, N = p²q, checklist C7]**
 - `{ω,Ω} ⊆ P ⇒ SQUAREFREE ∈ P` (`squarefree ⟺ ω=Ω`) and `⇒ μ,λ ∈ P` (parities). (known.md §8.)
 
 **Backward (the interesting direction), [no reduction known].** `SEMIPRIME ∈ P ⇒ ω ∈ P`? **Not known,

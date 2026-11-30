@@ -1,5 +1,7 @@
 # The rank route for ω(N): where it collapses, and the one operator that might survive
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). The rank-1 collapse is about the multiplicatively evaluated quadratic-character family; it is not a statement about all efficiently computable rank invariants (C9).
+
 **Thread:** "Search for a reciprocity-style exponential sum" — follow-up on the gap left by `work/reciprocity.md`.
 **Prompt:** `reciprocity.md` Theorem 1 only kills *scalar* sums; ω(N) is a **rank** (2-rank of `(ℤ/N)^×` = #maximal ideals of `ℤ/N`), which can survive CRT where magnitudes collapse. Does a `poly(log N)`-constructible **operator** read that rank without factoring?
 **Verdict:** The natural candidate — the quadratic-character / `(ℤ/N)^×`-2-torsion rank — **collapses to the Jacobi functional**: its true dimension is ω but its poly-computable part is exactly **1**. This is the rank-analogue of the scalar magnitude-collapse, same cause. It sharpens the escape condition to a single property and isolates the *one* operator type (a Berlekamp/Frobenius-style integer map, the other worker's object) that is not yet refuted — with the precise condition it must meet.

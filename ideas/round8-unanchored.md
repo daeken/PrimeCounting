@@ -1,5 +1,7 @@
 # Round 8 — Unanchored idea generation
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Ideas landing in previously mapped clusters is not evidence that the barrier map is complete; that claim is withdrawn.
+
 **Mandate (from PI):** From scratch, propose 10 unusual approaches to computing ω(N)
 (distinct prime factors) or Ω(N) (with multiplicity) in poly(log N) time — or to proving
 it impossible. Written *before* reading `ideas/`, `work/`, or `SYNTHESIS.md`, deliberately

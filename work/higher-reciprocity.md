@@ -1,5 +1,7 @@
 # Higher-power reciprocity: the rank-1 wall survives beyond the quadratic case
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). **The Proposition holds only for bounded symbol families**: for poly(n) symbols the conductor D grows past N, and the symbol vector can determine N (C13). The 420-bit collision stands as an example for its 28-symbol family.
+
 **Thread role:** worker, round 3. **Target:** `ideas/round3.md` **A1** — the only cheap
 *quadratic* character of `(ℤ/N)^×` is the Jacobi symbol (all-ones functional, rank 1;
 `hardness.md` Thm 1 = **W4**). But the `m`-th power residue symbol `(·/N)_m` is
@@ -105,7 +107,7 @@ different basis — no easier. So the "more prime ideals" the PI flagged is real
 
 This is the uniform-in-`m` closure, and it is where the breach would have to appear.
 
-> **Proposition (generalized rank bound).** Let the observable be any `poly(log N)`-size
+> **Proposition (generalized rank bound).** **[bounded families only, audit 2026-11-30, checklist C13]** Let the observable be any `poly(log N)`-size
 > family of cheap power-residue symbols `V(N) = ((α/N)_m)_{(m,α) ∈ S}`, `m ≤ poly(log N)`,
 > `α` of norm `≤ poly(log N)`. Then there is a modulus `D` — determined by the
 > *measurement scheme* `S`, independent of the magnitude of `N` — such that `V(N)` is a

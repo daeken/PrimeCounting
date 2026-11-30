@@ -1,5 +1,7 @@
 # Hunting an additive-in-primes functional — the additive fork, and why `log` is the only free one
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). §1 (Cauchy) stands as a reformulation. **Theorem 2 (the additive fork) is withdrawn** (C8: g ≡ 1 is a congruence weight with F = ω; g = 1[p ≡ 1 mod 4] gives F(65) = 2, F(21) = 0 with 65 ≡ 21 mod 4; the LEAK and COLLAPSE questions are information questions). The arithmetic-derivative leak N′ = p + q stands (folklore). **Theorem 3 is correct (with the μ-fix) and is prior art: Coons 2010, Thm 3.4.**
+
 **Round 9, constructive mandate (SYNTHESIS §8, direction 3).** Every closed approach in this
 project computed something *multiplicative* across the primes of `N`: pass rates `∏_p dens_p`,
 Jacobi/Dirichlet characters, 2-ranks giving `2^ω`, companion-matrix orders giving `lcm`/`∏`. The
@@ -91,7 +93,7 @@ pair) is in this cell. *Label: `N'` is a classical object (Ufnarovski–Åhlande
 squarefree semiprimes is immediate and surely folklore — stated here because it crisply kills the
 arithmetic-derivative / `1/p`-weight route the mandate named.*
 
-**Theorem 2 (the additive fork).** *Let `F(N)=Σ_{p|N} g(p)` be `poly(log N)`-computable and
+**Theorem 2 (the additive fork).** **[WITHDRAWN 2026-11-30, checklist C8]** *Let `F(N)=Σ_{p|N} g(p)` be `poly(log N)`-computable and
 nonconstant across `ω`. On the squarefree-semiprime hard core, exactly one of:*
 1. *`g` is a **congruence weight** (`g(p)` a function of `p` modulo a fixed `M`) — then `F` is a
    congruence function of `N`, hence CRT-blind to `ω` (Dirichlet: residues don't separate the
@@ -198,7 +200,7 @@ proof: a rank that saturated later would be missed; §4.2 makes it unconditional
 
 ### 4.2 Theoretical: `Ω` is not `k`-regular, unconditionally
 
-**Theorem 3.** *For every `k≥2`, `Ω` is not `k`-regular; hence no finite-state transducer computes
+**Theorem 3.** **[correct; prior art: Coons 2010, Thm 3.4]** *For every `k≥2`, `Ω` is not `k`-regular; hence no finite-state transducer computes
 `Ω(N)` from the base-`k` digits of `N`.*
 
 *Proof.* If `Ω` were `k`-regular then `Ω mod 2` is `k`-automatic (Allouche–Shallit: the reduction

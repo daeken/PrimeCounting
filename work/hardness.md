@@ -1,5 +1,7 @@
 # Conditional hardness of counting prime factors
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). Theorem 1 is a restricted-model statement. **Theorem 2 holds only for query-only reductions that never see N** (C16); "information-theoretically undetermined" is false for a reduction that holds N. §3 stands as an empirical result within its scope.
+
 **Thread role:** the "NOT in P" / hardness worker.
 **Targets fed in:** fourier.md #10 (Boolean–Walsh spectrum of ω) and #13 (cheap‑character
 subgroup meta‑lemma, supporting #5/#6); algebraic.md C2 (semiprime wedge), C3/D1 (the
@@ -145,7 +147,7 @@ polynomially equivalent to an ω‑oracle (take `log₂`), and inherits everythi
 only version of A2 that factors `N` is the **witness** oracle: a nontrivial square root `x≠±1` of 1
 gives `gcd(x−1,N)` a factor. *Counting without a witness* buys nothing new — which is the whole point.
 
-**Theorem 2 (conservation law for multiplier‑based ω‑reductions).**
+**Theorem 2 (conservation law for multiplier‑based ω‑reductions).** **[RESTRICTED 2026-11-30 to query-only reductions, checklist C16]**
 Any reduction that factors `N` using ω‑queries whose multipliers are built (by multiplication/powers)
 from a pool of candidate primes must satisfy
 > `(number of queries) × (largest multiplier’s prime‑count) ≥ π(√N) = N^{1/2+o(1)}`.

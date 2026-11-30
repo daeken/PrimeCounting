@@ -1,5 +1,7 @@
 # Does lattice reduction grade ω? — Coppersmith/LLL as a candidate "hatch 4"
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). The empirical results stand within their scope (magnitude-matched, 192 and 240 bits, 250 per class, with controls). The "hatch 4" framing rests on withdrawn theorems (jacobi-escape Thms 2.2 and 4.1), and the "shape deviation ⟺ divisor" chain is a heuristic, not a theorem.
+
 **Thread role:** worker, round 7.
 **Mandate (coordinator).** `jacobi-escape.md` showed every known poly-time technique that beats the
 generic lower bound uses one of exactly **three escape hatches** (split / RED-congruence /

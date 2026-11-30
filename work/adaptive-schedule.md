@@ -1,5 +1,9 @@
 # Discharging the OCC adaptive-schedule clause: a hybrid + CRT-conditioning reduction
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). **Theorem 1's telescoping inequality is valid, but δ_j is not a single-query quantity**: the continuation keeps oracle access and can repeat a query across the hybrid boundary (C11). Adaptivity is reformulated, not dissolved. **Lemma 2(a) holds only in the CRT model; 2(b) is withdrawn** (C6: a poly(n) history has combined modulus far above N). **Theorem 3 and the Corollary are withdrawn.** §4.1 (residue-only adaptivity) is trivially true. The GRH box below is withdrawn.
+
+> **[WITHDRAWN by the 2026-11-30 audit: the conclusions in this box do not follow. The moduli involved exceed the range where GRH error terms beat the main terms (checklist C6), and nothing below is made unconditional by GRH.]**
+>
 > **⚡ Hypothesis-status update (2026-11-30): GRH is now a theorem.** Alpöge (with Anthropic's
 > Claude, 20 Nov 2026; Lean-verified) proved GRH for Dirichlet $L$-functions. Everywhere this
 > note imports **{GRH, BV, EK}**, GRH and BV are now theorems, so the imported stack is just
@@ -28,18 +32,18 @@ hypotheses and **no new ones**, because conditioning on a `poly(n)` residue hist
 prime's divisibility event equidistributed at the `1/r` baseline (a CRT/sieve conditioning lemma — the
 precise content of "the `1/p` bound survives"). Consequences:
 
-- **[proved, unconditional]** **Theorem 1 (Hybrid reduction).** For any adaptive `t`-query schedule, the
+- **[inequality valid; δ_j is not single-query — audit 2026-11-30, checklist C11]** **Theorem 1 (Hybrid reduction).** For any adaptive `t`-query schedule, the
   base simulator (`consistency-gate.md` Thm 1) is distinguishable from the `ω`-oracle by advantage
   `≤ Σ_{j≤t} δ_j`, where `δ_j` is the distinguishing advantage between the true and sampled `ω`-answer to
   the `j`-th query **conditioned on the (simulated) history**. No analytic input; pure hybrid + the
   algebraic consistency gate.
-- **[proved, unconditional in the CRT model; conditional on BV/GRH for true primes]** **Lemma 2
+- **[CRT model only; the true-prime part is WITHDRAWN 2026-11-30, checklist C6]** **Lemma 2
   (Conditioning does not beat `1/r`).** Conditioning on the residues `{N mod a_1,…,N mod a_{j-1}}` of a
   `poly(n)` history, with each `a_i` coprime to a fresh prime `r > y`, leaves `N mod r` equidistributed;
   hence a fresh coprime-base atom's per-prime divisibility probability is the history-independent baseline
   `Pr[r | atom] = |E(r)|/r` (= `1/r` for a linear atom), identically for both ways `N` can split. The
   adaptive, `N`-dependent choice of schedule **cannot** raise it.
-- **[proved; scope-honest]** **Theorem 3 (Clause discharged for the polynomial + structured classes).**
+- **[WITHDRAWN 2026-11-30]** **Theorem 3 (Clause discharged for the polynomial + structured classes).**
   Combining Thm 1 and Lemma 2: for polynomial-query and *structured* general-integer adversaries
   (`gcc.md`, `general-queries.md` §3), the adaptive-schedule clause holds **modulo exactly the
   non-adaptive stack `{GRH, BV, EK-in-sub-bands}` — with no clause-specific hypothesis added**. Adaptivity
@@ -129,7 +133,7 @@ produces a transcript
 **Hybrids.** For `0 ≤ j ≤ t`, let `H_j` be the interaction in which queries `1,…,j` are answered by `S`
 and queries `j+1,…,t` by the `ω`-oracle. So `H_0 = τ^ω` (real) and `H_t = τ^S` (fully simulated).
 
-**Theorem 1 (Hybrid reduction).** For every (poly-time) event `D` on the final transcript (in particular
+**Theorem 1 (Hybrid reduction).** **[inequality valid; δ_j is NOT a single-query quantity, checklist C11, audit 2026-11-30]** For every (poly-time) event `D` on the final transcript (in particular
 `D = `"`A` output a factor of `N`"),
 > `|Pr[D(H_0)] − Pr[D(H_t)]| ≤ Σ_{j=1}^{t} δ_j`,
 where
@@ -174,7 +178,7 @@ distance between the true and sampled joint law of the **new** coprime-base atom
 large primes `r > y` not already pinned by the history. The clause's quantitative heart is that the
 history **cannot** have biased the distribution of these fresh events. This is a CRT/sieve fact.
 
-**Lemma 2 (CRT conditioning).** Let `r > y` be a prime, and let `H = {N mod a_1, …, N mod a_{j-1}}` be the
+**Lemma 2 (CRT conditioning).** **[(a) CRT model only; (b) WITHDRAWN 2026-11-30, checklist C6]** Let `r > y` be a prime, and let `H = {N mod a_1, …, N mod a_{j-1}}` be the
 residues of a `poly(n)` history at moduli `a_i` each **coprime to `r`** (automatic: the `a_i` are the
 moduli/roots that the history's queries exposed; a history query with `r | a_i` would have `r` already in
 the base, so `r` is not "new"). Let `E(r) ⊆ ℤ/r` be the (`N`-independent) root-set defining a fresh atom's
@@ -219,7 +223,7 @@ residue-measurability gap, present already without adaptivity** — not a gap *c
 
 ## 3. The clause discharged for the polynomial + structured classes  [proved, scope-honest]
 
-**Theorem 3.** Let `A` be a `poly(n)`-time, `t`-query **adaptive** adversary whose every query is a
+**Theorem 3.** **[WITHDRAWN 2026-11-30]** Let `A` be a `poly(n)`-time, `t`-query **adaptive** adversary whose every query is a
 polynomial `f_i(N)` (`gcc.md` H0) or a **structured** general-integer query — floor-quotient `⌊N/a⌋`,
 integer square root, Beatty `⌊αN⌋`, high/low-bit mask (`general-queries.md` §3) — each coprime to `N`
 (WLOG, dichotomy). Assume the non-adaptive stack `{H1: GRH for one large modulus, H2: BV for primes in
@@ -246,7 +250,7 @@ threshold distinguisher on the transcript beats `1/2 + o(1)`* (the mean/linear c
 numerics test). The **full-law** (distributional) step needs GRH, exactly as in the non-adaptive case; the
 hybrid adds **nothing** to the conditionality.
 
-**Corollary (the relocation).** The adaptive-schedule clause does **not** carry its own hypothesis. After
+**Corollary (the relocation).** **[WITHDRAWN 2026-11-30]** The adaptive-schedule clause does **not** carry its own hypothesis. After
 Thm 1 + Lemma 2 it is *equivalent to* the non-adaptive per-query faithfulness. Therefore:
 > **OCC open #2 (adaptive schedule) `⟹` OCC open #1 (non-adaptive analytic stack).** Discharging the
 > analytic stack `{GRH,BV,EK}` for the non-adaptive case **automatically** discharges the adaptive case,

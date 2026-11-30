@@ -1,5 +1,7 @@
 # The integer / division-free rank of a Berlekamp–Frobenius M(N): the last rank escape, closed
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). **Theorem 1 stands** for the trailing-zero readout of χ(M) mod N. **Theorem 2 is false** (C9: a fixed lift convention is a function of N and can carry all of it). The experiments stand within their scope (one lift convention, 192 bits).
+
 **Thread:** "Try real and log-precision arithmetic over Z" (round 3, follow-up on the crux that `work/rank-descent.md §3` and `work/frobenius.md` both isolated).
 **The one open question, verbatim (rank-descent.md §3 "Escape test"):**
 > An integer Berlekamp/Frobenius `M(N)` over `Z/N` whose nullity equals ω, *and* whose rank can be computed by a division-free / fraction-free method (Bareiss, char-poly via Faddeev–LeVerrier) that never inverts a zero-divisor. *If yes, the rank route wins; if every correct rank computation is forced to invert a non-unit, the route reduces to factoring.*
@@ -40,7 +42,7 @@ The question is no longer *can we compute a rank*, but *does any rank we compute
 
 ---
 
-## 3. Theorem 2 — the integer lift is non-canonical, so its Z-invariants cannot equal ω
+## 3. Theorem 2 — the integer lift is non-canonical, so its Z-invariants cannot equal ω  [WITHDRAWN 2026-11-30: false, checklist C9]
 
 **Lemma (lift-dependence).** The integer lift of `M(N)` depends on the choice of coset representatives (e.g. `[0,N)` vs `(−N/2, N/2]`). Different lifts `M̃, M̃'` differ by `N·(integer matrix)` and have **different** `det`, Smith normal form, `Q`-rank and integer char-poly in general. But `ω(N)` is independent of any representative choice. Hence a Z-invariant can equal `ω` only if it is **invariant under change of lift**, i.e. depends only on `M(N) mod N` — which lands it back in the division-free `Z/N` world of Theorem 1.
 

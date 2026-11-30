@@ -1,5 +1,7 @@
 # Bare counts and the Barvinok / Presburger lattice-point lens: ω's content is irreducibly multiplicative
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). The argument that nonlinear lattice-point counts are out of reach is a heuristic. The empirical null stands within its scope (192 bits, 300 per class).
+
 **Thread:** "Try real and log-precision arithmetic over Z" (round 4).
 **Mandate (coordinator).** Rounds 1–3 killed the *homomorphic / linear-algebraic* families (characters, ranks, exponential sums, real transforms, class groups). The one family `literature/known.md §3.3` flags as untouched is a **bare count** `C(N) = f(ω)`. Sharp angle: **Barvinok's algorithm** counts integer points in rational polytopes of *fixed* dimension in poly time, and **Barvinok–Woods** extends this to short rational generating functions and Presburger-definable (semilinear) sets with projections. So ask: **can `ω`, `Ω`, `d(N)` or `2^ω` be written as a lattice-point count of a fixed-dimension polytope / Presburger formula whose coefficients are poly(log N) in size?** If yes, that count — hence ω — is in **P**.
 

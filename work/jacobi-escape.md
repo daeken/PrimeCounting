@@ -1,5 +1,7 @@
 # What lets Jacobi (and AKS) escape generic hardness — and why it does not reach ω
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). **Theorem 2.2 is false** (C2: one coprime residue mod 2^{n−1} recovers N; C3). **Theorem 3.2 does not follow** (C14: Korselt). **Theorem 4.1 is withdrawn**: with RED the model recovers N and contains P, so the theorem would prove ω ∉ P outright. The three-hatch characterization is withdrawn as a theorem. Props 2.1 and 3.1 (Jacobi and AKS as RED/IDZ programs) and the bounded-view barrier pair stand.
+
 **Thread role:** worker, round 4.
 **Mandate (coordinator).** Our barriers are *generic-ring-model* results. Jager–Schwenk proved the
 **Jacobi symbol is factoring-equivalent in the generic ring model**, yet `(c|N)` is in **P** via
@@ -102,7 +104,7 @@ auxiliary `a`, as `N mod (4a)`.
 
 ### 2.2 Why RED is ω-blind
 
-> **Theorem 2.2 [proved for non-adaptive/algebraic RED; conditional (OCC) in general].** Every function of
+> **Theorem 2.2 [WITHDRAWN 2026-11-30: false, checklist C2, C3].** Every function of
 > `N` computed by a split-free `poly(n)`-step `𝒪_gen + RED` program is a function of the collected
 > residues `{N mod a_i : a_i the moduli it reduces against}`. If the `a_i` are fixed, or algebraic
 > `a_i = f_i(N)` of poly size, then split-free `gcd(a_i, N) = 1` (else a split = a factor), so the residue
@@ -177,7 +179,7 @@ pass-count carries no ω-signal (`escape_probe.py` Part B):
     omega=4  passes=0/8   composite      <- identical
 ```
 
-> **Theorem 3.2 [proved for the Frobenius/divisibility family].** A predicate `[N | v(N)]` for a poly-size
+> **Theorem 3.2 [WITHDRAWN 2026-11-30: does not follow, checklist C14].** A predicate `[N | v(N)]` for a poly-size
 > integer function `v` is, split-free, a **conjunction over the prime powers of `N`**: `N | v ⟺
 > p^{a_p} | v` for every `p^{a_p} ‖ N`. It therefore flips as a *whole* with the global multiplicative
 > structure of `N` and cannot separate the individual primes' *count* without naming a prime (a split).
@@ -208,7 +210,7 @@ perfect-power). This is the honest "generic ring + what beats it" model the mand
 (§2.1), so `𝒪⁺` captures *every* representation-aware primitive the project's P-algorithms use. `(A)`'s
 remaining content is magnitude (`log N`), already known blind (`real-arith.md`).
 
-> **Theorem 4.1 (decision) [proved for non-adaptive/algebraic use; conditional on OCC otherwise].** In
+> **Theorem 4.1 (decision) [WITHDRAWN 2026-11-30: rests on Thms 2.2 and 3.2; the model contains P].** In
 > `𝒪⁺`, the Jacobi symbol and primality are **easy**, and ω, Ω, SEMIPRIME on the hard core are **hard**:
 > no split-free `poly(n)` `𝒪⁺` program computes them with advantage `≥ 1/poly`. Equivalently, any `𝒪⁺`
 > program that computes ω/Ω/SEMIPRIME must **split** (produce a factor) with probability `≥ 1/poly`.

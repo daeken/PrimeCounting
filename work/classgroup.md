@@ -1,5 +1,7 @@
 # The class-group / genus-theory route for ω(N): a faithful avatar of the 2^ω wall
 
+> **Audit 2026-11-30** ([audit](../audit/AUDIT-2026-11-30.md), [checklist](../REVIEW_CHECKLIST.md)). The 2-rank identity is classical genus theory and stands. Its use as the "outside ℤ/N half of the rank pincer" is withdrawn with the rank-program claim (audit §3).
+
 **Thread:** "Read omega from class group 2-ranks" (round 2).
 **Prompt (coordinator).** Round 1's lesson: anything computed inside `ℤ/N`
 sees ω only via CRT, so it is blind or it factors. Go *outside* `ℤ/N`. Genus
