@@ -241,6 +241,17 @@ Thm 1 + Lemma 2 it is *equivalent to* the non-adaptive per-query faithfulness. T
 > analytic stack `{GRH,BV,EK}` for the non-adaptive case **automatically** discharges the adaptive case,
 > via Theorem 1. The two "open questions" of SYNTHESIS §6 are, after this note, **one** question.
 
+> **[Referee note, round-8 audit].** This collapse is **exact in the CRT model** (Lemma 2a is an exact
+> per-history independence), but **overclaimed for true primes**. Fixing the history does *not* make `Q_j`
+> `N`-independent: `Q_j = f_j(N)` with `f_j` *selected by* the history, so `δ_j` needs Erdős–Kac/BV
+> blindness for the **adaptively-selected** `f_j` over `N` restricted to the history's (poly(n)-size,
+> `ω`-answer-dependent) residue classes — not the fixed-sequence, small-residue conditioning of `gcc.md`
+> Thm 1. BV is an *average-over-moduli* statement; its survival under an adversarial poly(n) conditioning
+> and an adaptively-chosen value sequence is **strictly stronger** than the non-adaptive stack. So for true
+> primes OCC open #2 collapses into a **strengthened** open #1 (analytic inputs uniform over adaptive
+> conditionings), not the bare `{GRH,BV,EK}`; "the hybrid adds nothing to the conditionality" (§3) holds
+> only in the model. Theorem 1's reduction of the *algebraic* adaptivity is unaffected and stands.
+
 ---
 
 ## 4. The natural subclasses the clause splits into
