@@ -7,8 +7,9 @@ arbitrary integer queries, imply poly(log N)‑time factoring?***
 **One‑line result.** The question stays **open** (as it must — see §3), but it is now boxed in from
 four sides: (i) a **dichotomy** that forces every "useful" query to be coprime to `N`, extending
 hardness.md's multiplier conservation law from products to the whole additive‑multiplicative query
-family [**proved**]; (ii) a **methodological no‑go** showing no relativized/adversary separation is
-even possible, so the only admissible proof is distributional [**proved**]; (iii) the **Generic
+family [**proved**]; (ii) a **methodological constraint** showing ω cannot
+be the *varying* oracle of an adversary argument, so a proof must be distributional over `N` or must
+relativize the algorithm's *other* resources — the route §5 takes [**proved**]; (iii) the **Generic
 Coprimality Conjecture (GCC)**, the exact distributional statement that would close OQ1, with its
 provable fragments isolated and its one gap named [**conjecture + proved fragments**]; (iv) an
 **unconditional separation in the generic‑ring model**: a count oracle there is simulable from formal
@@ -100,31 +101,40 @@ whole open problem, and §3 explains why it resists the usual proof tools.
 
 ---
 
-## 3. Methodological no‑go: any separation must be distributional  [proved]
+## 3. Methodological constraint: ω cannot be the *varying* oracle of an adversary argument  [proved]
 
-Why has nobody turned known.md §3.3's "open and essentially untouched" into a theorem? Because the two
-standard machines for proving "oracle `O` doesn't give capability `C`" are **both unavailable here**, for
-a structural reason worth stating.
+One standard machine for proving "oracle `O` doesn't give capability `C`" — the Baker–Gill–Solovay /
+adversary diagonalization, in which the separating oracle's answers are built *adversarially* against
+each candidate reduction — is **unavailable with ω as that oracle**, for a structural reason worth
+stating. This does **not** rule out relativized models in general (one is used, successfully, in §5); it
+rules out exactly the template "diagonalize by varying ω."
 
-**Observation 3.1 (no relativized / adversary separation).** `ω` is a **fixed total function**, not a
-settable oracle. In a Baker–Gill–Solovay / adversary argument one keeps the oracle's answers *free* and
-diagonalizes against each candidate reduction. Here the answers are *determined truths*: `ω(17)=1` is not
-negotiable. The only queries whose answer an adversary could bend are those whose value depends on the
-hidden factorization of `N` — but by §2 those are exactly the queries sharing a factor with `N`, which
-the machine detects and *wins on* via `gcd`. So the adversary has **no free coordinates**: it cannot
-simultaneously keep two factorizations of `N` alive and keep the oracle honest. Formally, there is no
-family `𝒪` of "ω‑like" oracles rich enough to diagonalize over, so **no relativizing separation
-`FACTOR ∉ P^ω` can exist**, and none can exist unconditionally either (`P ⊆ P^ω`, so
-`FACTOR∉P^ω ⇒ FACTOR∉P`, which is open).
+**Observation 3.1 (ω is not a free coordinate).** `ω` is a **fixed total function**, not a settable
+oracle. In an adversary argument one keeps the oracle's answers *free* and diagonalizes. Here the answers
+are *determined truths*: `ω(17)=1` is not negotiable. The only queries whose answer an adversary could
+even wish to bend are those whose value depends on the hidden factorization of `N` — but by §2 those are
+exactly the queries sharing a factor with `N`, on which the machine *already wins* via the free `gcd`. So
+there is no family of "ω‑like" answers to diagonalize over while keeping the oracle honest: **ω cannot be
+the varying oracle of a BGS‑style separation.** (And no separation of any kind can be *unconditional*:
+`P ⊆ P^ω`, so `FACTOR∉P^ω ⇒ FACTOR∉P`, which is open.)
 
-**Consequence.** Any proof that the ω‑oracle fails to factor **must be average‑case**: fix a distribution
-`𝒟` on `N` (e.g. uniform RSA semiprimes) and show the *transcript* `T(N)=(ω(Q_1),…,ω(Q_t))` is
-**simulable** — reproducible by a machine with no access to the factorization — up to negligible
-statistical/computational distance. Equivalently, `I(T(N) ; factorization(N)) = negl`. This is not a
-weakness of the problem; it is a signpost: **stop looking for an adversary argument.** hardness.md
-Theorem 2 is the strongest thing the *worst‑case query‑counting* viewpoint can give (a budget bound,
-not an information bound); the next advance has to be probabilistic. §4 writes down the exact
-distributional statement, §5 proves it in a model where simulation is forced by construction.
+**What this rules out, and the two routes that remain.** It forbids *only* the template "vary ω
+adversarially." It does **not** forbid a relativized/generic separation that keeps **ω fixed and honest**
+and instead restricts or relativizes the algorithm's *other* resources — its access to `N`. Two
+admissible routes survive:
+- **(a) distributional over `N`** — fix a distribution `𝒟` (e.g. uniform RSA semiprimes) and show the
+  transcript `T(N)=(ω(Q_1),…,ω(Q_t))` is **simulable** without the factorization, up to negligible
+  distance (`I(T(N);\mathrm{fact}(N))=negl`). This is §4's GCC, the open route over `ℤ`.
+- **(b) restrict the model's other resources** — a generic / representation‑oblivious algorithm, with ω
+  kept fixed. This **is** a relativized model, and in it the separation is a *theorem* (§5): simulation
+  is forced by construction. The coordinator's caution is exactly right — a generic‑group/ring model
+  relativizes the factoring algorithm's non‑ω resources while leaving ω intact, and §5 both states and
+  *uses* it.
+
+The signpost for the hardness programme is therefore narrow and precise: **don't try to vary ω.**
+hardness.md Theorem 2 is the strongest thing the *worst‑case query‑counting* viewpoint yields (a budget
+bound, not an information bound); the next advance over `ℤ` must be route (a), probabilistic, while route
+(b) is already discharged in §5.
 
 ---
 
@@ -290,8 +300,10 @@ algorithm would not, by any known route, yield `ω∈P` (nor, by §2–§5, fact
 1. **[proved]** Dichotomy (§2): every algebraically‑`N`‑derived ω‑query is either a free factor (`gcd`)
    or coprime to `N`. Extends hardness.md Thm 2 from multipliers to all `+,−,×` queries. *The residual
    open content is one line:* `ω` of coprime `N`‑derived integers.
-2. **[proved]** No‑go (§3): `ω` being a fixed function kills every relativized/adversary separation; a
-   proof must be **distributional**. Redirects the hardness programme.
+2. **[proved]** Constraint (§3): because `ω` is fixed it **cannot be the varying oracle** of a
+   BGS/adversary separation; a proof over `ℤ` must be **distributional** (route a), or must relativize
+   the model's *other* resources with ω kept fixed (route b, discharged in §5). Redirects the hardness
+   programme away from adversary arguments — but **not** away from relativized models as such.
 3. **[conjecture + fragments]** GCC (§4): the exact distributional statement closing OQ1, fragments
    proved, gap named (adaptive `N`‑dependent schedules), **empirically supported** — Mode B shows the
    transcript can't say which planted prime divides `N` (AUC 0.52 = noise).
@@ -331,9 +343,10 @@ survives §2.
 - **Not novel:** the `gcd`/zero‑divisor dichotomy (Lenstra; frobenius.md Prop 4), the multiplier
   conservation law (hardness.md Thm 2), the generic‑ring simulability principle (Aggarwal–Maurer;
   Jager–Schwenk caveat). Lemma 2.1 is textbook.
-- **Reusable and (I believe) new as stated:** (i) the **methodological no‑go** §3 — "ω fixed ⇒ no
-  relativized separation ⇒ distributional only" — I have not seen this written for this problem and it
-  explains the literature's silence; (ii) **GCC** as the precise completion of known.md §3.3 /
+- **Reusable and (I believe) new as stated:** (i) the **methodological constraint** §3 — "ω is fixed ⇒
+  it cannot be the *varying* oracle of a BGS/adversary argument ⇒ a separation must be distributional
+  over `N` (route a) or must relativize the algorithm's *other* resources with ω fixed (route b, = §5)"
+  — I have not seen this stated for this problem and it explains the literature's silence; (ii) **GCC** as the precise completion of known.md §3.3 /
   hardness.md OQ1, with provable fragments isolated; (iii) the §2 **extension** of the conservation law
   to additive queries; (iv) the §6 **non‑equivalence** framing of SEMIPRIME vs `ω∈P`.
 - **Verdict:** `ω/Ω/count‑oracle ⇒ FACTOR` is **open**, now boxed to a single distributional conjecture
