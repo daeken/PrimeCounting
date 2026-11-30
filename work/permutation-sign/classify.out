@@ -1,0 +1,45 @@
+power map x^3: period M = 12, domain classes |C| = 2, |H| = 4: EXTENDS; psi = (3/.); global sign = psi(N) checked directly on 113 composite N <= 6000
+power map x^7: period M = 28, domain classes |C| = 10: does NOT extend (relation through h = 27, c = 3)
+    mod 28: N1 = 5 {5: 1} sign -1, N2 = 33 {3: 1, 11: 1} sign +1 (direct)
+    mod 840: N1 = 983 {983: 1} sign +1, N2 = 143 {11: 1, 13: 1} sign -1 (direct)
+power map x^11: period M = 44, domain classes |C| = 18: does NOT extend (relation through h = 43, c = 3)
+    mod 44: N1 = 59 {59: 1} sign +1, N2 = 15 {3: 1, 5: 1} sign -1 (direct)
+    mod 9240: N1 = 107 {107: 1} sign +1, N2 = 9347 {13: 1, 719: 1} sign -1 (direct)
+power map x^19: period M = 76, domain classes |C| = 34: does NOT extend (relation through h = 75, c = 3)
+    mod 76: N1 = 167 {167: 1} sign +1, N2 = 15 {3: 1, 5: 1} sign -1 (direct)
+    mod 15960: N1 = 23 {23: 1} sign +1, N2 = 15983 {11: 1, 1453: 1} sign -1 (direct)
+power map x^15: period M = 60, domain classes |C| = 6, |H| = 16: EXTENDS; psi = (3/.); global sign = psi(N) checked directly on 37 composite N <= 6000
+power map x^27: period M = 12, domain classes |C| = 2, |H| = 4: EXTENDS; psi = (3/.); global sign = psi(N) checked directly on 113 composite N <= 6000
+power map x^35: period M = 140, domain classes |C| = 30: does NOT extend (relation through h = 139, c = 3)
+    mod 140: N1 = 179 {179: 1} sign +1, N2 = 39 {3: 1, 13: 1} sign -1 (direct)
+    mod 840: N1 = 1087 {1087: 1} sign +1, N2 = 247 {13: 1, 19: 1} sign -1 (direct)
+power map x^k, prime k > N (k = 6007): period M = 4, domain classes |C| = 2: does NOT extend (relation through h = 1, c = 1)
+    mod 4: N1 = 3 {3: 1} sign +1, N2 = 15 {3: 1, 5: 1} sign -1 (direct)
+    mod 840: N1 = 983 {983: 1} sign +1, N2 = 143 {11: 1, 13: 1} sign -1 (direct)
+x -> -x^k, prime k > N (k = 6007): period M = 1, domain classes |C| = 1: does NOT extend (relation through h = 0, c = 0)
+    mod 1: N1 = 3 {3: 1} sign -1, N2 = 15 {3: 1, 5: 1} sign +1 (direct)
+    mod 840: N1 = 983 {983: 1} sign -1, N2 = 143 {11: 1, 13: 1} sign +1 (direct)
+Dickson D_5(x,1): period M = 20, domain classes |C| = 4: does NOT extend (relation through h = 17, c = 13)
+    mod 20: N1 = 13 {13: 1} sign -1, N2 = 273 {3: 1, 7: 1, 13: 1} sign +1 (direct)
+    mod 840: N1 = 43 {43: 1} sign +1, N2 = 5083 {13: 1, 17: 1, 23: 1} sign -1 (direct)
+Dickson D_7(x,1): period M = 28, domain classes |C| = 8: does NOT extend (relation through h = 25, c = 9)
+    mod 28: N1 = 5 {5: 1} sign +1, N2 = 33 {3: 1, 11: 1} sign -1 (direct)
+    mod 840: N1 = 1181 {1181: 1} sign +1, N2 = 341 {11: 1, 31: 1} sign -1 (direct)
+Dickson D_11(x,1): period M = 44, domain classes |C| = 16: does NOT extend (relation through h = 41, c = 3)
+    mod 44: N1 = 83 {83: 1} sign -1, N2 = 39 {3: 1, 13: 1} sign +1 (direct)
+    mod 9240: N1 = 523 {523: 1} sign -1, N2 = 9763 {13: 1, 751: 1} sign +1 (direct)
+Dickson D_13(x,1): period M = 52, domain classes |C| = 20: does NOT extend (relation through h = 49, c = 3)
+    mod 52: N1 = 137 {137: 1} sign -1, N2 = 33 {3: 1, 11: 1} sign +1 (direct)
+    mod 10920: N1 = 47 {47: 1} sign +1, N2 = 10967 {11: 1, 997: 1} sign -1 (direct)
+Dickson D_9(x,1): domain has no prime >= 7 below 3000 (empty family; for Dickson, 3 | k forces 3 | p^2 - 1)
+Redei R_7(x,-1): period M = 28, domain classes |C| = 10: does NOT extend (relation through h = 25, c = 3)
+    mod 28: N1 = 43 {43: 1} sign -1, N2 = 15 {3: 1, 5: 1} sign +1 (direct)
+    mod 840: N1 = 983 {983: 1} sign -1, N2 = 143 {11: 1, 13: 1} sign +1 (direct)
+Redei R_11(x,-1): period M = 44, domain classes |C| = 18: does NOT extend (relation through h = 41, c = 3)
+    mod 44: N1 = 59 {59: 1} sign -1, N2 = 15 {3: 1, 5: 1} sign +1 (direct)
+    mod 9240: N1 = 107 {107: 1} sign -1, N2 = 9347 {13: 1, 719: 1} sign +1 (direct)
+affine x -> 2x: period M = 8, domain classes |C| = 4, |H| = 4: EXTENDS; psi = (2/.); global sign = psi(N) checked directly on 680 composite N <= 6000
+affine x -> 3x: period M = 12, domain classes |C| = 4, |H| = 4: EXTENDS; psi = (3/.); global sign = psi(N) checked directly on 472 composite N <= 6000
+affine x -> 5x: period M = 5, domain classes |C| = 4, |H| = 4: EXTENDS; psi = (5/.); global sign = psi(N) checked directly on 525 composite N <= 6000
+affine x -> 6x: period M = 24, domain classes |C| = 8, |H| = 8: EXTENDS; psi = (6/.); global sign = psi(N) checked directly on 472 composite N <= 6000
+exit 0
