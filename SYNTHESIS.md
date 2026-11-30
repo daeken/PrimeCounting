@@ -1,8 +1,9 @@
 # Counting the prime factors of N: a synthesis
 
-*Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47) and for the
-permutation-sign work (PR #49) and the geometry and dynamics rerun (`ideas/rerun-geometry.md`). This
-version replaces the synthesis at `e75ea97`.*
+*Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47), the
+permutation-sign work (PR #49), the geometry and dynamics rerun (`ideas/rerun-geometry.md`, PR #50) and
+the survey of representations of multiplication (PR #NN). This version replaces the synthesis at
+`e75ea97`.*
 
 > **Status.** An external review and an independent audit
 > ([`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md)) found that the previous
@@ -45,6 +46,15 @@ version replaces the synthesis at `e75ea97`.*
 > never give μ or λ (§6.3); isogeny-graph statistics over ℤ/N are CRT products and reduce to census
 > counts or class numbers. The queued search for a Euclid-type recursion for Σ_{0<a<x} (a/D) mod 8 was
 > run and is null on the forms tested (§6.4).
+>
+> **Representations of multiplication (PR #NN,
+> [`work/multiplication-representations.md`](work/multiplication-representations.md)).** Twenty-six ways of
+> writing multiplication (digits, logarithms, composition, operators, quaternions, lens spaces, dynamics,
+> units, modular forms and others) were examined for a framing in which Ω, SEMIPRIME or factoring falls out.
+> None does classically. The cost of reading the factorization reappears as conversion, size about N, an
+> exponential search, a birthday collision, a witness-borne average, or a quantum model (Shor). The survey
+> adds a design specification, two small results (fixed families over ℚ see only thin sets; explicit
+> N-units factor N), four experiments, one ledger correction and the Bach–Charles statement (§6.6).
 
 ## Executive summary
 
@@ -66,8 +76,8 @@ separation, or a unique remaining route to the conjecture. It has produced:
   between almost-primality tests; and, from the rerun, leak lemmas that expose disguised
   factoring (§3.1);
 - restricted-model results that are correct inside their models: generic ring, uniform-prime
-  CRT model, fixed character families, finite automata (prior art: Coons 2010), and now
-  fixed-shape identity programs (§3.2);
+  CRT model, fixed character families, finite automata (prior art: Coons 2010), fixed-shape
+  identity programs, and factorization over ℚ of fixed polynomial families (§3.2);
 - factor-free characterizations: μ(N) as a single Jacobi sum and as the sign of one explicit
   permutation, λ(N) as the sign of another, all with complete elementary proofs, and ω(N) mod 2
   as a root number (§3.4). These are information, not algorithms: the permutation signs are
@@ -228,6 +238,18 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   for every M′ there are N₁ ≡ N₂ (mod M′) in the domain with opposite signs. Power maps x ↦ x^k with
   k ≡ 3 (mod 4) are congruence families iff 3 ∣ k, and then the sign is (3/N′), N′ the part of N prime
   to 3. **[proved, elementary]** (`work/permutation-sign.md` Thm 5.1, Cor 5.2)
+- **N-units.** Call m an N-unit if every prime factor of m divides N. For an N-unit m > 1, the coprime base
+  of {m, N} is a single integer iff m^j = N^i for some i, j ≥ 1; otherwise each of its elements gives a proper
+  factor of N. So the monoid of N-units has rank ω(N) and polynomial-time membership, but any explicit element
+  independent of N factors N. **[proved, elementary]** (`work/multiplication-representations.md` T2)
+- **Witness-borne averages.** With A = 12 ln 2/π², the mean Euclid length over all a mod N carries the term
+  −A·Σ_{d∣N} Λ(d)/d only through the non-units, by the exact identity
+  mean_all(N) = (1/(N − 1))·Σ_{d∣N, d<N} φ(N/d)·mean_units(N/d); the mean over units has no such term
+  (Porter's theorem; checked at N ≈ 2·10⁵). Likewise the mean of ∣Fix(g)∣ over SL₂(ℤ/N) acting on (ℤ/N)² is
+  d(N), and for squarefree N everything beyond 2 + O(Σ_{p≠p′} 1/(pp′)), the value at a prime, sits on elements
+  with 1 < gcd(2 − tr g, N) < N. In both, the dependence on the factorization is carried by events that hand
+  over a factor by one gcd. **[proved, elementary; checked numerically]**
+  (`work/multiplication-representations.md` §4.7, §4.10)
 - **SEMIPRIME as one sign, on a promise.** For odd N, the layered power map σ_k(x) = g·(x/g)^k
   (g = gcd(x, N)) is a poly-time permutation of ℤ/N, and x ↦ −σ_k(x) has sign λ(N). So for odd N with
   Ω(N) ∈ {2, 3}, N is a semiprime iff that permutation is even. **[proved, elementary]**
@@ -251,6 +273,7 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
 | ω, Ω not k-regular (`additive-functional.md` §4) | finite automata | prior art: Coons 2010 |
 | no fixed-shape identity separates Ω = k from Ω = k + 1 for k ≥ 2; a pure identity that holds for all large semiprimes holds on whole residue classes (`semiprime-identity.md` Thm 1, Cor 1) | fixed-shape programs: fixed integer matrices, N only in polynomial exponents and coefficients, outputs = zero tests mod N (mod N^κ for pure programs), Jacobi symbols of outputs and N mod M₀, under any Boolean combination | computes primality and N mod M but not the top bit of N (C15); fooling pairs differ hugely in size; mod N^κ, κ ≥ 2, for programs that are not pure is heuristic; proof re-read for this update |
 | a single-point elliptic identity [P(N)]Q = O that holds for all large semiprimes forces P = 0 (`semiprime-identity.md` Prop 2) | one rational point of infinite order | the multi-output elliptic version is conditional on Lang–Trotter / Bunyakovsky-type input |
+| the factorization patterns over ℚ of finitely many fixed families F_i(N, x) are constant outside a set of O(H^{1/2}) integers in [1, H], so no function of them equals [Ω(N) = 2] for all large N (`multiplication-representations.md` T1) | factorization over ℚ of fixed polynomial families | Hilbert irreducibility with S. D. Cohen's bound for thin sets; the model cannot compute N mod 3 or primality (C15) |
 | no finite set of permutation-sign features, together with N mod M, separates a semiprime from some N with Ω(N) = 2 + 2t (`permutation-sign.md` Prop 6.4) | CRT-local permutation families whose local sign at p^e depends only on (p mod M, e) | families whose period grows with N (Dickson maps at k > N) are outside it; the features cannot compute the top bit of N (C15) |
 
 **Restricted sketches from the rerun (unreviewed).** Each needs a referee before it is cited as a
@@ -287,6 +310,15 @@ tests accepted in either class, and the six Jacobi outputs agreed within 0.007. 
 pairs (a 63-bit Ω = 2 and a 468-bit Ω = 3) agree on 37/37 outputs, and an elliptic pair agrees on
 11/11. The idea lists' scripts (`ideas/rerun-*/`, `work/semiprime-round/`) verify the identities
 of §3.4 on small N. They check algebra; they are not evidence about the complexity of ω.
+
+**Representations of multiplication (PR #NN).** `work/multiplication-representations.md` ran four
+small experiments. Digit polynomials of balanced semiprimes (20–36 bits) split almost only in degree 2,
+at bases from about 1.5·N^{1/3} upward, which is Lehman's search (E1). Two quaternions of norm N share
+their kernel mod p at the uniform rate 1/(p + 1) for each of three sampling families (observed/expected
+0.98–1.01 over 7–16 moduli per family), so the quaternion route is a birthday search (E2). Fixed families
+F(N, x) are reducible over ℚ for about √H of the N ≤ H = 2·10⁵ (E3). The mean Euclid length over units
+mod N shows no divisor term to within 0.0021, while the mean over all residues carries it, through the
+non-units (E4). Each result is about the tested families and sizes.
 
 ### 3.4 Factor-free characterizations (information present, extraction open)
 
@@ -346,9 +378,11 @@ tested mechanically.
 
 The rerun round (PRs #42–#47) refuted one conjectured lemma and found six over-broad statements
 in older notes. The permutation-sign work (PR #49) corrected two classifications in the wildcard
-list. Each location now carries a dated note; the sources are listed in
-[`ideas/rerun-merged.md`](ideas/rerun-merged.md) §7 and
-[`work/permutation-sign.md`](work/permutation-sign.md) §5.
+list, and the multiplication survey (PR #NN) corrected one entry of the wildcard list's faintness
+ledger. Each location now carries a dated note; the sources are listed in
+[`ideas/rerun-merged.md`](ideas/rerun-merged.md) §7,
+[`work/permutation-sign.md`](work/permutation-sign.md) §5 and
+[`work/multiplication-representations.md`](work/multiplication-representations.md) §9.
 
 | claim | where | correction | source |
 |---|---|---|---|
@@ -361,6 +395,7 @@ list. Each location now carries a dated note; the sources are listed in
 | any factorization-dependent generic-ring algorithm must produce a zero divisor | `literature/known.md` §6 | over-broad: Miller–Rabin separates primes from composites without one. Thm 1 of `semiprime-identity.md` gives the correct fixed-shape statement | `semiprime-round.md` S6, `semiprime-identity.md` Thm 1 |
 | x ↦ x^3 is a μ-type, non-character case | `rerun-wildcard.md` W1(c) and its script table | on its domain (p ≡ 2 mod 3) the local sign of x^3 is the character (3/p), so its composite sign is the computable (3/N′); the classification ignored the domain | `work/permutation-sign.md` Cor 5.2 |
 | Dickson D₅(x, 1) has a character mod 40 as local sign, so its composite sign is computable | `rerun-wildcard.md` W1(c) and its script table | the test passed vacuously, because no product of two domain classes (p ≡ ±2 mod 5) lies in the domain. The composite sign (Ψ(N)/5) is not a congruence function: 13 and 3·7·13 are congruent mod 20 and have opposite signs | `work/permutation-sign.md` Thm 4.3, Thm 5.1 |
+| Euclid-length averages over units mod N (Heilbronn–Porter) see Σ_{p∣N} log p/p, faint like N^{−1/2} | `rerun-wildcard.md` W4, faintness ledger | the unit average has no divisor term (Porter; shifts ≤ 0.0021 at N ≈ 2·10⁵). The term is in the average over all residues, and the non-units, each a factor witness, carry all of it. Witness-borne, not faint; the ledger's conclusion stands | `work/multiplication-representations.md` §4.7, E4 |
 
 ---
 
@@ -510,7 +545,13 @@ and exact hyperbola counting with the unit twist of x² + xy − y², whose repr
 2^ω when every p ∣ N splits (R5, `rerun-merged.md` §3.5). One older link stands:
 r₂(N) = 4·Σ_{d∣N} χ₋₄(d) is the N-th Fourier coefficient of θ(z)², and for semiprimes
 N ≡ 1 (mod 4) it decides whether p ≡ q ≡ 1 (mod 4) (§6.4). Which modular-form coefficients at a
-single composite N are computable without factoring is a well-posed question.
+single composite N are computable without factoring is a well-posed question. Part of it is answered:
+for a normalized Hecke eigenform of even weight, not of CM type, a polynomial-time a(n) would factor a
+density-1 set of RSA moduli, using a(pq) and a((pq)²) (Bach–Charles, arXiv:0708.1192, Thm 2.2; for τ,
+under Lehmer's conjecture). **[known]** CM forms and odd weight are outside the theorem, so the bare
+counts r_D(N), which come from weight-1 theta series, are covered neither way
+(`work/multiplication-representations.md` §4.11). This is the Bach–Charles literature step of
+`rerun-merged.md` §3.2 and the scope check of `rerun-geometry.md` G7.
 
 ### 6.3 Residues, complete sums and reciprocity
 
@@ -622,6 +663,40 @@ with the log-size control (`semiprime-round.md` S5). W7's classifier on continue
 partial quotients and Gram–Schmidt profiles is the same experiment. AUC ≈ 0.5 at δ = 0.02 would
 close it.
 
+### 6.6 Representations of multiplication
+
+Sera asked whether some framing of multiplication itself makes Ω, SEMIPRIME or factoring fall out
+([`work/multiplication-representations.md`](work/multiplication-representations.md)). The survey examined
+26 representations: digits and carries, residue systems, logarithms and the Dirichlet ring, composition
+(x^N = x^p ∘ x^q, whose decomposition length is Ω(N) by Ritt), operators (Shor, Bost–Connes, the primon gas),
+lattices and quaternions of norm N, fixed and growing polynomial families, binomials, Euclid's algorithm,
+lens spaces and knots, symbolic dynamics, SL₂(ℤ/N), N-units and genus, automata and OBDDs, carry cocycles,
+interval tilings, modular forms, and exponent coordinates. In each, the factorization is present and the
+cost of reading it reappears in one of six places: conversion into the representation, an object of size
+about N, an exponential search, a birthday collision mod p, a signal carried only by factor witnesses, or a
+model outside classical P. The one framing in which factoring falls out is Shor's, and it is quantum.
+
+What it adds:
+
+- **A design specification**, read off Berlekamp, AKS, Jacobi and Shor: a cheap encoding, a CRT splitting,
+  a linear structure over a *field* of polynomial dimension (or a Euclidean descent), and a readout that is a
+  count, not a witness. Over ℤ, nothing in the list has the last two together. Berlekamp has them over 𝔽_q[x]
+  because of the constant field, the function-field point of `rerun-algebraic.md` C3, `rerun-fourier.md`
+  F11 and `rerun-geometry.md` G11. The spec is a heuristic, not a model: with arbitrary post-processing, linear algebra includes all of P
+  (C13).
+- **Two small results** (§3.1, §3.2): fixed families over ℚ see only thin sets (T1, restricted, fails C15),
+  and explicit N-units factor N (T2).
+- **Three filter entries**, added to `rerun-merged.md` §6: witness-borne averages, birthday collisions among
+  representations of N, and thin reducibility of fixed families.
+- **The norm-form trade-off**, as an observation: two-square representations are hard to find and any two
+  factor N (Euler); four-square representations are easy to find (Rabin–Shallit) and two of them share a
+  factor with probability about 1/p (E2). No form examined is at both ends.
+
+The open question, in the survey's form: is there a structure computable from N in poly(n) time, linear over
+a field and of poly(n) dimension, whose dimension, rank, sign or order of vanishing determines [Ω(N) = 2]
+without exhibiting a witness? Stated this way it needs a natural candidate or a restricted model. It overlaps
+the growing-shape question of §6.1 and the descent question of §6.3.
+
 ---
 
 ## 7. Proposed next round
@@ -673,8 +748,8 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 `ideas/rerun-fourier.md` (PR #42), `ideas/semiprime-round.md` (PR #43),
 `ideas/rerun-algebraic.md` (PR #44), `work/semiprime-identity.md` (PR #45),
 `ideas/rerun-wildcard.md` (PR #46) and `ideas/rerun-analytic.md` (PR #47), merged in
-[`ideas/rerun-merged.md`](ideas/rerun-merged.md); `work/permutation-sign.md` (PR #49); and
-`ideas/rerun-geometry.md`.*
+[`ideas/rerun-merged.md`](ideas/rerun-merged.md); `work/permutation-sign.md` (PR #49);
+`ideas/rerun-geometry.md` (PR #50); and `work/multiplication-representations.md` (PR #NN).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate

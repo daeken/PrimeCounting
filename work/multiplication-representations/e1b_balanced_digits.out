@@ -1,0 +1,6 @@
+E1b: balanced-digit polynomials, all bases 3..floor(sqrt N)
+bits   #N  mean nontrivial splits  mean trivial splits  med b_min/N^(1/3)
+  20  150                   16.34                 0.00               1.35
+  24  100                   19.67                 0.00               1.42
+  28   40                   44.77                 0.00               1.53
+Control, 100 x 24-bit primes: nontrivial splits 0 (must be 0), trivial splits (a factor equal to +-1 at b) 0

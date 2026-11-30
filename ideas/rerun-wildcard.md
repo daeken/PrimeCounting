@@ -184,6 +184,13 @@ version: for an affine group scheme G over Z, if G(Z/N) is samplable without fac
 any fixed-point or commuting density tends to p^{−c} (the connected part); constant per-prime factors (c^ω) come
 from finite étale parts whose Z/N-points are not samplable.
 
+**[Corrected 2026-11-30, `work/multiplication-representations.md` §4.7 and E4.]** The Euclid-length average
+over *units* mod N has no divisor term: by Porter's theorem it is A ln N + C + O(N^{−1/6+ε}), and exact means at
+N ≈ 2·10⁵ sit within 0.0021 of that, where a term −A·Σ_{d∣N} Λ(d)/d would shift them by 0.023–0.58. The term is
+in the average over *all* residues a, and the non-units carry it entirely, through the exact identity
+mean_all(N) = (1/(N − 1))·Σ_{d∣N, d<N} φ(N/d)·mean_units(N/d). Each non-unit gives a factor by one gcd. So this
+ledger entry is witness-borne rather than faint, and the conclusion (no help from this statistic) is unchanged.
+
 **Average case.** Distinguishing random balanced pq from random balanced pqr is not known to follow from
 factoring hardness, and no worst-to-average reduction is visible: multiplying by known primes shifts Ω but
 cannot re-randomize the hidden factors.

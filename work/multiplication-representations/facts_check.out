@@ -1,0 +1,10 @@
+F1 ok: d_k(N) has degree Omega(N) in k and d_(-1) = mu, for 2 <= N < 400
+F2 ok: Kronecker-Hurwitz relation for 1 <= N < 300
+F3 ok: homotopy-type count of lens spaces L(N, q) is 2^w or 2^(w-1) for odd 3 <= N < 600
+F4 ok: SL_2(Z/N) has d(N) orbits on (Z/N)^2 and |Fix(g)| > 1 iff gcd(2 - tr g, N) > 1, N in (6, 9, 10, 12, 15, 21)
+F4b ok: mean |Fix(g)| = d(N) splits as prod(1 - a_p) + prod(1 + a_p) + (factor-witness mass), checked by brute force for N in (15, 21, 35, 30); e.g. primes near 100:
+      w=1: d(N)=2, gcd=1 part 0.9901, tr=2 mod N part 1.0099, witness part 0.0000
+      w=2: d(N)=4, gcd=1 part 0.9805, tr=2 mod N part 1.0197, witness part 1.9998
+      w=3: d(N)=8, gcd=1 part 0.9713, tr=2 mod N part 1.0292, witness part 5.9994
+      w=4: d(N)=16, gcd=1 part 0.9624, tr=2 mod N part 1.0387, witness part 13.9989
+F5 ok: for N-units m, the coprime base of {m, N} is a single element iff m^j = N^i; otherwise every base element shares a proper factor with N
