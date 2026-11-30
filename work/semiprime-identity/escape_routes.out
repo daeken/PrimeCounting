@@ -1,0 +1,47 @@
+== Part A: Fermat bases, fixed vs growing family (odd composite N <= 1000000)
+   totals: pq=168330, p^2=167, Omega=3=142527, Omega>=4=110478
+   Fermat bases                       pq        p^2    Omega=3   Omega>=4
+   {2}                               107          0         89         49
+   {2,3}                              13          0         32         21
+   {2,3,5}                             2          0         19         15
+   {2,3,5,7}                           1          0         13          5
+   {2,3,5,7,11}                        0          0         13          2
+   {2,3,5,7,11,13}                     0          0          8          0
+   ALL a coprime (Carmichael)          0          0         23         20
+   semiprime examples passing several fixed bases: 2701 = 37*73 (passes 2 bases), 873181 = 661*1321 (passes 3 bases), 721801 = 601*1201 (passes 4 bases)
+   Korselt: a Carmichael number is squarefree with p-1 | N-1 for all p | N; for N = pq this
+   forces p-1 | q-1 and q-1 | p-1, i.e. p = q.  So the growing family accepts only primes and
+   numbers with Omega >= 3 (one-sided count information), while for every FIXED finite base set
+   Theorem 1 supplies Omega=2 / Omega=3 pairs that it answers identically.
+
+== Part B: the fixed-shape battery on random balanced inputs in [2^40, 2^40.5), 5000 per class
+   zero tests (31): total acceptances  pq: 0   pqr: 0   (out of 155000 each)
+   Jacobi outputs, fraction of +1 (sd ~ 0.007):
+     J(2^N+1)                        pq 0.503   pqr 0.508   diff -0.004
+     J(3^((N+1)/2)+2)                pq 0.504   pqr 0.500   diff +0.004
+     J(5^N-2)                        pq 0.497   pqr 0.493   diff +0.004
+     J(LucasV_N+1)                   pq 0.501   pqr 0.496   diff +0.006
+     J(Perrin(N)+1)                  pq 0.500   pqr 0.507   diff -0.007
+     J(coef0 (X+1)^N mod X^5-1 +1)   pq 0.506   pqr 0.502   diff +0.004
+   selector N mod 8 (1,3,5,7):  pq 0.255 0.241 0.256 0.248   pqr 0.247 0.256 0.246 0.252
+
+== Part C: elliptic-curve fooling pair on E: y^2 = x^3 + 2, Q = (-1,1)  (bits=32, seed=3)
+s  = 5453485489  (= 1 + 3*42636^2, a_s = 2, found after 11 tries)
+t  = 2593816829  (= 2 mod 3, supersingular)
+s' = 1 + 3*(k*L)^2, k = 77: 123 bits, found after 17 candidates
+N  = s*t = 14145342438075494381  (64 bits, Omega=2);  N' = s*s'*t  (187 bits, Omega=3)
+  [N+1]Q=O           N:  0   N':  0   ==
+  [N-1]Q=O           N:  0   N':  0   ==
+  [N^2-1]Q=O         N:  0   N':  0   ==
+  [2N+1]Q=O          N:  0   N':  0   ==
+  [N]Q=+-Q           N:  0   N':  0   ==
+  [N^2]Q=+-Q         N:  0   N':  0   ==
+  [N+2]Q=+-[3]Q      N:  0   N':  0   ==
+  J(x([N]Q))         N:  1   N':  1   ==
+  J(x([N+1]Q))       N: -1   N': -1   ==
+  J(x([N^2]Q))       N:  1   N':  1   ==
+  selector N mod 12  N:  5   N':  5   ==
+agreement: 11/11 outputs identical
+mechanism  x([e(N')]Q) == x([e(N)]Q) mod s, t, s': OK
+   (mod s' this uses #E(F_s') = s'-1, so [s' m]Q = [m]Q there; the EC analogue of x^{s'} = x)
+
