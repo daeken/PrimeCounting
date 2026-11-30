@@ -1,0 +1,25 @@
+Q1: direct oracle (permutation signs computed by cycle counting); QR test on every unit x of N
+  N=  35 = 5*7        omega=2:  24 units, QR test wrong on   0; fraction judged QR 6/24 = 0.2500 (2^-omega = 0.2500)
+  N=  77 = 7*11       omega=2:  60 units, QR test wrong on   0; fraction judged QR 15/60 = 0.2500 (2^-omega = 0.2500)
+  N=  91 = 7*13       omega=2:  72 units, QR test wrong on   0; fraction judged QR 18/72 = 0.2500 (2^-omega = 0.2500)
+  N= 143 = 11*13      omega=2: 120 units, QR test wrong on   0; fraction judged QR 30/120 = 0.2500 (2^-omega = 0.2500)
+  N= 221 = 13*17      omega=2: 192 units, QR test wrong on   0; fraction judged QR 48/192 = 0.2500 (2^-omega = 0.2500)
+  N= 323 = 17*19      omega=2: 288 units, QR test wrong on   0; fraction judged QR 72/288 = 0.2500 (2^-omega = 0.2500)
+  N=  45 = 3^2*5      omega=2:  24 units, QR test wrong on   0; fraction judged QR 6/24 = 0.2500 (2^-omega = 0.2500)
+  N=  63 = 3^2*7      omega=2:  36 units, QR test wrong on   0; fraction judged QR 9/36 = 0.2500 (2^-omega = 0.2500)
+  N= 175 = 5^2*7      omega=2: 120 units, QR test wrong on   0; fraction judged QR 30/120 = 0.2500 (2^-omega = 0.2500)
+  N= 245 = 5*7^2      omega=2: 168 units, QR test wrong on   0; fraction judged QR 42/168 = 0.2500 (2^-omega = 0.2500)
+  N= 105 = 3*5*7      omega=3:  48 units, QR test wrong on   0; fraction judged QR 6/48 = 0.1250 (2^-omega = 0.1250)
+  N= 165 = 3*5*11     omega=3:  80 units, QR test wrong on   0; fraction judged QR 10/80 = 0.1250 (2^-omega = 0.1250)
+  N= 231 = 3*7*11     omega=3: 120 units, QR test wrong on   0; fraction judged QR 15/120 = 0.1250 (2^-omega = 0.1250)
+  N= 273 = 3*7*13     omega=3: 144 units, QR test wrong on   0; fraction judged QR 18/144 = 0.1250 (2^-omega = 0.1250)
+  N= 385 = 5*7*11     omega=3: 240 units, QR test wrong on   0; fraction judged QR 30/240 = 0.1250 (2^-omega = 0.1250)
+  N=  51 = 3*17       omega=2:  32 units, QR test wrong on   8; fraction judged QR 16/32 = 0.5000 (2^-omega = 0.2500)
+  N= 255 = 3*5*17     omega=3: 128 units, QR test wrong on  16; fraction judged QR 32/128 = 0.2500 (2^-omega = 0.1250)
+  N= 679 = 7*97       omega=2: 576 units, QR test wrong on 144; fraction judged QR 288/576 = 0.5000 (2^-omega = 0.2500)
+  Q1 total: 2472 units, 168 wrong  (15s)
+Q2: closed-form oracle, 48-bit N; the reduction sees only N and oracle answers; 1000 samples per N
+  pq (balanced)  omega decision correct 100/100; QR test wrong 0 times in 100000
+  p^2 q          omega decision correct 100/100; QR test wrong 0 times in 100000
+  pqr            omega decision correct 100/100; QR test wrong 0 times in 100000
+done in 45s

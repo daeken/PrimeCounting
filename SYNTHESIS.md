@@ -2,9 +2,9 @@
 
 *Audited 2026-11-30 (PR #41). Updated the same day for the rerun round (PRs #42–#47), the
 permutation-sign work (PR #49), the geometry and dynamics rerun (`ideas/rerun-geometry.md`, PR #50),
-the survey of representations of multiplication (PR #51), the growing-shape identity work (PR #52)
-and the complexity-lens rerun (`ideas/rerun-complexity.md`, PR #53). This version replaces the
-synthesis at `e75ea97`.*
+the survey of representations of multiplication (PR #51), the growing-shape identity work (PR #52),
+the complexity-lens rerun (`ideas/rerun-complexity.md`, PR #53) and the Dickson-sign work (PR #54).
+This version replaces the synthesis at `e75ea97`.*
 
 > **Status.** An external review and an independent audit
 > ([`audit/AUDIT-2026-11-30.md`](audit/AUDIT-2026-11-30.md)) found that the previous
@@ -82,6 +82,17 @@ synthesis at `e75ea97`.*
 > PR #52's Prop K, which give the pass rate of the Lucas torus test at every pq (§3.1); and a lemma that
 > an unconditional blindness theorem for any polynomial-time invertible encoding of N implies
 > P ≠ NP, proposed as checklist line A.11 (§7).
+>
+> **Dickson signs (PR #54, [`work/dickson-signs.md`](work/dickson-signs.md)).** This answers Question 6.5
+> of the permutation-sign note as far as it goes. The full Dickson family D_k(x, a) has sign
+> ((a/N)·|T_a(ℤ/N)| / k) on every odd N, where T_a is the conic x² + ay² = 1; a = −1 gives (φ(N)/k) for
+> every N. For each fixed a, the oracle reveals one hidden quadratic field. Two values of a decide
+> quadratic residuosity modulo N, except on a Pell-sparse set that contains no balanced input. So the
+> two-parameter oracle sits above QR in the map of §1: it decides ω, and SEMIPRIME on squarefree inputs,
+> and computing the signs, even for most k, is at least as hard as QR. The hidden order would factor N
+> completely, and its squarefree kernel would factor balanced semiprimes. But extracting the kernel from
+> the signs is a hidden-quadratic-field problem with no known classical method. Whether the oracle factors
+> N, and whether it detects square factors, stay open (§1, §3.4, §6.3).
 
 ## Executive summary
 
@@ -112,7 +123,8 @@ separation, or a unique remaining route to the conjecture. It has produced:
 - factor-free characterizations: μ(N) as a single Jacobi sum and as the sign of one explicit
   permutation, λ(N) as the sign of another, all with complete elementary proofs, and ω(N) mod 2
   as a root number (§3.4). These are information, not algorithms: the permutation signs are
-  equivalent to μ and λ themselves under randomized reductions (§6.3).
+  equivalent to μ and λ themselves under randomized reductions (§6.3), and the Dickson signs, once
+  their second parameter varies, are at least as hard as quadratic residuosity (§1).
 
 **The central error** was treating information *present* in an encoding as if that settled
 whether it can be *efficiently extracted*. O(n) bits of log N recover N; a single residue
@@ -191,6 +203,15 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   GRH. With a λ oracle, SEMIPRIME takes Õ(N^{1/8}): remove the factors up to N^{1/4}, then one
   query. **[proved, elementary; deterministic forms given GRH]** (`rerun-complexity.md` K1) These are
   upper bounds, not separations.
+- **Above quadratic residuosity: Dickson signs.** Let O(a, k) be the sign of the permutation
+  x ↦ D_k(x, a) of ℤ/N, with D_k the Dickson polynomial and k a prime above N + 1. Then
+  O(−x, k)·O(−1, k) = (D/k) with D = (x/N)·∏_{p ∣ N, (x/p) = −1}(p² − 1). This is +1 at every k when x is
+  a square mod N, and −1 at about half of the primes k otherwise, unless that product is a perfect square.
+  Such Pell coincidences need two prime factors with q > 3.6p, so they never occur for balanced inputs.
+  Hence QR ≤ O for every N without one, all balanced semiprimes included, and ω ≤ QR ≤ O ≤ FACTOR.
+  **[proved; unconditional with O(n²)-bit primes k, O(n)-bit under GRH]** (`work/dickson-signs.md`
+  Thm 3.1, Lemma 3.2, Cor 3.3) Whether O also detects square factors, which QR sampling cannot (K1c), is
+  open.
 - **Approximation is no easier in the worst case.** Ω(N) = Ω(N^k)/k, so approximating Ω within
   additive (log M)^{1−ε} for every M is as hard as computing it exactly. Likewise
   d(N^k) = ∏(k·aᵢ + 1), so a constant-factor approximation of d at powers of N gives ω exactly,
@@ -343,6 +364,13 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   Ω(N) ∈ {2, 3}, N is a semiprime iff that permutation is even. **[proved, elementary]**
   (`work/permutation-sign.md` Thm 3.1, Cor 3.2, Cor 3.3). This is information, not an algorithm:
   computing the sign is equivalent to computing λ(N).
+- **Dickson signs in closed form.** For odd N, gcd(a, N) = 1 and k odd with gcd(k, p² − 1) = 1 for
+  every p ∣ N (and p ∤ k when p² ∣ N), the permutation x ↦ D_k(x, a) of ℤ/N has sign
+  ((a/N)·|T_a(ℤ/N)| / k), where |T_a(ℤ/N)| = ∏ p^{e−1}(p − (−a/p)) counts the points of x² + ay² = 1.
+  For a = 1 this is the circle group and `permutation-sign.md` Thm 4.3; for a = −1 it is φ(N). Any
+  multiple of the exponent of T_a(ℤ/N) factors N completely (Miller's argument), and the squarefree
+  kernel of |T_a(ℤ/N)| factors balanced semiprimes after O(1) quadratic tests. **[proved, elementary;
+  checked numerically]** (`work/dickson-signs.md` Thm 1.3, Thm 4.1, Prop 4.2)
 
 ### 3.2 Restricted-model results (keep the model attached)
 
@@ -437,7 +465,7 @@ progress until someone computes one efficiently: none is known to be computable 
 | sign of the layered power map σ_k(x) = g·(x/g)^k, g = gcd(x, N), k as above | (−1)^{(N − d(N²))/2} = λ(N)·(−1/N) for every odd N (λ is Liouville's function); x ↦ −σ_k(x) has sign λ(N) | [proved, elementary] (`work/permutation-sign.md` Thm 3.1, Cor 3.2) | equivalent to λ under randomized reductions; the sign is d(N²) mod 4, the parity of a divisor count |
 | root number of E_{jN}: y² = x³ + x² − jN, with j small and 27jN − 4 prime | (−1)^{ω(N)} up to computable factors | [empirical] (`rerun-fourier.md` F13) | local root numbers need the factors; an approximate functional equation costs ≳ √rad(N) (A10, sketch) |
 | the quaternion algebra over ℚ ramified exactly at the p ∣ N | definite iff ω(N) is odd | [known] (`rerun-algebraic.md` C4, `rerun-wildcard.md` W10) | realizing it needs a total non-residue, which is a quadratic-residuosity problem |
-| sgn(D_k on ℤ/N), D_k the Dickson polynomial, prime k > N + 1 | (Ψ(N)/k) for odd squarefree N, Ψ(N) = ∏_{p∣N}(p − (−1/p)); for N = pq with p ≡ q ≡ 1 (mod 4) this is (φ(N)/k) | [proved, elementary] (`work/permutation-sign.md` Thm 4.3) | a Jacobi symbol of a hidden integer; it depends on k, so an oracle for it returns many bits, and whether such an oracle factors N is open (`permutation-sign.md` Question 6.5) |
+| sgn(D_k(·, a) on ℤ/N), D_k the Dickson polynomial, prime k > N + 1 | ((a/N)·\|T_a(ℤ/N)\| / k), with T_a the conic x² + ay² = 1, for every odd N; a = 1 gives (Ψ(N)/k), Ψ(N) = ∏_{p∣N}(p − (−1/p)), on squarefree N; a = −1 gives (φ(N)/k) up to a computable sign | [proved, elementary] (`work/permutation-sign.md` Thm 4.3; `work/dickson-signs.md` Thm 1.3) | for fixed a, an oracle reveals one hidden quadratic field, and extracting it is open (`dickson-signs.md` Problem 5.1); with two values of a the oracle decides QR mod N, so computing these signs, even for most k, is at least as hard as QR (Thm 3.1, Cor 3.4) |
 | sgn(P ↦ [m]P on E(ℤ/N)), N squarefree and coprime to 6·disc(E), #E(𝔽_p) odd for every p ∣ N, gcd(m, #E(ℤ/N)) = 1 | (m / #E(ℤ/N)) | [proved, elementary; lemma classical, prior-art check pending] (`ideas/rerun-geometry.md` D.1, check C2) | a Jacobi symbol of the hidden group order; computing #E(ℤ/N) is factoring-equivalent (Kunihiro–Koyama, to verify); the curve can vary, and whether a sign oracle over (E, m) factors N is open |
 | 1 + min_m [v₂(h(−Nm)) − ω(m)] over small m | ω(N) | [empirical] (`rerun-fourier.md` F4; `semiprime-round.md` S3 for the ω = 2 test) | exact h factors N; h mod 2^k is open (§6.4) |
 | the mean over a of \|K(a, 1; N)\|⁴/N² | about 2^{ω(N)} | [empirical; heuristic variance] (`semiprime-round.md` S1) | no fast Kloosterman evaluation at composite modulus is known |
@@ -447,7 +475,9 @@ progress until someone computes one efficiently: none is known to be computable 
 | the virtual cohomological dimension of SL₂(ℤ[1/N]) | 1 + ω(N) | [known] (Borel–Serre); the generating set ⟨S, T, diag(N, N^{−1})⟩ is a [sketch] (`rerun-algebraic.md` C5) | every known computation goes through the local Bruhat–Tits trees |
 
 The first five rows are faces of μ(N), λ(N) or ω(N) mod 2. The sixth and seventh are Jacobi symbols of
-hidden integers, Ψ(N) and the group order #E(ℤ/N). Whether any of them can be computed efficiently is the subject of §6.3.
+hidden integers, the conic order |T_a(ℤ/N)| and the group order #E(ℤ/N). The sixth is at least as hard as
+quadratic residuosity once a may vary (§1). Whether any of them can be computed efficiently is the subject
+of §6.3.
 
 ---
 
@@ -631,7 +661,10 @@ What a candidate has to handle, from §1, §3 and the checklist:
   finite set of bounded-period sign families, together with N mod M, separates a semiprime from
   integers with Ω = 2 + 2t (**[proved, model: bounded-period sign families]**,
   `work/permutation-sign.md` Cor 3.3, Prop 6.4). Families whose period grows with N, such as Dickson
-  maps at k > N, are outside that model; their signs are Jacobi symbols of hidden integers (§6.3).
+  maps at k > N, are outside that model; their signs are Jacobi symbols of hidden integers (§6.3). With
+  two values of the Dickson parameter a, those signs decide QR and hence ω, so as an oracle they decide
+  SEMIPRIME on squarefree inputs. That places them above QR, a harder problem than the target, not
+  below SEMIPRIME (§1; `work/dickson-signs.md` Cor 3.3, Cor 3.4).
 - Counting-type tests whose pass rate is exponentially small (Fermat-liar densities, square
   roots of 1) are unsamplable; `semiprime-aks.md` measured about 2^{−56} versus 2^{−53} at its
   size. The Fermat-liar group of pq is (ℤ/g)² with g = gcd(p − 1, q − 1), so its size is a
@@ -731,7 +764,10 @@ eventually a quasi-polynomial in N, so its sign is eventually periodic, and it c
 λ(N) up to a periodic factor. Jacobi symbols escape Presburger through the product a·x with both a and
 N growing, and the Euclid descent computes them; power maps escape through x·x, and no descent is
 known. The geometric analogue of the Dickson family is multiplication by m on E(ℤ/N), whose sign is
-(m / #E(ℤ/N)) (§3.4); its oracle question sits beside Question 6.5.
+(m / #E(ℤ/N)) (§3.4). Question 6.5 is now answered as far as it goes (`work/dickson-signs.md`). Dickson
+signs are Jacobi symbols of the conic orders |T_a(ℤ/N)|; two values of a decide QR; and extracting a
+hidden order from the signs is open. A twist argument suggests that the elliptic signs are QR-hard in
+the same way **[sketch]** (`dickson-signs.md` Remark 3.5).
 
 Two cautions travel with it:
 
@@ -753,17 +789,19 @@ in the four sources read, and a wider search (checklist A.9) comes before any no
 steps, cheapest first: the same literature check for the conic-sum identity; the remaining searches,
 all predicted null (a reciprocity relation for Σ_x ((x² + c)/N), the same for twisted Dedekind sums,
 the joint kernel of power-residue symbols for e = 3, 4, 8, and reciprocity-computable invariants of
-Γ₀(N) at 40–64 bits with the log₂N control); Question 6.5 of `work/permutation-sign.md`, whether an
-oracle for the Dickson signs (Ψ(N)/k) at large primes k factors N, since that is the one sign family
-whose answers carry more than one bit; then the closure lemma, stated for a rewriting-system model of
-descent, with the congruence criterion as its congruence-level special case.
+Γ₀(N) at 40–64 bits with the log₂N control); the open steps left by `work/dickson-signs.md`, namely
+whether the two-parameter Dickson oracle detects square factors, where a single-parameter oracle sits
+relative to QR, and the hidden-quadratic-field Problem 5.1; then the closure lemma, stated for a
+rewriting-system model of descent, with the congruence criterion as its congruence-level special case.
 
 ### 6.4 Additive counts, class numbers and genus theory
 
 F_g(N) = Σ_{p∣N} g(p) for g depending on p mod M defines a family of intermediate problems.
 For g = 1[p ≡ 1 mod 4] and N = pq ≡ 1 (mod 4) with p ≠ q, F_g ∈ {0, 2} decides whether N is
 a sum of two squares. Where these problems sit relative to ω, to SEMIPRIME and to factoring is
-open in this project and worth a literature check (e.g. Rabin–Shallit on sums of squares).
+open in this project and worth a literature check (e.g. Rabin–Shallit on sums of squares). One
+placement is now known. Whether every p ∣ N is ≡ 1 (mod 4) is the QR question for −1, so it lies below
+QR, and comparing the Dickson signs at a = 1 and a = −1 decides it (`work/dickson-signs.md` Cor 3.3(c)).
 
 **The genus ladder** (R3, `rerun-merged.md` §3.2). Genus theory ties the 2-rank of Cl(D) to the
 number of primes dividing D, and varying an auxiliary multiplier m removes the 4-rank (Rédei)
@@ -848,8 +886,11 @@ The merged ranking, with the reasons for each position, is in
 
 1. **Non-character local factors (R1, §6.3).** The permutation-sign search is done
    (`work/permutation-sign.md`): every sign family examined is a congruence function or equivalent
-   to μ, λ or a hidden Jacobi symbol. Next: the remaining searches predicted null, Question 6.5 on
-   Dickson-sign oracles and its elliptic analogue (`ideas/rerun-geometry.md` D.1), then the closure lemma in a rewriting-system model of descent, with the
+   to μ, λ or a hidden Jacobi symbol. Question 6.5 is answered as far as it goes
+   (`work/dickson-signs.md`): two-parameter Dickson signs are QR-hard, and factoring from them is the
+   open hidden-field Problem 5.1. Next: the remaining searches predicted null, a numerical check of
+   the elliptic analogue (`ideas/rerun-geometry.md` D.1, `dickson-signs.md` Remark 3.5), then the
+   closure lemma in a rewriting-system model of descent, with the
    congruence criterion as its base case. A proof would be a restricted theorem showing that, inside
    the model, the Jacobi symbol is computable and μ is not. A counterexample would be the result the
    project is looking for.
@@ -901,7 +942,8 @@ carries an audit banner where its claims changed), `ideas/`, `work/referee-repor
 `ideas/rerun-wildcard.md` (PR #46) and `ideas/rerun-analytic.md` (PR #47), merged in
 [`ideas/rerun-merged.md`](ideas/rerun-merged.md); `work/permutation-sign.md` (PR #49);
 `ideas/rerun-geometry.md` (PR #50); `work/multiplication-representations.md` (PR #51);
-`work/growing-identity.md` (PR #52); and `ideas/rerun-complexity.md` (PR #53).*
+`work/growing-identity.md` (PR #52); `ideas/rerun-complexity.md` (PR #53); and
+`work/dickson-signs.md` (PR #54).*
 
 *On GRH: the previous synthesis recorded an announced proof of GRH for Dirichlet
 L-functions (L. Alpöge with Anthropic's Claude, November 2026). The audit does not evaluate
@@ -911,4 +953,6 @@ use that is in range: Bach's bound, a statement about a single modulus N, makes 
 test of §3.1 deterministic. If the announced proof stands, that test is deterministic
 unconditionally. The randomized test needs no hypothesis. The complexity rerun adds two more
 in-range uses of the same bound: ω ∈ P^QR, and SQUAREFREE ≤ NR on the slice gcd(N, φ(N)) = 1 (§1;
-`rerun-complexity.md` K1b, K1d).*
+`rerun-complexity.md` K1b, K1d). The Dickson-sign QR test of §1 uses GRH for one modulus of size at
+most 4N² at a time, and has an unconditional version with O(n²)-bit primes (`work/dickson-signs.md`
+Thm 3.1).*
