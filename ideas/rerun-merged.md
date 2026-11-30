@@ -492,6 +492,8 @@ Screen it out, or say why it escapes.
 - It truncates a Ramanujan expansion (`work/ramanujan-fourier.md`), or sums e(Nx) over Farey fractions of
   order M (F8).
 - It builds a structure that sees p only at truncation degree p (C9).
+- It samples representations of N (quaternions of norm N, say) and waits for two to agree mod p: about √p
+  samples and p pairwise tests (`work/multiplication-representations.md` E2). *(Added 2026-11-30, PR #51.)*
 
 **It is below sampling resolution.**
 - It estimates an average whose informative events have density N^{−1+o(1)} (the project's sampling
@@ -499,6 +501,9 @@ Screen it out, or say why it escapes.
   (x/N) at known shifts, and Fermat-liar densities.
 - It samples a c^ω density of a set that can be sampled but not tested, or tested but not sampled (W4's
   "conservation of hiddenness" [sketch]).
+- It averages a statistic whose dependence on the factors is carried by witness events, such as Euclid
+  lengths over all residues or ∣Fix(g)∣ over SL₂(ℤ/N): hitting one witness is cheaper than resolving the
+  average (`work/multiplication-representations.md` §4.7, §4.10). *(Added 2026-11-30, PR #51.)*
 
 **It falls under a restricted no-go.** These hold only in their models; keep the model attached.
 - Fixed-shape identities: Thm 1 [proved, model].
@@ -510,6 +515,8 @@ Screen it out, or say why it escapes.
   linear aliasing (F7), root numbers by approximate functional equation (A10): [sketches, models as
   stated].
 - Generic-ring programs: Theorem G, in-model, which also blocks N mod 3 (checklist C15).
+- Reducibility over ℚ of fixed families F(N, x): constant outside a thin set (T1 of
+  `work/multiplication-representations.md`) [proved, model; also blocks N mod 3]. *(Added 2026-11-30, PR #51.)*
 
 **It aims at the wrong target.**
 - A worst-case approximation of Ω, or of d at perfect powers, is as hard as the exact value (A12).

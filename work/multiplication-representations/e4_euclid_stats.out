@@ -1,0 +1,49 @@
+E4: Euclid steps T(a, n); A = 12 ln2/pi^2 = 0.842766; S = sum_(d|n) Lambda(d)/d
+    kind        n  unit mean - A ln n  all-a mean - A ln n        S sd(units)
+   prime   222619             0.46600              0.46600  0.00006     2.450
+   prime   209569             0.46651              0.46651  0.00006     2.439
+   prime   219941             0.46785              0.46785  0.00006     2.444
+   prime   173671             0.46632              0.46632  0.00007     2.418
+   prime   223207             0.46768              0.46768  0.00006     2.446
+   prime   237509             0.46778              0.46778  0.00005     2.462
+   prime   149759             0.46927              0.46927  0.00008     2.407
+   prime   137777             0.46482              0.46482  0.00009     2.396
+   prime   221671             0.46726              0.46726  0.00006     2.445
+   prime   207433             0.46617              0.46617  0.00006     2.446
+   prime   154153             0.46702              0.46702  0.00008     2.413
+   prime   148829             0.46419              0.46419  0.00008     2.412
+     3*q   200049             0.46709              0.15750  0.36637     2.446
+     5*q   200045             0.46757              0.19503  0.32215     2.438
+     7*q   199997             0.46663              0.23249  0.27835     2.446
+    11*q   199991             0.46878              0.28414  0.21853     2.442
+    31*q   199981             0.46707              0.37249  0.11213     2.437
+   101*q   200687             0.46842              0.42667  0.04952     2.439
+   211*q   199817             0.46598              0.43854  0.03260     2.437
+   307*q   200471             0.46520              0.44116  0.02858     2.436
+   401*q   200099             0.46525              0.44215  0.02740     2.435
+    2^17   131072             0.46795             -0.11705  0.69314     2.396
+
+C fitted on the 12 primes: 0.46674 (Porter's constant - 1 = 0.46708); spread 0.00507
+Shift relative to A ln n + C.  'unit' = mean over gcd(a,n)=1;  'all' = mean over all a;
+'-A*S' = the reading that the unit mean carries -A*sum Lambda(d)/d.
+    kind  unit shift  all shift      -A*S  all mean via divisor identity
+     3*q    +0.00035   -0.30923  -0.30876                      +0.00e+00
+     5*q    +0.00083   -0.27171  -0.27150                      +0.00e+00
+     7*q    -0.00011   -0.23425  -0.23458                      +0.00e+00
+    11*q    +0.00204   -0.18260  -0.18417                      +0.00e+00
+    31*q    +0.00033   -0.09425  -0.09450                      +0.00e+00
+   101*q    +0.00168   -0.04007  -0.04173                      +0.00e+00
+   211*q    -0.00076   -0.02820  -0.02748                      +0.00e+00
+   307*q    -0.00154   -0.02558  -0.02409                      +0.00e+00
+   401*q    -0.00149   -0.02459  -0.02309                      +0.00e+00
+    2^17    +0.00121   -0.58378  -0.58416                      +0.00e+00
+(last column: reconstructed all-a mean minus directly computed all-a mean; 0 means exact)
+
+Cost of reading the factor signal from Euclid lengths of random a, for n = pq balanced:
+  the signal in the all-a mean comes from a with p | a or q | a (probability ~ 2/sqrt(n));
+  one such a already gives gcd(a, n) = p.  Reading it through the mean instead needs
+  (3 sd / delta)^2 samples with delta = A (ln p/p + ln q/q); the unit mean has no such delta.
+    20-bit n: delta = 1.14e-02, samples for the mean ~ 4.64e+05, samples to hit a witness ~ 5.12e+02
+    40-bit n: delta = 2.23e-05, samples for the mean ~ 2.43e+11, samples to hit a witness ~ 5.24e+05
+    64-bit n: delta = 8.70e-09, samples for the mean ~ 2.55e+18, samples to hit a witness ~ 2.15e+09
+   128-bit n: delta = 4.05e-18, samples for the mean ~ 2.35e+37, samples to hit a witness ~ 9.22e+18
