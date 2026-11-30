@@ -1,0 +1,32 @@
+[PASS] S1 radical invariance: QR_N(a) = QR_rad(N)(a mod rad N) for every a, all 599 odd N < 1200 (114 not squarefree)
+[PASS] S2 Hensel lemma for oracles: 124 (N, f, k) cases, non-squarefree odd N < 110, gcd(k, N) = 1: k-th-power status of every unit = status of its image mod rad N (0 mismatches)
+[PASS] S2' NR is not radical-invariant: for all 38 non-squarefree odd N < 400, u = 1 + N/p (p^2 | N) is 1 mod rad N but not an N-th power mod N
+[PASS] S3 exponent-parity invariance: QR and Jacobi agree on every integer for N = p^3 q and pq (20/20 pairs); Jacobi differs between p^2 q and pq (20/20)
+[PASS] S4a Jacobi period: minimal period of a -> (a/N) is rad(N) for all 599 odd N < 1200
+[PASS] S4b Gauss sum dichotomy: |G(1, (./N))| = sqrt(N) if N squarefree and 0 otherwise, all 599 odd N < 1200
+[PASS] S4c QR Fourier coefficient: sum over squares a of e(a/N) is 0 iff N is not squarefree, all 224 odd composite N < 700
+[PASS] S5 marked triple: 23 moduli p^a q^b: conductors of the three characters are {p, q, pq}, cond(J) = core(N), cond(J) = N iff squarefree; for p^2 q, QR_N(a) = [(a/p) = 1 and (a/pq) = 1] (6/6)
+[PASS] S6 NR power queries: 225 odd composite N < 700: x^k is an N-th power iff o(x) | k, o(x) | L | N, max o(x) = L = lcm(p^(e-1) gcd(N, p-1)); L = 1 iff gcd(N, phi(N)) = 1
+[PASS] S7 lambda' contrast: x^lambda'(N) = 1 for all units iff N squarefree, on all 1396 odd N < 3000 where no p with p^2 | N divides lambda'(N) (100 N off that slice)
+[PASS] S8 generic transcript law: a fixed adaptive multiplicative program has the same exact transcript law on pq, p^2 q, p q^2, p^3 q (6/6 prime pairs)
+[PASS] S9 non-unit QR mod N^2: N*u is never a square mod N^2 unless N is a perfect square, all 79 odd N < 160
+[PASS] S11a quartic certificate (exhaustive): odd N < 2500 with omega >= 2: A, B as predicted for every N, the certificate 'A and not B' never fires on squarefree N, and fires on 56 of 210 non-squarefree N
+[PASS] S12a height of J: 488 odd N < 1500 (omega >= 2, not a square): the largest i with J trivial on {h : h^(2^i) in G^(2^3)} is min over odd-exponent p of min(3, v2(p-1)) - 1
+[PASS] S12b generic law with QR4: same exact transcript law for p^2 q and pq when level(p) >= level(q) (4/4); different when level(p) < level(q) (3/3)
+[PASS] S11b quartic certificate (60-bit, randomized): never fires on 400 balanced pq; fires on 112/400 random p^2 q (predicted: p = 3, q = 1 mod 4, frequency 1/4), matching the prediction on every input
+[INFO] S10a probe, small conductors: pq with 20-bit primes, p^2 q with 13-bit primes (N about 40 bits), X = 4000, 150 moduli per class
+         autocorr: J largest   pq 0.307   p^2q 0.247   diff +0.060  (+1.2 se)
+         autocorr: J smallest  pq 0.340   p^2q 0.300   diff +0.040  (+0.7 se)
+         lnr: J largest        pq 0.340   p^2q 0.400   diff -0.060  (-1.1 se)
+         lnr: J smallest       pq 0.000   p^2q 0.000   diff +0.000  (+0.0 se)
+         psum: J largest       pq 0.233   p^2q 0.247   diff -0.013  (-0.3 se)
+         psum: J smallest      pq 0.407   p^2q 0.360   diff +0.047  (+0.8 se)
+[INFO] S10b probe, conductors >> X: pq with 36-bit primes, p^2 q with 24-bit primes (N about 72 bits), X = 4000, 200 moduli per class
+         autocorr: J largest   pq 0.295   p^2q 0.365   diff -0.070  (-1.5 se)
+         autocorr: J smallest  pq 0.375   p^2q 0.325   diff +0.050  (+1.0 se)
+         lnr: J largest        pq 0.385   p^2q 0.400   diff -0.015  (-0.3 se)
+         lnr: J smallest       pq 0.000   p^2q 0.000   diff +0.000  (+0.0 se)
+         psum: J largest       pq 0.315   p^2q 0.375   diff -0.060  (-1.3 se)
+         psum: J smallest      pq 0.335   p^2q 0.290   diff +0.045  (+1.0 se)
+
+16/16 checks passed

@@ -112,6 +112,23 @@ This version replaces the synthesis at `e75ea97`.*
 > which is all SEMIPRIME needs. The NR placement of squarefreeness was vacuous as worded. "Every closed
 > form needs the factors" fails for even-degree étale algebras. Lens-space homotopy is one Jacobi
 > symbol for Blum semiprimes. Step (c) of R2 is answered only for sampled kernels and size-fixed shapes.
+>
+> **SQUAREFREE versus QR (PR #56, [`work/squarefree-qr.md`](work/squarefree-qr.md)).** The open arrow
+> SQUAREFREE ≤ QR of §1 stays open in the real model, where N is given and QR may be asked about any
+> integer. Three things are settled. QR mod N, and k-th-power residuosity for every k coprime to N, depend
+> only on a mod rad N, and as functions QR and the Jacobi symbol carry exactly (rad N, core N), so pq and
+> p³q have identical oracles. In a generic group model (N given, group elements behind handles, QR,
+> Jacobi and any residuosity exponents coprime to N as oracles), every algorithm's view is simulated in
+> polynomial time from N and the isomorphism type of (G/G^K, Jacobi). For QR that type is ω(N), so QR can
+> be removed from generic algorithms on ω = 2 inputs **[proved, model GG; elimination, not separation]**.
+> On the positive side, quartic residuosity sees some square factors: "Jacobi is trivial on
+> {h : h² is a fourth power}" together with "−1 is not a square" certifies a square factor. It never fires
+> on squarefree N and fires on p²q exactly when p ≡ 3 and q ≡ 1 (mod 4), a quarter of random p²q. The
+> 2-power hierarchy reaches 1/3 of random p²q, the ceiling for generic use of residuosity exponents coprime
+> to N. Relative to QR, SEMIPRIME is equivalent to SQUAREFREE on ω = 2 inputs, where the deciding
+> information is the conductor of the free Jacobi character. A reduction,
+> if one exists, must use constants, addition or integer operations on N that are not ring operations
+> mod N.
 
 ## Executive summary
 
@@ -133,8 +150,9 @@ separation, or a unique remaining route to the conjecture. It has produced:
   counting bound; the arithmetic-derivative leak (pq)′ = p + q; the downward reduction
   between almost-primality tests; and, from the rerun, leak lemmas that expose disguised
   factoring (§3.1);
-- restricted-model results that are correct inside their models: generic ring, uniform-prime
-  CRT model, fixed character families, finite automata (prior art: Coons 2010), fixed-shape
+- restricted-model results that are correct inside their models: generic ring, a generic group
+  model with residuosity oracles (where QR is worth only ω(N)), uniform-prime CRT model, fixed
+  character families, finite automata (prior art: Coons 2010), fixed-shape
   identity programs, factorization over ℚ of fixed polynomial families, and nested or size-indexed
   conjunctions of identities whose ring grows with N (§3.2). Without such a restriction,
   growing-shape identity tests for SEMIPRIME exist iff SEMIPRIME ∈ P, so an unrestricted no-go
@@ -221,8 +239,15 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   reduction of the function ω to QR is known (the referee's correction of "ω ∈ BPP^QR",
   `audit/referee-2026-11-30b.md` §4). QR queried at random units is blind to square factors:
   (Jacobi, QR) has the same law on pq and p²q. So SEMIPRIME ≤ QR + SQUAREFREE, and whether SQUAREFREE
-  reduces to QR is open. Given the same GRH, an N-th-power-residuosity oracle decides whether
-  gcd(N, φ(N)) = 1. That implies squarefreeness, so a "yes" certifies it, but a "no" does not separate
+  reduces to QR is open. It is still open in the real model, but more is now known
+  (`work/squarefree-qr.md`). QR mod N, and every k-th-power residuosity with gcd(k, N) = 1, depend only on
+  a mod rad N, and as functions QR and the Jacobi symbol carry exactly (rad N, core N), so they coincide
+  on pq and p³q **[proved, elementary]**. In a generic group model (N given, elements behind handles) QR
+  is worth ω(N) and nothing more, so it can be removed from generic SQUAREFREE algorithms on ω = 2 inputs
+  **[proved, model GG; elimination]**. Quartic residuosity with Jacobi certifies a square factor on a
+  quarter of random p²q, never firing on squarefree N **[proved; randomized, one-sided]**. Relative to
+  QR, SEMIPRIME is equivalent to SQUAREFREE restricted to ω = 2. Given GRH modulo N (Bach's bound, as
+  above), an N-th-power-residuosity oracle decides whether gcd(N, φ(N)) = 1. That implies squarefreeness, so a "yes" certifies it, but a "no" does not separate
   pq with q ∣ p − 1 from p²q. (The earlier wording, "SQUAREFREE reduces to NR on the slice", was vacuous:
   every N on the slice is squarefree.) With a λ oracle, SEMIPRIME takes Õ(N^{1/8}): remove the factors up to N^{1/4}, then one
   query. **[proved, elementary; deterministic forms given GRH]** (`rerun-complexity.md` K1) These are
@@ -241,7 +266,8 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
   squares when ω ≥ 3. So O decides SEMIPRIME on every squarefree N without an exceptional pair, balanced
   inputs of any ω included. **[proved; unconditional with O(n²)-bit primes k, O(n)-bit under GRH]**
   (`work/dickson-signs.md` Thm 3.1, Lemma 3.2, Cor 3.3; referee Prop R) Whether O also detects square
-  factors, which QR sampling cannot (K1c), is open.
+  factors, which sampled QR cannot (K1c) and generic QR cannot either (`work/squarefree-qr.md` Cor 5.1),
+  is open.
 - **Approximation is no easier in the worst case.** Ω(N) = Ω(N^k)/k, so approximating Ω within
   additive (log M)^{1−ε} for every M is as hard as computing it exactly. Likewise
   d(N^k) = ∏(k·aᵢ + 1), so a constant-factor approximation of d at powers of N gives ω exactly,
@@ -425,6 +451,8 @@ For N = ∏ pᵢ^{aᵢ}: ω(N) = #{pᵢ}, Ω(N) = Σ aᵢ, μ(N) (zero unless sq
 | no finite set of permutation-sign features, together with N mod M, separates a semiprime from some N with Ω(N) = 2 + 2t (`permutation-sign.md` Prop 6.4) | CRT-local permutation families whose local sign at p^e depends only on (p mod M, e) | families whose period grows with N (Dickson maps at k > N) are outside it; the features cannot compute the top bit of N (C15) |
 | a nested conjunction of pure fixed-shape identities that accepts every large semiprime accepts every N whose prime factors avoid the identities' bad primes; for AKS identities (X + 1)^N = X^N + 1 the bad primes are 2 and the shapes, so the family is trial division (`growing-identity.md` Cor 1′, Thm A) | identities Π₁, Π₂, … fixed in advance; N runs Π₁, …, Π_{J(N)} with J nondecreasing; pure programs; conjunction of zero tests mod N^κ | AKS is not nested (it uses r(N) only); per-size families escape, and with read-out they reach P (§3.1, growing shapes) |
 | introspection conjunctions ∧_{a∈A} [(X + a)^N = X^N + a] in (ℤ/N)[X]/(X^r − 1), A fixed, accept at most a (1 + 2 ln 2 + o(1))·(k·τ(r − 1)²/r)^{1/3} + o(1) fraction of pairs of k-bit primes; k^{−1/3+o(1)} at r ≈ (2k)² (`growing-identity.md` Lemma C, Thm C) | shape r depending only on the bit size; conjunctions of introspection identities only | uses Siegel–Walfisz inside its range; shapes chosen from N (AKS's rule) and shapes r ≈ n are not covered; the model accepts every prime, so it computes neither N mod 3 nor the top bit of N (C15) |
+| a generic algorithm with QR, Jacobi and residuosity oracles for exponents coprime to N is simulated from N and the type of (G/G^K, J) with error q_EQ/r + Pr[E_r]; for QR the type is ω(N), so QR can be removed on ω = 2 inputs; generic residuosity sees a square factor only when the smallest 2-adic level of p − 1 sits at an even-exponent prime (never for pq against p³q) (`squarefree-qr.md` Thm 5, Cors 5.1–5.3) | generic group model: N given, elements behind handles, MUL, INV, POW, EQ, JAC, RES_k | an elimination inside the model, not a separation; passes C15 because N is explicit; E_r is the event that the run writes down a nonzero multiple of a hidden prime r ∣ φ(N) |
+| with N hidden, QR and Jacobi cannot tell pq from p³q (`squarefree-qr.md` Cor 2.1) | query-only access to the functions QR_N and J_N | fails C15 (cannot compute N or its bit length); records only what the oracles know |
 
 **Restricted sketches from the rerun (unreviewed).** Each needs a referee before it is cited as a
 theorem, and keeps its model when it is.
@@ -699,6 +727,14 @@ What a candidate has to handle, from §1, §3 and the checklist:
   places them at or above QR, which is not known to reduce to SEMIPRIME, so an algorithm for them would
   also decide QR (§1; `work/dickson-signs.md` Cor 3.3, Cor 3.4). The earlier "a harder problem than the
   target" is withdrawn: no separation of QR from SEMIPRIME is known (`audit/referee-2026-11-30b.md` §3.4).
+- **Square factors and residuosity.** A SEMIPRIME test built on QR needs a squarefreeness test beside
+  it on ω = 2 inputs. QR mod N, and every k-th-power residuosity with gcd(k, N) = 1, depend only on
+  a mod rad N. In the generic group model they are worth only ω(N) (QR) or the 2-adic levels of the
+  p − 1 (2-power residuosity), and they can be removed from generic SQUAREFREE algorithms except where
+  the smallest level sits at an even-exponent prime. There quartic residuosity gives a one-sided
+  certificate: [Jacobi trivial on {h : h² ∈ G⁴}] ∧ [−1 not a square] implies a square factor (and
+  Ω ≥ 3). It fires on p²q exactly when p ≡ 3 and q ≡ 1 (mod 4) (**[proved]**, `work/squarefree-qr.md`
+  Thm 5, Prop 6). On ω = 2 the deciding information is the conductor of the Jacobi character (Prop 4).
 - Counting-type tests whose pass rate is exponentially small (Fermat-liar densities, square
   roots of 1) are unsamplable; `semiprime-aks.md` measured about 2^{−56} versus 2^{−53} at its
   size. The Fermat-liar group of pq is (ℤ/g)² with g = gcd(p − 1, q − 1), so its size is a
@@ -958,8 +994,10 @@ replacement for the withdrawn Lemma 0, and short write-ups of A12, W2 and W4 (§
 with predicted nulls:** S10's squarefreeness statistics (the p²q half of any ω-based SEMIPRIME
 test), S5's lattice distinguisher (§6.5), and four small searches (`rerun-merged.md` §4,
 item 11). **From the complexity rerun** (`ideas/rerun-complexity.md`): a write-up of
-SEMIPRIME ∈ SZK (K3) with W4; the open arrow SQUAREFREE ≤ QR, with adaptive QR queries on ring
-expressions (K1c, predicted null); the literature question of which weak arithmetic proves AKS
+SEMIPRIME ∈ SZK (K3) with W4; the open arrow SQUAREFREE ≤ QR, now settled in the generic group model
+and open in the real model (`work/squarefree-qr.md` §10: a Weil-type theorem for QR on bounded-degree
+ring expressions, the real-model reach of the 2-power hierarchy beyond 1/3, and the conductor of the
+Jacobi character on ω = 2); the literature question of which weak arithmetic proves AKS
 correct in relative form (K5); and a proposed checklist line A.11 for the auditor to accept or
 reject (K6): before claiming that an encoding is blind to ω or Ω, ask whether N can be recovered
 from it in polynomial time, because if it can, the claim implies P ≠ NP. The referee recommends
